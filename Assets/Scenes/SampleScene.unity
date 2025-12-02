@@ -388,7 +388,7 @@ GameObject:
   - component: {fileID: 651780195}
   - component: {fileID: 651780196}
   m_Layer: 0
-  m_Name: GameObject
+  m_Name: ECSStartup
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -418,9 +418,10 @@ MonoBehaviour:
   m_GameObject: {fileID: 651780193}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 9d9070c3e71c472fb93af6922351bd43, type: 3}
+  m_Script: {fileID: 11500000, guid: 3cf5033ba0e14f1da4e90177116b207f, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  m_config: {fileID: 11400000, guid: 364f0463d1d74e541baf0e33222ef6ba, type: 2}
 --- !u!1 &832575517
 GameObject:
   m_ObjectHideFlags: 0

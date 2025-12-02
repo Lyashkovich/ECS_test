@@ -1,47 +1,29 @@
+using ECS.ECSCommon.Aspects;
 using ECS.ECSCommon.CommonComponents.TagComponents;
 using ECS.MovementGroupSystem.Aspect;
-using ECS.MovementGroupSystem.Components;
 using Leopotam.EcsProto;
+using Leopotam.EcsProto.QoL;
 
 namespace ECS.ECSCommon.CommonComponents
 {
     /// <summary>
     /// Контейнер Аспектов
     /// </summary>
-    public class GameRootAspect : IProtoAspect
+    public class GameRootAspect : ProtoAspectInject
     {
-        private ProtoWorld m_world;
+        public readonly ProtoWorld World;
+        public readonly ProtoPool<BulletTag> BulletTag;
+        public readonly ProtoPool<AsteroidTag> AsteroidTag;
 
-        public readonly MovementModuleAspect MovementModule = new MovementModuleAspect();
+        //Player
+        public readonly PlayerAspect Player;
+        //Bullets
 
-        public readonly ProtoPool<PositionComponent> PositionPool = new();
-        public readonly ProtoPool<VelocityComponent> VelocityPool = new();
-        public readonly ProtoPool<RotationComponent> RotationPool = new();
-        public readonly ProtoPool<PlayerTag> PlayerTagPool = new();
+        //Asteroids
+        public readonly AsteroidAspect Asteroid;
 
 
-
-        public void Init(ProtoWorld world)
-        {
-            m_world = world;
-            world.AddAspect(this);
-
-            world.AddPool(PositionPool);
-            world.AddPool(VelocityPool);
-            world.AddPool(RotationPool);
-            world.AddPool(PlayerTagPool);
-
-            MovementModule.Init(world);
-        }
-
-        public void PostInit()
-        {
-            MovementModule.PostInit();
-        }
-
-        public ProtoWorld World()
-        {
-            return m_world;
-        }
+        //Common
+        public readonly MoveAspect Move;
     }
 }
