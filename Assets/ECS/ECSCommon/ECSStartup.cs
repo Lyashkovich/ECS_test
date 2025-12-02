@@ -2,7 +2,7 @@ using System;
 using ECS.ECSCommon.CommonComponents;
 using ECS.ECSCommon.Debug;
 using ECS.InitSystems;
-using ECS.InputGroupSystem.System;
+using ECS.RunSystems.InputGroupSystem.System;
 using Leopotam.EcsProto;
 using Leopotam.EcsProto.QoL;
 using UnityEngine;
@@ -41,6 +41,7 @@ namespace ECS.ECSCommon
             m_world = new ProtoWorld(new GameRootAspect(), cfg);
 
             m_initSystems = new ProtoSystems(m_world);
+
             m_initSystems
                 .AddModule(new AutoInjectModule())
                 .AddSystem(new PlayerInitSystem())

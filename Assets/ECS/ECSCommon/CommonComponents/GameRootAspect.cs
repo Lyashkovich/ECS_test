@@ -16,14 +16,15 @@ namespace ECS.ECSCommon.CommonComponents
         public readonly ProtoPool<AsteroidTag> AsteroidTag;
 
         //Player
-        public readonly PlayerAspect Player;
+        public readonly PlayerAspect PlayerAspect;
+
         //Bullets
+        public readonly BulletAspect BulletAspect;
 
         //Asteroids
-        public readonly AsteroidAspect Asteroid;
-
+        public readonly AsteroidAspect AsteroidAspect;
 
         //Common
-        public readonly MoveAspect Move;
+        public readonly MoveAspect MoveAspect;
     }
 }

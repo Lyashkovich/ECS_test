@@ -1,8 +1,9 @@
+using ECS.MovementGroupSystem.Aspect;
 using ECS.MovementGroupSystem.Components;
 using Leopotam.EcsProto;
 using Leopotam.EcsProto.QoL;
 
-namespace ECS.MovementGroupSystem.Aspect
+namespace ECS.RunSystems.MovementGroupSystem.Aspect
 {
     /// <summary>
     /// Аспект сложного не равномерного, не прямолинейного движения сущности
@@ -13,6 +14,5 @@ namespace ECS.MovementGroupSystem.Aspect
     {
         public ProtoPool<RotationComponent> Rotation;
         public readonly MoveAspect Move;
-
     }
 }
