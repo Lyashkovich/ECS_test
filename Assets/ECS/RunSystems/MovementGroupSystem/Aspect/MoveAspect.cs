@@ -1,4 +1,5 @@
 using ECS.MovementGroupSystem.Components;
+using ECS.RunSystems.MovementGroupSystem.Components;
 using Leopotam.EcsProto;
 using Leopotam.EcsProto.QoL;
 

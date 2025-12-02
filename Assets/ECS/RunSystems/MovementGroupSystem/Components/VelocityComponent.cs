@@ -1,12 +1,12 @@
 using UnityEngine;
 
-namespace ECS.MovementGroupSystem.Components
+namespace ECS.RunSystems.MovementGroupSystem.Components
 {
     /// <summary>
     /// Компонент скорости сущности
     /// </summary>
     public struct VelocityComponent
     {
-        public Vector3 Velocity;
+        public Vector2 Velocity;
     }
 }

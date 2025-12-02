@@ -26,5 +26,6 @@ namespace ECS.ECSCommon.CommonComponents
 
         //Common
         public readonly MoveAspect MoveAspect;
+
     }
 }

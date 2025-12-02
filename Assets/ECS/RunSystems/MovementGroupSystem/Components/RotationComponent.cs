@@ -1,12 +1,10 @@
-using UnityEngine;
-
-namespace ECS.MovementGroupSystem.Components
+namespace ECS.RunSystems.MovementGroupSystem.Components
 {
     /// <summary>
     /// Компонент поворота сущности
     /// </summary>
     public struct RotationComponent
     {
-        public Vector3 Rotation;
+        public float Angle;
     }
 }

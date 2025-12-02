@@ -3,6 +3,7 @@ using ECS.ECSCommon.CommonComponents;
 using ECS.ECSCommon.Debug;
 using ECS.InitSystems;
 using ECS.RunSystems.InputGroupSystem.System;
+using ECS.RunSystems.MovementGroupSystem.Systems;
 using Leopotam.EcsProto;
 using Leopotam.EcsProto.QoL;
 using UnityEngine;
@@ -24,7 +25,10 @@ namespace ECS.ECSCommon
     public class ECSStartup : MonoBehaviour
     {
         [SerializeField] private ECSWorldConfig m_config;
+
+        [SerializeField] private PlayerInput m_input;
         private ProtoWorld m_world;
+
         private IProtoSystems m_runSystems;
         private IProtoSystems m_initSystems;
 
@@ -54,8 +58,11 @@ namespace ECS.ECSCommon
             m_runSystems
                 .AddModule(new AutoInjectModule())
                 .AddSystem(new PlayerInputSystem())
+                .AddSystem(new MoveSystem())
                 .AddSystem(new ECSWorldDebugSystem(), -1)
                 .Init();
+
+            m_input.Init(m_world);
         }
 
         private void Update()
