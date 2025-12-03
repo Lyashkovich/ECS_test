@@ -285,7 +285,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 3cf5033ba0e14f1da4e90177116b207f, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  m_config: {fileID: 11400000, guid: 364f0463d1d74e541baf0e33222ef6ba, type: 2}
+  m_ecsWorldConfig: {fileID: 11400000, guid: 364f0463d1d74e541baf0e33222ef6ba, type: 2}
+  m_player: {fileID: 1300561266}
+  m_unityWorldConfig: {fileID: 11400000, guid: 0472886c6efb2424fb059fa51fcd2104, type: 2}
   m_input: {fileID: 651780197}
 --- !u!114 &651780197
 MonoBehaviour:
@@ -306,6 +308,11 @@ MonoBehaviour:
 --- !u!4 &1212324030 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 4128073140299817154, guid: 124f26c647df3554391169979f85dba7, type: 3}
+  m_PrefabInstance: {fileID: 8587282406204310462}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1 &1300561266 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 7455644559680025721, guid: 124f26c647df3554391169979f85dba7, type: 3}
   m_PrefabInstance: {fileID: 8587282406204310462}
   m_PrefabAsset: {fileID: 0}
 --- !u!1 &1391638441
@@ -528,6 +535,10 @@ PrefabInstance:
     - target: {fileID: 7455644559680025721, guid: 124f26c647df3554391169979f85dba7, type: 3}
       propertyPath: m_Name
       value: Player
+      objectReference: {fileID: 0}
+    - target: {fileID: 7455644559680025721, guid: 124f26c647df3554391169979f85dba7, type: 3}
+      propertyPath: m_IsActive
+      value: 1
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []

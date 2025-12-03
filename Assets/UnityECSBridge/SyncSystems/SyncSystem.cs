@@ -1,0 +1,28 @@
+using ECS.ECSCommon.CommonComponents;
+using Leopotam.EcsProto;
+using Leopotam.EcsProto.QoL;
+using UnityECSBridge.RefComponents;
+using UnityEngine;
+
+namespace UnityECSBridge.SyncSystems
+{
+    public class TransformSyncSystem : IProtoRunSystem
+    {
+        [DI] private GameRootAspect m_aspect;
+        [DI] private readonly ProtoIt m_moveIt = new(It.Inc<TransformRef>());
+
+
+        public void Run()
+        {
+            foreach (var e in m_moveIt)
+            {
+                ref var pos = ref m_aspect.MoveAspect.Position.Get(e);
+                ref var trRef = ref m_aspect.MoveAspect.Transform.Get(e);
+                ref var rot = ref m_aspect.PlayerAspect.Move.Rotation.Get(e);
+
+                trRef.Transform.localPosition = pos.Position;
+                trRef.Transform.eulerAngles = new Vector3(0, 0, rot.Angle);
+            }
+        }
+    }
+}

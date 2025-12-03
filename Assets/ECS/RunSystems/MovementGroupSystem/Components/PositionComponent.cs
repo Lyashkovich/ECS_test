@@ -1,6 +1,6 @@
 using UnityEngine;
 
-namespace ECS.MovementGroupSystem.Components
+namespace ECS.RunSystems.MovementGroupSystem.Components
 {
     /// <summary>
     /// Компонент позиции сущности

@@ -9,14 +9,16 @@ namespace ECS.RunSystems.InputGroupSystem.System
     public class PlayerInputSystem : IProtoRunSystem
     {
         [DI] private GameRootAspect m_aspect;
-        [DI] private readonly ProtoIt playerIt = new(It.Inc<PlayerTag>());
+
+        ///В данном случае можно использовать m_aspect.PlayerAspect.Tag
+        /// и не делать итератор: [DI] private readonly ProtoIt playerIt = new(It.Inc<PlayerTag>());
 
         private const float TURN_SPEED = 300f;
         private const float THRUST_POWER = 400f;
 
         public void Run()
         {
-            foreach (var e in playerIt)
+            foreach (var e in m_aspect.PlayerAspect.Tag)
             {
                 ref var rot = ref m_aspect.PlayerAspect.Move.Rotation.Get(e);
                 ref var vel = ref m_aspect.PlayerAspect.Move.Move.Velocity.Get(e);
@@ -25,15 +27,13 @@ namespace ECS.RunSystems.InputGroupSystem.System
                 if (input.Horizontal != 0f)
                 {
                     rot.Angle += -input.Horizontal * TURN_SPEED * Time.deltaTime;
-                    //прописать ограничение угла
-                    //rot.Angle = (rot.Angle % 360f + 360f) % 360f;
-                    rot.Angle = Mathf.Max(rot.Angle, 360f);
+                    rot.Angle = (rot.Angle % 360f + 360f) % 360f;
                 }
 
                 if (input.Vertical > 0f)
                 {
-                    var radians = rot.Angle * Mathf.Deg2Rad;
-                    var forward = new Vector2(Mathf.Cos(radians), Mathf.Sin(radians));
+                    float radians = rot.Angle * Mathf.Deg2Rad;
+                    Vector2 forward = new Vector2(Mathf.Cos(radians), Mathf.Sin(radians));
                     vel.Velocity += forward * THRUST_POWER * Time.deltaTime;
                 }
                 else
@@ -41,12 +41,7 @@ namespace ECS.RunSystems.InputGroupSystem.System
                     vel.Velocity *= 0.95f;
                 }
 
-                Debug.LogError("PlayerInputSystem " + " " + rot.Angle + " " + vel.Velocity);
-
-                //if (input.FirePressed)
-                //{
-                //    _player.GetPool<FireRequestEvent>().Add(e); // ← событие на выстрел
-                //}
+                Debug.Log($"Angle: {rot.Angle:F1}° | Vel: {vel.Velocity}");
             }
         }
     }

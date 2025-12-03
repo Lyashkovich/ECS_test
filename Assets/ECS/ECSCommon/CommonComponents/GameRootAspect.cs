@@ -1,6 +1,6 @@
 using ECS.ECSCommon.Aspects;
 using ECS.ECSCommon.CommonComponents.TagComponents;
-using ECS.MovementGroupSystem.Aspect;
+using ECS.RunSystems.MovementGroupSystem.Aspect;
 using Leopotam.EcsProto;
 using Leopotam.EcsProto.QoL;
 
@@ -26,6 +26,5 @@ namespace ECS.ECSCommon.CommonComponents
 
         //Common
         public readonly MoveAspect MoveAspect;
-
     }
 }

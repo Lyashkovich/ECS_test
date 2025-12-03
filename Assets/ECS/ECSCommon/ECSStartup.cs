@@ -6,7 +6,10 @@ using ECS.RunSystems.InputGroupSystem.System;
 using ECS.RunSystems.MovementGroupSystem.Systems;
 using Leopotam.EcsProto;
 using Leopotam.EcsProto.QoL;
+using UnityECSBridge;
+using UnityECSBridge.SyncSystems;
 using UnityEngine;
+using UnityEngine.Serialization;
 
 namespace ECS.ECSCommon
 {
@@ -24,7 +27,9 @@ namespace ECS.ECSCommon
     ///    Крайне важно правильно уничтожить мир и системы при закрытии игры или смене сцены, чтобы не было утечек памяти.
     public class ECSStartup : MonoBehaviour
     {
-        [SerializeField] private ECSWorldConfig m_config;
+        [SerializeField] private ECSWorldConfig m_ecsWorldConfig;
+        [SerializeField] private GameObject m_player;
+        [SerializeField] private UnityWorldConfig m_unityWorldConfig;
 
         [SerializeField] private PlayerInput m_input;
         private ProtoWorld m_world;
@@ -36,10 +41,10 @@ namespace ECS.ECSCommon
         {
             var cfg = new ProtoWorld.Config
             {
-                Entities = m_config.Entities,
-                RecycledEntities = m_config.RecycledEntities,
-                Aspects = m_config.Aspects,
-                Pools = m_config.Pools,
+                Entities = m_ecsWorldConfig.Entities,
+                RecycledEntities = m_ecsWorldConfig.RecycledEntities,
+                Aspects = m_ecsWorldConfig.Aspects,
+                Pools = m_ecsWorldConfig.Pools,
             };
 
             m_world = new ProtoWorld(new GameRootAspect(), cfg);
@@ -48,17 +53,19 @@ namespace ECS.ECSCommon
 
             m_initSystems
                 .AddModule(new AutoInjectModule())
-                .AddSystem(new PlayerInitSystem())
-                .AddSystem(new AsteroidsInitSystem())
+                .AddSystem(new PlayerInitSystem(m_player))
+                .AddSystem(new AsteroidsInitSystem(m_unityWorldConfig, transform))
                 .AddSystem(new ECSWorldDebugSystem(), -1)
                 .Init();
 
 
             m_runSystems = new ProtoSystems(m_world);
+            //TODO: разбить на модули
             m_runSystems
                 .AddModule(new AutoInjectModule())
                 .AddSystem(new PlayerInputSystem())
                 .AddSystem(new MoveSystem())
+                .AddSystem(new TransformSyncSystem())
                 .AddSystem(new ECSWorldDebugSystem(), -1)
                 .Init();
 

@@ -11,7 +11,6 @@ public class PlayerInput : MonoBehaviour
 
     private ProtoWorld _world;
 
-    // Инжектим мир один раз (или через сервис-локатор)
     public void Init(ProtoWorld world)
     {
         _world = world;
