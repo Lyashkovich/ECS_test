@@ -1,3 +1,4 @@
+using ECS.ECSCommon.Aspects;
 using ECS.ECSCommon.CommonComponents;
 using ECS.RunSystems.Services;
 using Leopotam.EcsProto;
@@ -47,7 +48,12 @@ namespace ECS.RunSystems.InputGroupSystem.System
                     vel.Velocity *= m_info.PlayerInfo.AttenuationPower.Value;
                 }
 
-                Debug.Log($"Angle: {rot.Angle:F1}° | Vel: {vel.Velocity}");
+                if (input.FirePressed)
+                {
+                    Debug.Log("FirePressed");
+
+                    ref var fire = ref m_aspect.PlayerAspect.Input.FireRequest.Add(e);
+                }
             }
         }
     }

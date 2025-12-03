@@ -1,4 +1,5 @@
 using System;
+using ECS.ECSCommon.Aspects;
 using ECS.ECSCommon.CommonComponents;
 using Leopotam.EcsProto;
 using Leopotam.EcsProto.QoL;

@@ -1,13 +1,19 @@
 using System;
+using ECS.ECSCommon.Aspects;
 using ECS.ECSCommon.CommonComponents;
 using ECS.ECSCommon.Debug;
 using ECS.InitSystems;
+using ECS.RunSystems.CollisionGroupSystem.System;
+using ECS.RunSystems.DestroyGroupSystem.Systems;
 using ECS.RunSystems.InputGroupSystem.System;
+using ECS.RunSystems.LifetimeGroupSystem.Systems;
 using ECS.RunSystems.MovementGroupSystem.Systems;
+using ECS.RunSystems.PlayerShootSystem.Systems;
 using ECS.RunSystems.Services;
 using GameConfig.PlayerConfig;
 using Leopotam.EcsProto;
 using Leopotam.EcsProto.QoL;
+using Leopotam.EcsProto.Unity;
 using UnityECSBridge;
 using UnityECSBridge.SyncSystems;
 using UnityEngine;
@@ -105,8 +111,12 @@ namespace ECS.ECSCommon
             m_runSystems
                 .AddModule(new AutoInjectModule())
                 .AddSystem(new PlayerInputSystem())
+                .AddSystem(new PlayerShootSystem())
                 .AddSystem(new MoveSystem())
+               // .AddSystem(new CollisionSystem())
                 .AddSystem(new TransformSyncSystem())
+                .AddSystem(new LifetimeSystem())
+                .AddSystem(new DestroySystem())
                 .AddSystem(new ECSWorldDebugSystem(), -1)
                 .AddService(m_playerInfoService)
                 .Init();

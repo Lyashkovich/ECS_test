@@ -1,10 +1,9 @@
-using ECS.ECSCommon.Aspects;
 using ECS.ECSCommon.CommonComponents.TagComponents;
 using ECS.RunSystems.MovementGroupSystem.Aspect;
 using Leopotam.EcsProto;
 using Leopotam.EcsProto.QoL;
 
-namespace ECS.ECSCommon.CommonComponents
+namespace ECS.ECSCommon.Aspects
 {
     /// <summary>
     /// Контейнер Аспектов
@@ -12,7 +11,6 @@ namespace ECS.ECSCommon.CommonComponents
     public class GameRootAspect : ProtoAspectInject
     {
         public readonly ProtoWorld World;
-        public readonly ProtoPool<BulletTag> BulletTag;
         public readonly ProtoPool<AsteroidTag> AsteroidTag;
 
         //Player

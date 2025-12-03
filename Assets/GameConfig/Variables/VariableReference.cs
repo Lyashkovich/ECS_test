@@ -3,6 +3,10 @@ using UnityEngine;
 
 namespace GameConfig.Variables
 {
+    /// <summary>
+    /// Удобная обертка над переменной. Позволяет связать между собой ECS, UI
+    /// </summary>
+    /// <typeparam name="T"></typeparam>
     [Serializable]
     public abstract class VariableReference<T> : ScriptableObject
     {

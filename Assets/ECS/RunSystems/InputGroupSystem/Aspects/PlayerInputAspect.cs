@@ -7,5 +7,6 @@ namespace ECS.RunSystems.InputGroupSystem.Aspects
     public class PlayerInputAspect : ProtoAspectInject
     {
         public ProtoPool<PlayerInputComponent> Input;
+        public readonly ProtoPool<FireRequestEvent> FireRequest;
     }
 }

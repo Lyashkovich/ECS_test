@@ -1,4 +1,6 @@
 using ECS.ECSCommon.CommonComponents.TagComponents;
+using ECS.RunSystems.CollisionGroupSystem.Component;
+using ECS.RunSystems.DestroyGroupSystem.Component;
 using ECS.RunSystems.MovementGroupSystem.Aspect;
 using Leopotam.EcsProto;
 using Leopotam.EcsProto.QoL;
@@ -9,5 +11,8 @@ namespace ECS.ECSCommon.Aspects
     {
         public ProtoPool<AsteroidTag> AsteroidsTag;
         public MoveAspect Move;
+        public readonly ProtoPool<RadiusComponent> Radius;
+        public readonly ProtoPool<DestroyEvent> Destroy;
+
     }
 }
