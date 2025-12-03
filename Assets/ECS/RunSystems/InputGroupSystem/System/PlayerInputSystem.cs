@@ -1,20 +1,26 @@
 using ECS.ECSCommon.CommonComponents;
-using ECS.ECSCommon.CommonComponents.TagComponents;
+using ECS.RunSystems.Services;
 using Leopotam.EcsProto;
 using Leopotam.EcsProto.QoL;
 using UnityEngine;
 
 namespace ECS.RunSystems.InputGroupSystem.System
 {
-    public class PlayerInputSystem : IProtoRunSystem
+    public class PlayerInputSystem : IProtoInitSystem, IProtoRunSystem
     {
         [DI] private GameRootAspect m_aspect;
+        [DI] private PlayerInfoService m_info;
 
         ///В данном случае можно использовать m_aspect.PlayerAspect.Tag
         /// и не делать итератор: [DI] private readonly ProtoIt playerIt = new(It.Inc<PlayerTag>());
-
-        private const float TURN_SPEED = 300f;
-        private const float THRUST_POWER = 400f;
+        public void Init(IProtoSystems systems)
+        {
+            foreach (var e in m_aspect.PlayerAspect.Tag)
+            {
+                ref var rot = ref m_aspect.PlayerAspect.Move.Rotation.Get(e);
+                rot.Angle = 90f;
+            }
+        }
 
         public void Run()
         {
@@ -26,19 +32,19 @@ namespace ECS.RunSystems.InputGroupSystem.System
 
                 if (input.Horizontal != 0f)
                 {
-                    rot.Angle += -input.Horizontal * TURN_SPEED * Time.deltaTime;
+                    rot.Angle += -input.Horizontal * m_info.PlayerInfo.PlayerTurnSpeed.Value * Time.deltaTime;
                     rot.Angle = (rot.Angle % 360f + 360f) % 360f;
                 }
 
                 if (input.Vertical > 0f)
                 {
-                    float radians = rot.Angle * Mathf.Deg2Rad;
-                    Vector2 forward = new Vector2(Mathf.Cos(radians), Mathf.Sin(radians));
-                    vel.Velocity += forward * THRUST_POWER * Time.deltaTime;
+                    var radians = rot.Angle * Mathf.Deg2Rad;
+                    var forward = new Vector2(Mathf.Cos(radians), Mathf.Sin(radians));
+                    vel.Velocity += forward * m_info.PlayerInfo.ThrustPower.Value * Time.deltaTime;
                 }
                 else
                 {
-                    vel.Velocity *= 0.95f;
+                    vel.Velocity *= m_info.PlayerInfo.AttenuationPower.Value;
                 }
 
                 Debug.Log($"Angle: {rot.Angle:F1}° | Vel: {vel.Velocity}");

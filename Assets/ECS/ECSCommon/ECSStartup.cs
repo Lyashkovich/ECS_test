@@ -4,6 +4,8 @@ using ECS.ECSCommon.Debug;
 using ECS.InitSystems;
 using ECS.RunSystems.InputGroupSystem.System;
 using ECS.RunSystems.MovementGroupSystem.Systems;
+using ECS.RunSystems.Services;
+using GameConfig.PlayerConfig;
 using Leopotam.EcsProto;
 using Leopotam.EcsProto.QoL;
 using UnityECSBridge;
@@ -28,6 +30,7 @@ namespace ECS.ECSCommon
     public class ECSStartup : MonoBehaviour
     {
         [SerializeField] private ECSWorldConfig m_ecsWorldConfig;
+        [SerializeField] private PlayerStatsConfig m_playerStats;
         [SerializeField] private GameObject m_player;
         [SerializeField] private UnityWorldConfig m_unityWorldConfig;
 
@@ -37,7 +40,38 @@ namespace ECS.ECSCommon
         private IProtoSystems m_runSystems;
         private IProtoSystems m_initSystems;
 
+        private PlayerInfoService m_playerInfoService;
+
+
         private void Awake()
+        {
+            InitServices();
+            InitWorld();
+            InitInitSystems();
+            InitRunSystems();
+
+            //TODO: отказаться
+            InitUnityToECSBridgeComponent();
+        }
+
+
+        //TODO: создавать сразу Config?
+        private void InitServices()
+        {
+            m_playerInfoService = new PlayerInfoService
+            {
+                PlayerInfo = new PlayerInfo()
+                {
+                    Health = m_playerStats.Value.Health,
+                    PlayerTurnSpeed = m_playerStats.Value.PlayerTurnSpeed,
+                    ThrustPower = m_playerStats.Value.ThrustPower,
+                    AttenuationPower = m_playerStats.Value.AttenuationPower,
+                    GunsCount = m_playerStats.Value.GunsCount
+                }
+            };
+        }
+
+        private void InitWorld()
         {
             var cfg = new ProtoWorld.Config
             {
@@ -48,17 +82,24 @@ namespace ECS.ECSCommon
             };
 
             m_world = new ProtoWorld(new GameRootAspect(), cfg);
+        }
 
+        private void InitInitSystems()
+        {
             m_initSystems = new ProtoSystems(m_world);
 
             m_initSystems
                 .AddModule(new AutoInjectModule())
+                .AddSystem(new PlayerInputSystem())
                 .AddSystem(new PlayerInitSystem(m_player))
                 .AddSystem(new AsteroidsInitSystem(m_unityWorldConfig, transform))
                 .AddSystem(new ECSWorldDebugSystem(), -1)
+                .AddService(m_playerInfoService)
                 .Init();
+        }
 
-
+        private void InitRunSystems()
+        {
             m_runSystems = new ProtoSystems(m_world);
             //TODO: разбить на модули
             m_runSystems
@@ -67,8 +108,13 @@ namespace ECS.ECSCommon
                 .AddSystem(new MoveSystem())
                 .AddSystem(new TransformSyncSystem())
                 .AddSystem(new ECSWorldDebugSystem(), -1)
+                .AddService(m_playerInfoService)
                 .Init();
+        }
 
+        [Obsolete("Отказатсья от Bridge в таком виде")]
+        private void InitUnityToECSBridgeComponent()
+        {
             m_input.Init(m_world);
         }
 
