@@ -287,7 +287,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   m_ecsWorldConfig: {fileID: 11400000, guid: 364f0463d1d74e541baf0e33222ef6ba, type: 2}
   m_playerStats: {fileID: 11400000, guid: fd2e2006521f496439de0de730b370ef, type: 2}
+  m_map: {fileID: 1428720222}
   m_player: {fileID: 1300561266}
+  m_bullet: {fileID: 3405346590478033170, guid: a6c1fd3852957e3428bc8900759b2b2c, type: 3}
   m_unityWorldConfig: {fileID: 11400000, guid: 0472886c6efb2424fb059fa51fcd2104, type: 2}
   m_input: {fileID: 651780197}
 --- !u!114 &651780197

@@ -2,6 +2,7 @@ using System;
 using ECS.ECSCommon.Aspects;
 using ECS.ECSCommon.CommonComponents;
 using ECS.ECSCommon.Debug;
+using ECS.ECSCommon.EntityFactory;
 using ECS.InitSystems;
 using ECS.RunSystems.CollisionGroupSystem.System;
 using ECS.RunSystems.DestroyGroupSystem.Systems;
@@ -37,7 +38,9 @@ namespace ECS.ECSCommon
     {
         [SerializeField] private ECSWorldConfig m_ecsWorldConfig;
         [SerializeField] private PlayerStatsConfig m_playerStats;
+        [SerializeField] private GameObject m_map;
         [SerializeField] private GameObject m_player;
+        [SerializeField] private GameObject m_bullet;
         [SerializeField] private UnityWorldConfig m_unityWorldConfig;
 
         [SerializeField] private PlayerInput m_input;
@@ -47,6 +50,9 @@ namespace ECS.ECSCommon
         private IProtoSystems m_initSystems;
 
         private PlayerInfoService m_playerInfoService;
+
+
+        private BulletFactory m_bulletFactory;
 
 
         private void Awake()
@@ -75,6 +81,8 @@ namespace ECS.ECSCommon
                     GunsCount = m_playerStats.Value.GunsCount
                 }
             };
+
+            m_bulletFactory = new BulletFactory(m_bullet, m_map.transform);
         }
 
         private void InitWorld()
@@ -111,11 +119,11 @@ namespace ECS.ECSCommon
             m_runSystems
                 .AddModule(new AutoInjectModule())
                 .AddSystem(new PlayerInputSystem())
-                .AddSystem(new PlayerShootSystem())
+                .AddSystem(new PlayerShootSystem(m_bulletFactory))
                 .AddSystem(new MoveSystem())
                 // .AddSystem(new CollisionSystem())
                 .AddSystem(new LifetimeSystem())
-                .AddSystem(new DestroySystem())
+                .AddSystem(new DestroySystem(m_bulletFactory))
                 .AddSystem(new TransformSyncSystem(), -1)
                 .AddSystem(new ECSWorldDebugSystem(), -99)
                 .AddService(m_playerInfoService)

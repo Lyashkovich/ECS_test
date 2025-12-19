@@ -7,17 +7,17 @@ namespace ECS.InitSystems
 {
     public class PlayerInitSystem : IProtoInitSystem
     {
-        private readonly GameObject player;
+        private readonly GameObject m_player;
 
-        //TODO: отказаться от конструктора в пользу DI
+        //TODO: отказаться от конструктора в пользу DI сервисов
         public PlayerInitSystem(GameObject transform)
         {
-            player = transform;
+            m_player = transform;
         }
 
         public void Init(IProtoSystems systems)
         {
-            var playerFactory = new PlayerFactory(player);
+            var playerFactory = new PlayerFactory(m_player);
             playerFactory.Create(systems.World());
         }
     }

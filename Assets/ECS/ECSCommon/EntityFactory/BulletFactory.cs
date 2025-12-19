@@ -1,71 +1,120 @@
+using System;
 using System.Collections.Generic;
 using ECS.ECSCommon.Aspects;
+using ECS.RunSystems.MovementGroupSystem.Components;
 using Leopotam.EcsProto;
 using UnityEngine;
+using Object = UnityEngine.Object;
 
 namespace ECS.ECSCommon.EntityFactory
 {
     //TODO: доделать
     public class BulletFactory : IEntityFactory
     {
-        private readonly GameObject _prefab;
-        private readonly Queue<GameObject> _pool = new(50);
+        private readonly GameObject m_bullet;
+        private readonly Transform m_parent;
 
-        public BulletFactory(GameObject prefab, int prewarm = 20)
+        //TODO: вынести в конфиг
+        private const float BulletSpeed = 50f;
+        private const float BulletOffset = 3f;
+        private const float BulletLifetime = 2f;
+
+        private readonly Queue<GameObject> m_pool = new();
+        private readonly Dictionary<int, GameObject> m_activeBullets = new();
+
+        public BulletFactory(GameObject bulletPrefab, Transform parent, int prewarmCount = 20)
         {
-            _prefab = prefab;
-            for (int i = 0; i < prewarm; i++)
+            m_bullet = bulletPrefab;
+            m_parent = parent;
+
+            for (var i = 0; i < prewarmCount; i++)
             {
-                var go = Object.Instantiate(_prefab);
-                go.SetActive(false);
-                _pool.Enqueue(go);
+                var bulletGo = Object.Instantiate(m_bullet, m_parent.position, Quaternion.identity, m_parent.transform);
+                bulletGo.SetActive(false);
+                m_pool.Enqueue(bulletGo);
             }
         }
 
         public ProtoEntity Create(ProtoWorld world)
         {
+            throw new NotImplementedException();
+        }
+
+
+        /// <summary>
+        /// Создаёт пулю из позиции и угла игрока + привязывает визуал
+        /// </summary>
+        public ProtoEntity Create(ProtoWorld world, ref PositionComponent playerPos, ref RotationComponent playerRot)
+        {
             var bulletAspect = (BulletAspect)world.Aspect(typeof(BulletAspect));
 
-            // 1. Берём GameObject из пула
-            GameObject go = _pool.Count > 0 ? _pool.Dequeue() : Object.Instantiate(_prefab);
-            go.SetActive(true);
-
-            var tr = go.transform;
-            //tr.position = position;
-
             ref var tag = ref bulletAspect.BulletTag.NewEntity(out var entity);
+            var entityId = entity.GetHashCode();
+
+            var radians = playerRot.Angle * Mathf.Deg2Rad;
+            var forward = new Vector2(Mathf.Cos(radians), Mathf.Sin(radians));
 
             ref var pos = ref bulletAspect.Move.Position.Add(entity);
-            //pos.Position = position;
+            pos.Position = playerPos.Position + forward * BulletOffset;
 
             ref var vel = ref bulletAspect.Move.Velocity.Add(entity);
-            //vel.Velocity = velocity;
+            vel.Velocity = forward * BulletSpeed;
 
             ref var life = ref bulletAspect.Lifetime.Add(entity);
-            life.Value = 2f;
+            life.Value = BulletLifetime;
 
-            // 4. Привязываем визуал
-            //ref var view = ref bulletAspect.View.Add(entity);
-            //view.GameObject = go;
-            //view.Transform = tr;
+            // спавним и связываем по ID
+            var bulletGo = m_pool.Count > 0 ? TakeFromPool(pos.Position) : SpawnNew(pos.Position);
+            bulletGo.transform.position = pos.Position;
+            m_activeBullets[entityId] = bulletGo;
+
+            var tr = bulletGo.transform;
+
+            ref var trRef = ref bulletAspect.Move.Transform.Add(entity);
+            trRef.Transform = tr;
+
+            tr.position = pos.Position;
+            var angles = tr.eulerAngles;
+            angles.z = playerRot.Angle;
+            tr.eulerAngles = angles;
+
             return entity;
         }
 
 
-        // Вызывается из DestroySystem
-        public void ReturnToPool(ProtoEntity entity, BulletAspect aspect)
+        /// <summary>
+        /// Вызывается из DestroySystem при удалении пули
+        /// </summary>
+        public void Destroy(ProtoEntity entity, ProtoWorld world)
         {
-            //if (!aspect.View.Has(entity))
-            //{
-            //    return;
-            //}
-//
-            //ref var view = ref aspect.View.Get(entity);
-            //view.GameObject.SetActive(false);
-            //_pool.Enqueue(view.GameObject);
+            int entityId = entity.GetHashCode();
 
-            // Удаляем сущность
-            aspect.World().DelEntity(entity);
+            if (!m_activeBullets.TryGetValue(entityId, out GameObject bulletGo))
+            {
+                // Если по какой-то причине не нашли — просто удаляем сущность
+                world.DelEntity(entity);
+                return;
+            }
+
+            m_activeBullets.Remove(entityId);
+
+            bulletGo.SetActive(false);
+            m_pool.Enqueue(bulletGo);
+
+            world.DelEntity(entity);
+        }
+
+        private GameObject SpawnNew(Vector3 position)
+        {
+            return Object.Instantiate(m_bullet, position, Quaternion.identity, m_parent.transform);
+        }
+
+        private GameObject TakeFromPool(Vector3 position)
+        {
+            var gameObject = m_pool.Dequeue();
+            gameObject.transform.position = position;
+            gameObject.SetActive(true);
+            return gameObject;
         }
     }
 }

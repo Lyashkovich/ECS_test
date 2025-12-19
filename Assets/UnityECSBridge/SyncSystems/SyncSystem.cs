@@ -19,10 +19,14 @@ namespace UnityECSBridge.SyncSystems
             {
                 ref var pos = ref m_aspect.MoveAspect.Position.Get(e);
                 ref var trRef = ref m_aspect.MoveAspect.Transform.Get(e);
-                ref var rot = ref m_aspect.PlayerAspect.Move.Rotation.Get(e);
 
                 trRef.Transform.localPosition = pos.Position;
-                trRef.Transform.eulerAngles = new Vector3(0, 0, rot.Angle);
+
+                if (m_aspect.PlayerAspect.Move.Rotation.Has(e))
+                {
+                    ref var rot = ref m_aspect.PlayerAspect.Move.Rotation.Get(e);
+                    trRef.Transform.eulerAngles = new Vector3(0, 0, rot.Angle);
+                }
             }
         }
     }
