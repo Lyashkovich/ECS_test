@@ -11,6 +11,10 @@ namespace ECS.ECSCommon.EntityFactory
     {
         private GameObject m_player;
 
+        //TODO: Убрать хардкод
+        private readonly Vector2 min = new Vector2(-35, -20);
+        private readonly Vector2 max = new Vector2(35, 20);
+
         public PlayerFactory(GameObject playerView)
         {
             m_player = playerView;
@@ -26,6 +30,11 @@ namespace ECS.ECSCommon.EntityFactory
             ref var rotation = ref playerAspect.Move.Rotation.Add(entity);
             ref var velocity = ref playerAspect.Move.Move.Velocity.Add(entity);
             ref var trRef = ref playerAspect.Move.Move.Transform.Add(entity);
+
+            //TODO: ак будто бы нужно что-то более общее
+            ref var bounds = ref playerAspect.Move.Move.Bounds.Add(entity);
+            bounds.Min = min;
+            bounds.Max = max;
 
             //Инициализация компонентов
             trRef.Transform = m_player.transform;

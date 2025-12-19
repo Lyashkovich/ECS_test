@@ -1,6 +1,7 @@
 using ECS.ECSCommon.CommonComponents.TagComponents;
 using ECS.RunSystems.InputGroupSystem.Aspects;
 using ECS.RunSystems.MovementGroupSystem.Aspect;
+using ECS.RunSystems.MovementGroupSystem.Components;
 using Leopotam.EcsProto;
 using Leopotam.EcsProto.QoL;
 

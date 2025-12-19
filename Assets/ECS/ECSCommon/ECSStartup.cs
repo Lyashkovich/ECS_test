@@ -121,6 +121,7 @@ namespace ECS.ECSCommon
                 .AddSystem(new PlayerInputSystem())
                 .AddSystem(new PlayerShootSystem(m_bulletFactory))
                 .AddSystem(new MoveSystem())
+                .AddSystem(new TeleportSystem())
                 // .AddSystem(new CollisionSystem())
                 .AddSystem(new LifetimeSystem())
                 .AddSystem(new DestroySystem(m_bulletFactory))

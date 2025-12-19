@@ -13,5 +13,6 @@ namespace ECS.RunSystems.MovementGroupSystem.Aspect
         public ProtoPool<TransformRef> Transform;
         public ProtoPool<PositionComponent> Position;
         public ProtoPool<VelocityComponent> Velocity;
+        public ProtoPool<BoundsSizeComponent> Bounds;
     }
 }
