@@ -11,6 +11,7 @@ namespace ECS.ECSCommon.Aspects
     public class GameRootAspect : ProtoAspectInject
     {
         public readonly ProtoWorld World;
+
         public readonly ProtoPool<AsteroidTag> AsteroidTag;
 
         //Player

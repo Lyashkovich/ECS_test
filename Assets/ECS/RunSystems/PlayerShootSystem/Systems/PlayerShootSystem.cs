@@ -1,5 +1,4 @@
 using ECS.ECSCommon.Aspects;
-using ECS.RunSystems.InputGroupSystem.Components;
 using ECS.RunSystems.MovementGroupSystem.Components;
 using Leopotam.EcsProto;
 using Leopotam.EcsProto.QoL;
@@ -17,29 +16,21 @@ namespace ECS.RunSystems.PlayerShootSystem.Systems
 
         public void Run()
         {
-            foreach (var player in m_aspect.PlayerAspect.Tag)
+            var playerAspect = m_aspect.PlayerAspect;
+
+            foreach (var playerE in playerAspect.Input.FireRequest)
             {
-                var playerAspect = m_aspect.PlayerAspect;
-
-                if (!playerAspect.Input.FireRequest.Has(player))
-                {
-                    continue;
-                }
-
-                playerAspect.Input.FireRequest.Del(player);
-
-                ref var playerPos = ref playerAspect.Move.Move.Position.Get(player);
-                ref var playerRot = ref playerAspect.Move.Rotation.Get(player);
+                ref var playerPos = ref playerAspect.Move.Move.Position.Get(playerE);
+                ref var playerRot = ref playerAspect.Move.Rotation.Get(playerE);
 
                 CreateBulletEntity(ref playerPos, ref playerRot);
+                playerAspect.Input.FireRequest.Del(playerE);
             }
         }
 
 
         private void CreateBulletEntity(ref PositionComponent playerPos, ref RotationComponent playerRot)
         {
-            Debug.LogError("CreateBulletEntity ");
-
             var bullet = m_aspect.BulletAspect;
 
             ref var tag = ref bullet.BulletTag.NewEntity(out var bulletE);

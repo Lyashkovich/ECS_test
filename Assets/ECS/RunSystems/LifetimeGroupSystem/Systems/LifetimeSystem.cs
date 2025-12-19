@@ -11,23 +11,15 @@ namespace ECS.RunSystems.LifetimeGroupSystem.Systems
 
         public void Run()
         {
-            foreach (var e in m_aspect.BulletAspect.BulletTag)
+            foreach (var e in m_aspect.BulletAspect.Lifetime)
             {
-                var bulletAspect = m_aspect.BulletAspect;
-
-                if (!bulletAspect.Lifetime.Has(e))
-                {
-                    continue;
-                }
-
-                ref var life = ref bulletAspect.Lifetime.Get(e);
-
+                ref var life = ref m_aspect.BulletAspect.Lifetime.Get(e);
                 life.Value -= Time.deltaTime;
 
-                if (life.Value <= 0f && !bulletAspect.Destroy.Has(e))
+                if (life.Value <= 0f)
                 {
-                    Debug.LogError("destroy " + e);
-                    bulletAspect.Destroy.Add(e);
+                    m_aspect.BulletAspect.Destroy.Add(e);
+                    m_aspect.BulletAspect.Lifetime.Del(e);
                 }
             }
         }

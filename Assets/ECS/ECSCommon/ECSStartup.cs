@@ -113,11 +113,11 @@ namespace ECS.ECSCommon
                 .AddSystem(new PlayerInputSystem())
                 .AddSystem(new PlayerShootSystem())
                 .AddSystem(new MoveSystem())
-               // .AddSystem(new CollisionSystem())
-                .AddSystem(new TransformSyncSystem())
+                // .AddSystem(new CollisionSystem())
                 .AddSystem(new LifetimeSystem())
                 .AddSystem(new DestroySystem())
-                .AddSystem(new ECSWorldDebugSystem(), -1)
+                .AddSystem(new TransformSyncSystem(), -1)
+                .AddSystem(new ECSWorldDebugSystem(), -99)
                 .AddService(m_playerInfoService)
                 .Init();
         }

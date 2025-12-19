@@ -1,5 +1,4 @@
 using ECS.ECSCommon.Aspects;
-using ECS.ECSCommon.CommonComponents;
 using ECS.RunSystems.Services;
 using Leopotam.EcsProto;
 using Leopotam.EcsProto.QoL;
@@ -12,8 +11,6 @@ namespace ECS.RunSystems.InputGroupSystem.System
         [DI] private GameRootAspect m_aspect;
         [DI] private PlayerInfoService m_info;
 
-        ///В данном случае можно использовать m_aspect.PlayerAspect.Tag
-        /// и не делать итератор: [DI] private readonly ProtoIt playerIt = new(It.Inc<PlayerTag>());
         public void Init(IProtoSystems systems)
         {
             foreach (var e in m_aspect.PlayerAspect.Tag)
