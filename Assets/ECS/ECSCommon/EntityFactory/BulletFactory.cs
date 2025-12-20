@@ -68,6 +68,9 @@ namespace ECS.ECSCommon.EntityFactory
             ref var life = ref bulletAspect.Lifetime.Add(entity);
             life.Value = BulletLifetime;
 
+            ref var rad = ref bulletAspect.Radius.Add(entity);
+            rad.Value = 1f;
+
             // спавним и связываем по ID
             var bulletGo = m_pool.Count > 0 ? TakeFromPool(pos.Position) : SpawnNew(pos.Position);
             bulletGo.transform.position = pos.Position;

@@ -11,7 +11,6 @@ namespace ECS.RunSystems.MovementGroupSystem.Aspect
     /// </summary>
     public class PlayerMoveAspect : ProtoAspectInject
     {
-
         public ProtoPool<RotationComponent> Rotation;
         public readonly MoveAspect Move;
     }

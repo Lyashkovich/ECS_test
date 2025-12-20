@@ -15,10 +15,12 @@ namespace ECS.RunSystems.DestroyGroupSystem.Systems
         [DI] ProtoWorld m_protoWorld;
 
         private readonly BulletFactory m_bulletFactory;
+        private readonly AsteroidFactory m_asteroidFactory;
 
-        public DestroySystem(BulletFactory bulletFactory)
+        public DestroySystem(BulletFactory bulletFactory, AsteroidFactory asteroidFactory)
         {
             m_bulletFactory = bulletFactory;
+            m_asteroidFactory = asteroidFactory;
         }
 
         public void Run()
@@ -29,8 +31,22 @@ namespace ECS.RunSystems.DestroyGroupSystem.Systems
             {
                 Debug.Log("Entity Destroy ID: " + e);
 
-                m_aspect.BulletAspect.Destroy.Del(e);
+                bullet.Destroy.Del(e);
+
+                if (bullet.Collision.Has(e))
+                {
+                    bullet.Collision.Del(e);
+                }
+
                 m_bulletFactory.Destroy(e, m_protoWorld);
+            }
+
+            // Астероиды
+            var asteroid = m_aspect.AsteroidAspect;
+
+            foreach (var e in asteroid.Destroy)
+            {
+                m_asteroidFactory.Destroy(e, asteroid, m_protoWorld);
             }
         }
     }

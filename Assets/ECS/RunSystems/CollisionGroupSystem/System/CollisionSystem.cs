@@ -1,4 +1,5 @@
 using ECS.ECSCommon.Aspects;
+using ECS.ECSCommon.EntityFactory;
 using Leopotam.EcsProto;
 using Leopotam.EcsProto.QoL;
 
@@ -7,6 +8,14 @@ namespace ECS.RunSystems.CollisionGroupSystem.System
     public class CollisionSystem : IProtoRunSystem
     {
         [DI] private GameRootAspect m_aspect;
+        [DI] private ProtoWorld m_protoWorld;
+
+        private readonly AsteroidFactory m_asteroidFactory;
+
+        public CollisionSystem(AsteroidFactory asteroidFactory)
+        {
+            m_asteroidFactory = asteroidFactory;
+        }
 
         public void Run()
         {
@@ -36,14 +45,11 @@ namespace ECS.RunSystems.CollisionGroupSystem.System
 
                         // Помечаем на удаление
                         bullet.Destroy.Add(bulletE);
-                        asteroid.Destroy.Add(astE);
+
+                        m_asteroidFactory.Split(m_protoWorld, astE, astPos.Position);
                     }
                 }
             }
-
-            //дополнить для игрока и астероидов
-
-            //Для разрушения астероидов — отдельная система, которая по Destroy спавнит осколки.
         }
     }
 }

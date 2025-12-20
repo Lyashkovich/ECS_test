@@ -19,6 +19,9 @@ namespace ECS.ECSCommon.EntityFactory
         private readonly Queue<GameObject> m_poolMedium = new();
         private readonly Queue<GameObject> m_poolSmall = new();
 
+        private readonly Vector2 min = new Vector2(-35, -20);
+        private readonly Vector2 max = new Vector2(35, 20);
+
         public ProtoEntity Create(ProtoWorld world)
         {
             throw new System.NotImplementedException();
@@ -77,7 +80,7 @@ namespace ECS.ECSCommon.EntityFactory
             pos.Position = position;
 
             // Скорость (случайная, если не передана)
-            var speed = size switch { AsteroidSize.Large => 30f, AsteroidSize.Medium => 50f, _ => 80f };
+            var speed = size switch { AsteroidSize.Large => 2f, AsteroidSize.Medium => 5f, _ => 10f };
             var angle = Random.Range(0f, 360f);
             var velocity = initialVelocity ??
                            (new Vector2(Mathf.Cos(angle * Mathf.Deg2Rad), Mathf.Sin(angle * Mathf.Deg2Rad)) *
@@ -85,6 +88,14 @@ namespace ECS.ECSCommon.EntityFactory
 
             ref var vel = ref asteroidAspect.Move.Velocity.Add(entity);
             vel.Velocity = velocity;
+
+            ref var bounds = ref asteroidAspect.Move.Bounds.Add(entity);
+            bounds.Min = min;
+            bounds.Max = max;
+
+            ref var rad = ref asteroidAspect.Radius.Add(entity);
+            //
+            rad.Value = 4f;
 
             // Угол и скорость вращения
             ref var rot = ref asteroidAspect.Rotation.Add(entity);
@@ -122,13 +133,6 @@ namespace ECS.ECSCommon.EntityFactory
         // При разрушении — спавним осколки
         public void Split(ProtoWorld world, ProtoEntity originalEntity, Vector2 hitPosition)
         {
-            /*var slowEntity = world.PackSlowEntity(originalEntity);
-
-            if (slowEntity.IsAlive())
-            {
-                originalEntity = slowEntity.Unpack();
-            }*/
-
             var asteroidAspect = (AsteroidAspect)world.Aspect(typeof(AsteroidAspect));
 
             if (!asteroidAspect.AsteroidsTag.Has(originalEntity)) return;
@@ -150,8 +154,7 @@ namespace ECS.ECSCommon.EntityFactory
                 Create(world, hitPosition + offset, childSize);
             }
 
-            // Помечаем оригинал на удаление
-            asteroidAspect.Destroy.Add(originalEntity);
+            Destroy(originalEntity, asteroidAspect, world);
         }
 
         public void Destroy(ProtoEntity entity, AsteroidAspect aspect, ProtoWorld world)

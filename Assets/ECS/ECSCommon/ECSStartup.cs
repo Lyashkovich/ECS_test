@@ -4,6 +4,7 @@ using ECS.ECSCommon.CommonComponents;
 using ECS.ECSCommon.Debug;
 using ECS.ECSCommon.EntityFactory;
 using ECS.InitSystems;
+using ECS.RunSystems.AsteroidSpawnSystem;
 using ECS.RunSystems.CollisionGroupSystem.System;
 using ECS.RunSystems.DestroyGroupSystem.Systems;
 using ECS.RunSystems.InputGroupSystem.System;
@@ -131,9 +132,10 @@ namespace ECS.ECSCommon
                 .AddSystem(new PlayerShootSystem(m_bulletFactory))
                 .AddSystem(new MoveSystem())
                 .AddSystem(new TeleportSystem())
-                // .AddSystem(new CollisionSystem())
+                .AddSystem(new CollisionSystem(m_asteroidFactory))
                 .AddSystem(new LifetimeSystem())
-                .AddSystem(new DestroySystem(m_bulletFactory))
+                .AddSystem(new DestroySystem(m_bulletFactory, m_asteroidFactory))
+                .AddSystem(new AsteroidSpawnSystem(m_asteroidFactory))
                 .AddSystem(new TransformSyncSystem(), -1)
                 .AddSystem(new ECSWorldDebugSystem(), -99)
                 .AddService(m_playerInfoService)

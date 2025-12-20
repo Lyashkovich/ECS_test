@@ -290,6 +290,9 @@ MonoBehaviour:
   m_map: {fileID: 1428720222}
   m_player: {fileID: 1300561266}
   m_bullet: {fileID: 3405346590478033170, guid: a6c1fd3852957e3428bc8900759b2b2c, type: 3}
+  m_smallAsteroid: {fileID: 2325758118823893506, guid: 7f3fd229b5436db4db99999f099dca99, type: 3}
+  m_mediumAsteroid: {fileID: 5874622588495260124, guid: 3d083021879571d4ba241e531e9bb718, type: 3}
+  m_largeAsteroid: {fileID: 1801101492407562674, guid: 48aec66edca074d4680579588400e8af, type: 3}
   m_unityWorldConfig: {fileID: 11400000, guid: 0472886c6efb2424fb059fa51fcd2104, type: 2}
   m_input: {fileID: 651780197}
 --- !u!114 &651780197

@@ -36,7 +36,7 @@ namespace ECS.RunSystems.MovementGroupSystem.Systems
 
                 ref var vel = ref m_aspect.MoveAspect.Velocity.Get(e);
 
-                ref var bounds = ref m_aspect.MoveAspect.Bounds.Get(e);
+                ref var bounds = ref m_aspect.AsteroidAspect.Move.Bounds.Get(e);
 
                 pos.Position = WrapPosition(pos.Position, bounds.Min, bounds.Max);
             }
