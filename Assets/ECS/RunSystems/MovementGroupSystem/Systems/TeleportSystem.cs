@@ -29,6 +29,17 @@ namespace ECS.RunSystems.MovementGroupSystem.Systems
 
                 pos.Position = WrapPosition(pos.Position, bounds.Min, bounds.Max);
             }
+
+            foreach (var e in m_asteroidsIt)
+            {
+                ref var pos = ref m_aspect.MoveAspect.Position.Get(e);
+
+                ref var vel = ref m_aspect.MoveAspect.Velocity.Get(e);
+
+                ref var bounds = ref m_aspect.MoveAspect.Bounds.Get(e);
+
+                pos.Position = WrapPosition(pos.Position, bounds.Min, bounds.Max);
+            }
         }
 
         private Vector2 WrapPosition(Vector2 pos, Vector2 min, Vector2 max)

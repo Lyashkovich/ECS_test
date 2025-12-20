@@ -1,3 +1,4 @@
+using ECS.ECSCommon.CommonComponents.TagComponents;
 using ECS.ECSCommon.EntityFactory;
 using Leopotam.EcsProto;
 using UnityECSBridge;
@@ -7,19 +8,26 @@ namespace ECS.InitSystems
 {
     public class AsteroidsInitSystem : IProtoInitSystem
     {
-        private UnityWorldConfig m_unityWorldConfig;
-        private readonly Transform parent;
+        private readonly AsteroidFactory m_asteroidFactory;
 
-        public AsteroidsInitSystem(UnityWorldConfig unityWorldConfig, Transform transform)
+        //TODO
+        private const int InitialCount = 8;
+
+        public AsteroidsInitSystem(AsteroidFactory asteroidFactory)
         {
-            m_unityWorldConfig = unityWorldConfig;
-            parent = transform;
+            m_asteroidFactory = asteroidFactory;
         }
+
 
         public void Init(IProtoSystems systems)
         {
-            var asteroidFactory = new AsteroidFactory();
-            asteroidFactory.Create(systems.World());
+            var world = systems.World();
+
+            for (var i = 0; i < InitialCount; i++)
+            {
+                var pos = Random.insideUnitCircle.normalized * 12f;
+                m_asteroidFactory.Create(world, pos, AsteroidSize.Large);
+            }
         }
     }
 }

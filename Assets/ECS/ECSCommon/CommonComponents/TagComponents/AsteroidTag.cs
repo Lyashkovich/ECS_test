@@ -5,6 +5,13 @@ namespace ECS.ECSCommon.CommonComponents.TagComponents
     /// </summary>
     public struct AsteroidTag
     {
+        public AsteroidSize AsteroidSize;
+    }
 
+    public enum AsteroidSize
+    {
+        Small,
+        Medium,
+        Large
     }
 }

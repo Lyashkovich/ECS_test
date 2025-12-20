@@ -40,7 +40,13 @@ namespace ECS.ECSCommon
         [SerializeField] private PlayerStatsConfig m_playerStats;
         [SerializeField] private GameObject m_map;
         [SerializeField] private GameObject m_player;
+
         [SerializeField] private GameObject m_bullet;
+
+        //ASTEROIDs
+        [SerializeField] private GameObject m_smallAsteroid;
+        [SerializeField] private GameObject m_mediumAsteroid;
+        [SerializeField] private GameObject m_largeAsteroid;
         [SerializeField] private UnityWorldConfig m_unityWorldConfig;
 
         [SerializeField] private PlayerInput m_input;
@@ -53,6 +59,7 @@ namespace ECS.ECSCommon
 
 
         private BulletFactory m_bulletFactory;
+        private AsteroidFactory m_asteroidFactory;
 
 
         private void Awake()
@@ -83,6 +90,8 @@ namespace ECS.ECSCommon
             };
 
             m_bulletFactory = new BulletFactory(m_bullet, m_map.transform);
+            m_asteroidFactory =
+                new AsteroidFactory(m_largeAsteroid, m_mediumAsteroid, m_smallAsteroid, m_map.transform);
         }
 
         private void InitWorld()
@@ -106,7 +115,7 @@ namespace ECS.ECSCommon
                 .AddModule(new AutoInjectModule())
                 .AddSystem(new PlayerInputSystem())
                 .AddSystem(new PlayerInitSystem(m_player))
-                .AddSystem(new AsteroidsInitSystem(m_unityWorldConfig, transform))
+                .AddSystem(new AsteroidsInitSystem(m_asteroidFactory))
                 .AddSystem(new ECSWorldDebugSystem(), -1)
                 .AddService(m_playerInfoService)
                 .Init();

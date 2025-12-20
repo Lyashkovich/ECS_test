@@ -22,16 +22,21 @@ namespace ECS.ECSCommon.EntityFactory
         private readonly Queue<GameObject> m_pool = new();
         private readonly Dictionary<int, GameObject> m_activeBullets = new();
 
-        public BulletFactory(GameObject bulletPrefab, Transform parent, int prewarmCount = 20)
+        public BulletFactory(GameObject bulletPrefab, Transform parent, int prewarm = 20)
         {
             m_bullet = bulletPrefab;
             m_parent = parent;
 
-            for (var i = 0; i < prewarmCount; i++)
+            PrewarmPool(m_pool, m_bullet, prewarm);
+        }
+
+        private void PrewarmPool(Queue<GameObject> pool, GameObject prefab, int count)
+        {
+            for (int i = 0; i < count; i++)
             {
-                var bulletGo = Object.Instantiate(m_bullet, m_parent.position, Quaternion.identity, m_parent.transform);
-                bulletGo.SetActive(false);
-                m_pool.Enqueue(bulletGo);
+                var go = Object.Instantiate(prefab, m_parent);
+                go.SetActive(false);
+                pool.Enqueue(go);
             }
         }
 

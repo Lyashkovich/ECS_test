@@ -20,26 +20,37 @@ namespace ECS.RunSystems.MovementGroupSystem.Systems
         [DI] private readonly ProtoIt m_moveIt = new(It.Inc<TransformRef>());
 
         [DI] private readonly ProtoIt m_bulletIt = new(It.Inc<BulletTag>());
+        [DI] private readonly ProtoIt m_asteroidIt = new(It.Inc<AsteroidTag>());
 
         public void Run()
         {
             float dt = Time.deltaTime;
 
-            foreach (var variable in m_moveIt)
+            foreach (var entity in m_moveIt)
             {
-                ref var pos = ref m_aspect.MoveAspect.Position.Get(variable);
-                ref var vel = ref m_aspect.MoveAspect.Velocity.Get(variable);
+                ref var pos = ref m_aspect.MoveAspect.Position.Get(entity);
+                ref var vel = ref m_aspect.MoveAspect.Velocity.Get(entity);
 
                 pos.Position += vel.Velocity * dt;
             }
 
             //объединить с m_moveIt
-            foreach (var variable in m_bulletIt)
+            foreach (var entity in m_bulletIt)
             {
-                ref var pos = ref m_aspect.MoveAspect.Position.Get(variable);
-                ref var vel = ref m_aspect.MoveAspect.Velocity.Get(variable);
+                ref var pos = ref m_aspect.MoveAspect.Position.Get(entity);
+                ref var vel = ref m_aspect.MoveAspect.Velocity.Get(entity);
 
                 pos.Position += vel.Velocity * dt;
+            }
+
+            foreach (var entity in m_asteroidIt)
+            {
+                ref var pos = ref m_aspect.MoveAspect.Position.Get(entity);
+                ref var vel = ref m_aspect.MoveAspect.Velocity.Get(entity);
+                ref var rot = ref m_aspect.AsteroidAspect.Rotation.Get(entity);
+
+                pos.Position += vel.Velocity * dt;
+                rot.Angle += 90 * Time.deltaTime;
             }
         }
     }
