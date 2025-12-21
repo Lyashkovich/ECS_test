@@ -1,5 +1,6 @@
 using ECS.ECSCommon.Aspects;
 using ECS.ECSCommon.EntityFactory;
+using ECS.RunSystems.Services;
 using Leopotam.EcsProto;
 using Leopotam.EcsProto.QoL;
 using UnityEngine;
@@ -11,16 +12,15 @@ namespace ECS.RunSystems.DestroyGroupSystem.Systems
     /// </summary>
     public class DestroySystem : IProtoRunSystem
     {
-        [DI] GameRootAspect m_aspect;
-        [DI] ProtoWorld m_protoWorld;
+        [DI] private GameRootAspect m_aspect;
+        [DI] private ProtoWorld m_protoWorld;
+        [DI] private AsteroidsService m_service;
 
         private readonly BulletFactory m_bulletFactory;
-        private readonly AsteroidFactory m_asteroidFactory;
 
-        public DestroySystem(BulletFactory bulletFactory, AsteroidFactory asteroidFactory)
+        public DestroySystem(BulletFactory bulletFactory)
         {
             m_bulletFactory = bulletFactory;
-            m_asteroidFactory = asteroidFactory;
         }
 
         public void Run()
@@ -41,12 +41,11 @@ namespace ECS.RunSystems.DestroyGroupSystem.Systems
                 m_bulletFactory.Destroy(e, m_protoWorld);
             }
 
-            // Астероиды
             var asteroid = m_aspect.AsteroidAspect;
 
             foreach (var e in asteroid.Destroy)
             {
-                m_asteroidFactory.Destroy(e, asteroid, m_protoWorld);
+                m_service.AsteroidFactory.Destroy(e, asteroid, m_protoWorld);
             }
         }
     }

@@ -9,22 +9,22 @@ public class PlayerInput : MonoBehaviour
     [SerializeField] private KeyCode thrustKey = KeyCode.W;
     [SerializeField] private KeyCode fireKey = KeyCode.Space;
 
-    private ProtoWorld _world;
+    private ProtoWorld m_world;
 
     public void Init(ProtoWorld world)
     {
-        _world = world;
+        m_world = world;
     }
 
     private void Update()
     {
-        if (_world == null)
+        if (m_world == null)
         {
             return;
         }
 
 
-        var playerAspect = (PlayerAspect)_world.Aspect(typeof(PlayerAspect));
+        var playerAspect = (PlayerAspect)m_world.Aspect(typeof(PlayerAspect));
 
         foreach (var entity in playerAspect.Tag)
         {

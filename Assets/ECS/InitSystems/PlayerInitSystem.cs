@@ -1,24 +1,21 @@
 using ECS.ECSCommon.EntityFactory;
 using Leopotam.EcsProto;
-using UnityECSBridge;
-using UnityEngine;
 
 namespace ECS.InitSystems
 {
     public class PlayerInitSystem : IProtoInitSystem
     {
-        private readonly GameObject m_player;
+        private readonly PlayerFactory m_playerFactory;
 
         //TODO: отказаться от конструктора в пользу DI сервисов
-        public PlayerInitSystem(GameObject transform)
+        public PlayerInitSystem(PlayerFactory playerFactory)
         {
-            m_player = transform;
+            m_playerFactory = playerFactory;
         }
 
         public void Init(IProtoSystems systems)
         {
-            var playerFactory = new PlayerFactory(m_player);
-            playerFactory.Create(systems.World());
+            m_playerFactory.Create(systems.World());
         }
     }
 }

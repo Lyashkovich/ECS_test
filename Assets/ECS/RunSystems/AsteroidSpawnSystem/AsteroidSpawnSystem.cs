@@ -1,6 +1,6 @@
 using ECS.ECSCommon.Aspects;
 using ECS.ECSCommon.CommonComponents.TagComponents;
-using ECS.ECSCommon.EntityFactory;
+using ECS.RunSystems.Services;
 using Leopotam.EcsProto;
 using Leopotam.EcsProto.QoL;
 using UnityEngine;
@@ -11,23 +11,9 @@ namespace ECS.RunSystems.AsteroidSpawnSystem
     {
         [DI] private GameRootAspect m_aspect;
         [DI] private ProtoWorld m_world;
+        [DI] private AsteroidsService m_service;
 
-        private readonly AsteroidFactory m_asteroidFactory;
-
-        // Настройка: минимальное и максимальное количество астероидов на экране
-        private const int MinAsteroids = 4;
-        private const int MaxAsteroids = 10;
-
-        // Задержка между спавнами (чтобы не спавнить все сразу в одном кадре)
-        private float m_spawnTimer = 0f;
-        private const float SpawnDelay = 1.5f; // секунд между спавнами
-
-
-        public AsteroidSpawnSystem(AsteroidFactory asteroidFactory)
-        {
-            m_asteroidFactory = asteroidFactory;
-        }
-
+        private float m_spawnTimer;
 
         public void Run()
         {
@@ -40,12 +26,12 @@ namespace ECS.RunSystems.AsteroidSpawnSystem
                 currentCount++;
             }
 
-            if (currentCount >= MaxAsteroids)
+            if (currentCount >= m_service.MaxAsteroids)
             {
                 return;
             }
 
-            if (currentCount >= MinAsteroids)
+            if (currentCount >= m_service.MinAsteroids)
             {
                 return;
             }
@@ -57,12 +43,11 @@ namespace ECS.RunSystems.AsteroidSpawnSystem
                 return;
             }
 
-            // Спавним один большой астероид
-            m_asteroidFactory.Create(m_world, GetSafeSpawnPosition(), AsteroidSize.Large);
+            var position = GetSafeSpawnPosition();
 
-            m_spawnTimer = SpawnDelay;
+            m_service.AsteroidFactory.Create(m_world, position.x, position.y, AsteroidSize.Large);
 
-            Debug.Log($"Spawned new asteroid. Total: {currentCount + 1}");
+            m_spawnTimer = m_service.SpawnDelay;
         }
 
         private Vector2 GetSafeSpawnPosition()

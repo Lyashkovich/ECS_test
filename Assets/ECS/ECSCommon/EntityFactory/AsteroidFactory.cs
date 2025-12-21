@@ -50,9 +50,11 @@ namespace ECS.ECSCommon.EntityFactory
             }
         }
 
-        public ProtoEntity Create(ProtoWorld world, Vector2 position, AsteroidSize size,
+        public ProtoEntity Create(ProtoWorld world, float x, float y, AsteroidSize size,
             Vector2? initialVelocity = null)
         {
+            var position = new Vector2(x, y);
+
             var asteroidAspect = (AsteroidAspect)world.Aspect(typeof(AsteroidAspect));
 
             var prefab = size switch
@@ -141,6 +143,7 @@ namespace ECS.ECSCommon.EntityFactory
 
             if (size == AsteroidSize.Small)
             {
+                Destroy(originalEntity, asteroidAspect, world);
                 return;
             }
 
@@ -151,7 +154,8 @@ namespace ECS.ECSCommon.EntityFactory
             for (var i = 0; i < count; i++)
             {
                 var offset = Random.insideUnitCircle * 1.5f;
-                Create(world, hitPosition + offset, childSize);
+
+                Create(world, hitPosition.x + offset.x, hitPosition.y + offset.y, childSize);
             }
 
             Destroy(originalEntity, asteroidAspect, world);

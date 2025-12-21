@@ -12,5 +12,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 4fd8ebb3802a4fee9a2177bff534102b, type: 3}
   m_Name: UnityWorldConfig
   m_EditorClassIdentifier: 
+  PlayerStats: {fileID: 11400000, guid: fd2e2006521f496439de0de730b370ef, type: 2}
+  AsteroidsConfig: {fileID: 11400000, guid: 35313d8f106d01b4997c69ba3ff49323, type: 2}
   PlayerViewPrefab: {fileID: 7455644559680025721, guid: 124f26c647df3554391169979f85dba7, type: 3}
-  AsteroidViewPrefab: {fileID: 0}
+  BulletViewPrefab: {fileID: 3405346590478033170, guid: a6c1fd3852957e3428bc8900759b2b2c, type: 3}
+  SmallAsteroidViewPrefab: {fileID: 2325758118823893506, guid: 7f3fd229b5436db4db99999f099dca99, type: 3}
+  MediumAsteroidViewPrefab: {fileID: 5874622588495260124, guid: 3d083021879571d4ba241e531e9bb718, type: 3}
+  LargeAsteroidViewPrefab: {fileID: 1801101492407562674, guid: 48aec66edca074d4680579588400e8af, type: 3}

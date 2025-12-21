@@ -1,5 +1,5 @@
 using ECS.ECSCommon.Aspects;
-using ECS.ECSCommon.EntityFactory;
+using ECS.RunSystems.Services;
 using Leopotam.EcsProto;
 using Leopotam.EcsProto.QoL;
 
@@ -9,13 +9,7 @@ namespace ECS.RunSystems.CollisionGroupSystem.System
     {
         [DI] private GameRootAspect m_aspect;
         [DI] private ProtoWorld m_protoWorld;
-
-        private readonly AsteroidFactory m_asteroidFactory;
-
-        public CollisionSystem(AsteroidFactory asteroidFactory)
-        {
-            m_asteroidFactory = asteroidFactory;
-        }
+        [DI] private AsteroidsService asteroidsService;
 
         public void Run()
         {
@@ -26,12 +20,12 @@ namespace ECS.RunSystems.CollisionGroupSystem.System
                 ref var bulletPos = ref bullet.Move.Position.Get(bulletE);
                 ref var bulletRad = ref bullet.Radius.Get(bulletE);
 
-                foreach (var astE in m_aspect.AsteroidAspect.AsteroidsTag)
+                foreach (var asteroidE in m_aspect.AsteroidAspect.AsteroidsTag)
                 {
                     var asteroid = m_aspect.AsteroidAspect;
 
-                    ref var astPos = ref asteroid.Move.Position.Get(astE);
-                    ref var astRad = ref asteroid.Radius.Get(astE);
+                    ref var astPos = ref asteroid.Move.Position.Get(asteroidE);
+                    ref var astRad = ref asteroid.Radius.Get(asteroidE);
 
                     // Проверка: расстояние < сумма радиусов
                     var distSq = (bulletPos.Position - astPos.Position).sqrMagnitude;
@@ -41,12 +35,12 @@ namespace ECS.RunSystems.CollisionGroupSystem.System
                     {
                         // Столкновение! Добавляем события
                         ref var collision = ref bullet.Collision.Add(bulletE);
-                        collision.OtherEntity = astE;
+                        collision.OtherEntity = asteroidE;
 
                         // Помечаем на удаление
                         bullet.Destroy.Add(bulletE);
 
-                        m_asteroidFactory.Split(m_protoWorld, astE, astPos.Position);
+                        asteroidsService.AsteroidFactory.Split(m_protoWorld, asteroidE, astPos.Position);
                     }
                 }
             }

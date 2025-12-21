@@ -9,20 +9,21 @@ namespace ECS.ECSCommon.EntityFactory
     /// </summary>
     public class PlayerFactory : IEntityFactory
     {
-        private GameObject m_player;
+        private readonly GameObject m_player;
+        private readonly Transform m_parent;
 
         //TODO: Убрать хардкод
         private readonly Vector2 min = new Vector2(-35, -20);
         private readonly Vector2 max = new Vector2(35, 20);
 
-        public PlayerFactory(GameObject playerView)
+        public PlayerFactory(GameObject playerView, Transform parent)
         {
             m_player = playerView;
+            m_parent = parent;
         }
 
         public ProtoEntity Create(ProtoWorld world)
         {
-            //Навешивание компонентов
             var playerAspect = (PlayerAspect)world.Aspect(typeof(PlayerAspect));
             ref var playerTag = ref playerAspect.Tag.NewEntity(out ProtoEntity entity);
             ref var input = ref playerAspect.Input.Input.Add(entity);
@@ -36,10 +37,17 @@ namespace ECS.ECSCommon.EntityFactory
             bounds.Min = min;
             bounds.Max = max;
 
-            //Инициализация компонентов
-            trRef.Transform = m_player.transform;
+            var playerGo = SpawnNew(position.Position);
+            playerGo.transform.position = position.Position;
+
+            trRef.Transform = playerGo.transform;
 
             return entity;
+        }
+
+        private GameObject SpawnNew(Vector3 position)
+        {
+            return Object.Instantiate(m_player, position, Quaternion.identity, m_parent.transform);
         }
     }
 }

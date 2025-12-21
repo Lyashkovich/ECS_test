@@ -8,6 +8,11 @@ namespace ECS.ECSCommon.Aspects
     /// <summary>
     /// Контейнер Аспектов
     /// </summary>
+
+
+
+    // TODO: применить DI
+    // TODO: перераспределить компоненты в аспектах
     public class GameRootAspect : ProtoAspectInject
     {
         public readonly ProtoWorld World;
