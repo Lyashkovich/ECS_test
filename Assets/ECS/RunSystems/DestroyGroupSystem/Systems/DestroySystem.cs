@@ -23,14 +23,13 @@ namespace ECS.RunSystems.DestroyGroupSystem.Systems
             m_bulletFactory = bulletFactory;
         }
 
+        //УБивается entity игрока
         public void Run()
         {
             var bullet = m_aspect.BulletAspect;
 
             foreach (var e in bullet.Destroy)
             {
-                Debug.Log("Entity Destroy ID: " + e);
-
                 bullet.Destroy.Del(e);
 
                 if (bullet.Collision.Has(e))
@@ -46,6 +45,13 @@ namespace ECS.RunSystems.DestroyGroupSystem.Systems
             foreach (var e in asteroid.Destroy)
             {
                 m_service.AsteroidFactory.Destroy(e, asteroid, m_protoWorld);
+            }
+
+            var player = m_aspect.PlayerAspect;
+
+            foreach (var e in player.Destroy)
+            {
+                Debug.LogError("-1 жизнь");
             }
         }
     }

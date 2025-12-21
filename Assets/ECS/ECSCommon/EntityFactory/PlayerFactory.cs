@@ -31,6 +31,8 @@ namespace ECS.ECSCommon.EntityFactory
             ref var rotation = ref playerAspect.Move.Rotation.Add(entity);
             ref var velocity = ref playerAspect.Move.Move.Velocity.Add(entity);
             ref var trRef = ref playerAspect.Move.Move.Transform.Add(entity);
+            ref var radius = ref playerAspect.Radius.Add(entity);
+            radius.Value = 2f;
 
             //TODO: ак будто бы нужно что-то более общее
             ref var bounds = ref playerAspect.Move.Move.Bounds.Add(entity);
