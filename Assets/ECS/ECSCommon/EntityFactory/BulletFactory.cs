@@ -100,6 +100,8 @@ namespace ECS.ECSCommon.EntityFactory
             if (!m_activeBullets.TryGetValue(entityId, out GameObject bulletGo))
             {
                 // Если по какой-то причине не нашли — просто удаляем сущность
+                UnityEngine.Debug.LogError(entity.GetHashCode());
+
                 world.DelEntity(entity);
                 return;
             }
@@ -109,6 +111,7 @@ namespace ECS.ECSCommon.EntityFactory
             bulletGo.SetActive(false);
             m_pool.Enqueue(bulletGo);
 
+            UnityEngine.Debug.LogError(entity.GetHashCode());
             world.DelEntity(entity);
         }
 

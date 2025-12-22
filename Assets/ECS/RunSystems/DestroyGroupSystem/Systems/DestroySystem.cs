@@ -1,5 +1,7 @@
 using ECS.ECSCommon.Aspects;
+using ECS.ECSCommon.CommonComponents.TagComponents;
 using ECS.ECSCommon.EntityFactory;
+using ECS.RunSystems.DestroyGroupSystem.Component;
 using ECS.RunSystems.Services;
 using Leopotam.EcsProto;
 using Leopotam.EcsProto.QoL;
@@ -17,19 +19,25 @@ namespace ECS.RunSystems.DestroyGroupSystem.Systems
         [DI] private AsteroidsService m_service;
 
         private readonly BulletFactory m_bulletFactory;
+        private readonly PlayerFactory m_playerFactory;
 
-        public DestroySystem(BulletFactory bulletFactory)
+        [DI] private readonly ProtoIt m_bulletIt = new(It.Inc<BulletTag, DestroyEvent>());
+        [DI] private readonly ProtoIt m_asteroidIt = new(It.Inc<AsteroidTag, DestroyEvent>());
+        [DI] private readonly ProtoIt m_playerIt = new(It.Inc<PlayerTag, DestroyEvent>());
+
+        public DestroySystem(BulletFactory bulletFactory, PlayerFactory playerFactory)
         {
             m_bulletFactory = bulletFactory;
+            m_playerFactory = playerFactory;
         }
 
         //УБивается entity игрока
         public void Run()
         {
-            var bullet = m_aspect.BulletAspect;
-
-            foreach (var e in bullet.Destroy)
+            foreach (var e in m_bulletIt)
             {
+                var bullet = m_aspect.BulletAspect;
+
                 bullet.Destroy.Del(e);
 
                 if (bullet.Collision.Has(e))
@@ -40,18 +48,16 @@ namespace ECS.RunSystems.DestroyGroupSystem.Systems
                 m_bulletFactory.Destroy(e, m_protoWorld);
             }
 
-            var asteroid = m_aspect.AsteroidAspect;
-
-            foreach (var e in asteroid.Destroy)
+            foreach (var e in m_asteroidIt)
             {
-                m_service.AsteroidFactory.Destroy(e, asteroid, m_protoWorld);
+                m_service.AsteroidFactory.Destroy(e, m_aspect.AsteroidAspect, m_protoWorld);
             }
 
-            var player = m_aspect.PlayerAspect;
-
-            foreach (var e in player.Destroy)
+            foreach (var e in m_playerIt)
             {
-                Debug.LogError("-1 жизнь");
+                m_playerFactory.Destroy(e, m_protoWorld);
+
+                Debug.LogError("DELETE");
             }
         }
     }

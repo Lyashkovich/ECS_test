@@ -6,6 +6,7 @@ using ECS.ECSCommon.EntityFactory;
 using ECS.InitSystems;
 using ECS.RunSystems.AsteroidSpawnSystem;
 using ECS.RunSystems.CollisionGroupSystem.System;
+using ECS.RunSystems.DestroyGroupSystem;
 using ECS.RunSystems.DestroyGroupSystem.Systems;
 using ECS.RunSystems.InputGroupSystem.System;
 using ECS.RunSystems.LifetimeGroupSystem.Systems;
@@ -113,10 +114,10 @@ namespace ECS.ECSCommon
 
             m_initSystems
                 .AddModule(new AutoInjectModule())
-                .AddSystem(new PlayerInputSystem())
+                //.AddSystem(new PlayerInputSystem())
                 .AddSystem(new PlayerInitSystem(m_playerFactory))
                 .AddSystem(new AsteroidsInitSystem())
-                .AddSystem(new ECSWorldDebugSystem(), -1)
+                //.AddSystem(new ECSWorldDebugSystem(), -1)
                 .AddService(m_playerInfoService)
                 .AddService(m_asteroidsService)
                 .Init();
@@ -135,7 +136,8 @@ namespace ECS.ECSCommon
                 .AddSystem(new TeleportSystem())
                 .AddSystem(new CollisionSystem())
                 .AddSystem(new LifetimeSystem())
-                .AddSystem(new DestroySystem(m_bulletFactory))
+                .AddSystem(new PlayerLiveCheckerSystem())
+                .AddSystem(new DestroySystem(m_bulletFactory, m_playerFactory))
                 .AddSystem(new AsteroidSpawnSystem())
                 .AddSystem(new TransformSyncSystem(), -1)
                 .AddSystem(new ECSWorldDebugSystem(), -99)

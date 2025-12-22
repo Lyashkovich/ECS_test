@@ -62,13 +62,10 @@ namespace ECS.RunSystems.CollisionGroupSystem.System
 
                     if (distSq < (playerRadius + astRadius) * (playerRadius + astRadius))
                     {
-                        m_asteroidsService.AsteroidFactory.Split(m_protoWorld, asteroidE, astPos.Position);
+                        m_asteroidsService.AsteroidFactory.Destroy(asteroidE, asteroidAspect, m_protoWorld);
 
                         ref var collision = ref playerAspect.Collision.Add(playerE);
                         collision.OtherEntity = asteroidE;
-
-                        playerAspect.Destroy.Add(playerE);
-
                         break;
                     }
                 }

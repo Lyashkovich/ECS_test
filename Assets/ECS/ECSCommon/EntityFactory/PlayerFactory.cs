@@ -9,16 +9,19 @@ namespace ECS.ECSCommon.EntityFactory
     /// </summary>
     public class PlayerFactory : IEntityFactory
     {
-        private readonly GameObject m_player;
+        private readonly GameObject m_playerPrefab;
         private readonly Transform m_parent;
 
         //TODO: Убрать хардкод
         private readonly Vector2 min = new Vector2(-35, -20);
         private readonly Vector2 max = new Vector2(35, 20);
 
-        public PlayerFactory(GameObject playerView, Transform parent)
+
+        private GameObject m_playerGo;
+
+        public PlayerFactory(GameObject playerPrefabView, Transform parent)
         {
-            m_player = playerView;
+            m_playerPrefab = playerPrefabView;
             m_parent = parent;
         }
 
@@ -39,17 +42,24 @@ namespace ECS.ECSCommon.EntityFactory
             bounds.Min = min;
             bounds.Max = max;
 
-            var playerGo = SpawnNew(position.Position);
-            playerGo.transform.position = position.Position;
+            m_playerGo = SpawnNew(position.Position);
+            m_playerGo.transform.position = position.Position;
 
-            trRef.Transform = playerGo.transform;
+            trRef.Transform = m_playerGo.transform;
 
             return entity;
         }
 
+        public void Destroy(ProtoEntity entity, ProtoWorld world)
+        {
+            m_playerGo.SetActive(false);
+
+            world.DelEntity(entity);
+        }
+
         private GameObject SpawnNew(Vector3 position)
         {
-            return Object.Instantiate(m_player, position, Quaternion.identity, m_parent.transform);
+            return Object.Instantiate(m_playerPrefab, position, Quaternion.identity, m_parent.transform);
         }
     }
 }
