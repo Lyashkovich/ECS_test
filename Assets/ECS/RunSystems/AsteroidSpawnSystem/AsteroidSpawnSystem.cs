@@ -19,7 +19,7 @@ namespace ECS.RunSystems.AsteroidSpawnSystem
         {
             var currentCount = 0;
 
-            var asteroid = m_aspect.AsteroidTag;
+            var asteroid = m_aspect.AsteroidAspect.AsteroidsTag;
 
             foreach (var _ in asteroid)
             {

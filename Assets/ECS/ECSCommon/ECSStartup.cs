@@ -3,6 +3,7 @@ using ECS.ECSCommon.Aspects;
 using ECS.ECSCommon.CommonComponents;
 using ECS.ECSCommon.Debug;
 using ECS.ECSCommon.EntityFactory;
+using ECS.ECSCommon.Systems;
 using ECS.InitSystems;
 using ECS.RunSystems.AsteroidSpawnSystem;
 using ECS.RunSystems.CollisionGroupSystem.System;
@@ -130,6 +131,7 @@ namespace ECS.ECSCommon
             //TODO: разбить на модули
             m_runSystems
                 .AddModule(new AutoInjectModule())
+                .AddSystem(new GameFlowSystem())
                 .AddSystem(new PlayerInputSystem())
                 .AddSystem(new PlayerShootSystem(m_bulletFactory))
                 .AddSystem(new MoveSystem())
