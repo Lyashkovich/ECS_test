@@ -50,8 +50,8 @@ namespace ECS.ECSCommon
 
         private PlayerInfoService m_playerInfoService;
         private AsteroidsService m_asteroidsService;
-        private BulletFactory m_bulletFactory;
-        private PlayerFactory m_playerFactory;
+        private BulletService m_bulletService;
+
 
         private void Awake()
         {
@@ -66,20 +66,22 @@ namespace ECS.ECSCommon
 
         private void InitServices()
         {
-            m_playerInfoService = new PlayerInfoService
+            var playerFactory = new PlayerFactory(m_unityWorldConfig.PlayerViewPrefab, m_map.transform);
+
+            var playerInfo = new PlayerInfo()
             {
-                PlayerInfo = new PlayerInfo()
-                {
-                    Health = m_unityWorldConfig.PlayerStats.Value.Health,
-                    PlayerTurnSpeed = m_unityWorldConfig.PlayerStats.Value.PlayerTurnSpeed,
-                    ThrustPower = m_unityWorldConfig.PlayerStats.Value.ThrustPower,
-                    AttenuationPower = m_unityWorldConfig.PlayerStats.Value.AttenuationPower,
-                    GunsCount = m_unityWorldConfig.PlayerStats.Value.GunsCount
-                }
+                Health = m_unityWorldConfig.PlayerStats.Value.Health,
+                PlayerTurnSpeed = m_unityWorldConfig.PlayerStats.Value.PlayerTurnSpeed,
+                ThrustPower = m_unityWorldConfig.PlayerStats.Value.ThrustPower,
+                AttenuationPower = m_unityWorldConfig.PlayerStats.Value.AttenuationPower,
+                GunsCount = m_unityWorldConfig.PlayerStats.Value.GunsCount
             };
 
+            m_playerInfoService = new PlayerInfoService(playerFactory, playerInfo);
 
-            m_bulletFactory = new BulletFactory(m_unityWorldConfig.BulletViewPrefab, m_map.transform);
+
+            m_bulletService =
+                new BulletService(new BulletFactory(m_unityWorldConfig.BulletViewPrefab, m_map.transform));
 
             var asteroidFactory =
                 new AsteroidFactory(m_unityWorldConfig.LargeAsteroidViewPrefab,
@@ -92,8 +94,6 @@ namespace ECS.ECSCommon
                 m_unityWorldConfig.AsteroidsConfig.LargeAsteroidInfo,
                 m_unityWorldConfig.AsteroidsConfig.MediumAsteroidInfo,
                 m_unityWorldConfig.AsteroidsConfig.SmallAsteroidInfo, asteroidFactory);
-
-            m_playerFactory = new PlayerFactory(m_unityWorldConfig.PlayerViewPrefab, m_map.transform);
         }
 
         private void InitWorld()
@@ -115,10 +115,8 @@ namespace ECS.ECSCommon
 
             m_initSystems
                 .AddModule(new AutoInjectModule())
-                //.AddSystem(new PlayerInputSystem())
-                .AddSystem(new PlayerInitSystem(m_playerFactory))
+                .AddSystem(new PlayerInitSystem())
                 .AddSystem(new AsteroidsInitSystem())
-                //.AddSystem(new ECSWorldDebugSystem(), -1)
                 .AddService(m_playerInfoService)
                 .AddService(m_asteroidsService)
                 .Init();
@@ -133,18 +131,19 @@ namespace ECS.ECSCommon
                 .AddModule(new AutoInjectModule())
                 .AddSystem(new GameFlowSystem())
                 .AddSystem(new PlayerInputSystem())
-                .AddSystem(new PlayerShootSystem(m_bulletFactory))
+                .AddSystem(new PlayerShootSystem())
                 .AddSystem(new MoveSystem())
                 .AddSystem(new TeleportSystem())
                 .AddSystem(new CollisionSystem())
                 .AddSystem(new LifetimeSystem())
                 .AddSystem(new PlayerLiveCheckerSystem())
-                .AddSystem(new DestroySystem(m_bulletFactory, m_playerFactory))
+                .AddSystem(new DestroySystem())
                 .AddSystem(new AsteroidSpawnSystem())
                 .AddSystem(new TransformSyncSystem(), -1)
                 .AddSystem(new ECSWorldDebugSystem(), -99)
                 .AddService(m_playerInfoService)
                 .AddService(m_asteroidsService)
+                .AddService(m_bulletService)
                 .Init();
         }
 

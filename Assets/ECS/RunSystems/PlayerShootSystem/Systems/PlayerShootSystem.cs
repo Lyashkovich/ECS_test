@@ -1,21 +1,19 @@
 using ECS.ECSCommon.Aspects;
 using ECS.ECSCommon.EntityFactory;
+using ECS.RunSystems.Services;
 using Leopotam.EcsProto;
 using Leopotam.EcsProto.QoL;
 
 namespace ECS.RunSystems.PlayerShootSystem.Systems
 {
+    /// <summary>
+    /// Система создает пули по fire еквесту от игрока
+    /// </summary>
     public class PlayerShootSystem : IProtoRunSystem
     {
         [DI] private GameRootAspect m_aspect;
         [DI] private ProtoWorld m_protoWorld;
-
-        private readonly BulletFactory m_bulletFactory;
-
-        public PlayerShootSystem(BulletFactory bulletFactory)
-        {
-            m_bulletFactory = bulletFactory;
-        }
+        [DI] private BulletService m_bulletService;
 
         public void Run()
         {
@@ -26,7 +24,7 @@ namespace ECS.RunSystems.PlayerShootSystem.Systems
                 ref var playerPos = ref playerAspect.Move.Move.Position.Get(playerE);
                 ref var playerRot = ref playerAspect.Move.Rotation.Get(playerE);
 
-                var bullet = m_bulletFactory.Create(m_protoWorld, ref playerPos, ref playerRot);
+                var bullet = m_bulletService.BulletFactory.Create(m_protoWorld, ref playerPos, ref playerRot);
                 playerAspect.Input.FireRequest.Del(playerE);
             }
         }

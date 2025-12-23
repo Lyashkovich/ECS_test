@@ -1,63 +1,52 @@
 using ECS.ECSCommon.Aspects;
 using ECS.ECSCommon.CommonComponents.TagComponents;
-using ECS.ECSCommon.EntityFactory;
 using ECS.RunSystems.DestroyGroupSystem.Component;
 using ECS.RunSystems.Services;
 using Leopotam.EcsProto;
 using Leopotam.EcsProto.QoL;
-using UnityEngine;
 
 namespace ECS.RunSystems.DestroyGroupSystem.Systems
 {
     /// <summary>
-    /// ПОКА ТОЛЬКО С ПУЛЯМИ РАБОТАЕТ
+    /// Система обрабатывает удаление сущностей с компонентом Destroy
     /// </summary>
     public class DestroySystem : IProtoRunSystem
     {
         [DI] private GameRootAspect m_aspect;
         [DI] private ProtoWorld m_protoWorld;
-        [DI] private AsteroidsService m_service;
 
-        private readonly BulletFactory m_bulletFactory;
-        private readonly PlayerFactory m_playerFactory;
+        [DI] private AsteroidsService m_asteroidsService;
+        [DI] private BulletService m_bulletService;
+        [DI] private PlayerInfoService m_playerInfoService;
 
-        [DI] private readonly ProtoIt m_bulletIt = new(It.Inc<BulletTag, DestroyEvent>());
-        [DI] private readonly ProtoIt m_asteroidIt = new(It.Inc<AsteroidTag, DestroyEvent>());
-        [DI] private readonly ProtoIt m_playerIt = new(It.Inc<PlayerTag, DestroyEvent>());
+        [DI] private readonly ProtoIt m_bullets = new(It.Inc<BulletTag, DestroyEvent>());
+        [DI] private readonly ProtoIt m_asteroids = new(It.Inc<AsteroidTag, DestroyEvent>());
+        [DI] private readonly ProtoIt m_player = new(It.Inc<PlayerTag, DestroyEvent>());
 
-        public DestroySystem(BulletFactory bulletFactory, PlayerFactory playerFactory)
-        {
-            m_bulletFactory = bulletFactory;
-            m_playerFactory = playerFactory;
-        }
-
-        //УБивается entity игрока
         public void Run()
         {
-            foreach (var e in m_bulletIt)
+            foreach (var bulletE in m_bullets)
             {
                 var bullet = m_aspect.BulletAspect;
 
-                bullet.Destroy.Del(e);
+                bullet.Destroy.Del(bulletE);
 
-                if (bullet.Collision.Has(e))
+                if (bullet.Collision.Has(bulletE))
                 {
-                    bullet.Collision.Del(e);
+                    bullet.Collision.Del(bulletE);
                 }
 
-                m_bulletFactory.Destroy(e, m_protoWorld);
+                m_bulletService.BulletFactory.Destroy(bulletE, m_protoWorld);
             }
 
-            foreach (var e in m_asteroidIt)
+            foreach (var asteroidE in m_asteroids)
             {
-                m_service.AsteroidFactory.Destroy(e, m_aspect.AsteroidAspect, m_protoWorld);
+                m_asteroidsService.AsteroidFactory.Destroy(asteroidE, m_aspect.AsteroidAspect, m_protoWorld);
             }
 
-            foreach (var e in m_playerIt)
+            foreach (var playerE in m_player)
             {
-                m_playerFactory.Destroy(e, m_protoWorld);
-
-                Debug.LogError("DELETE");
+                m_playerInfoService.PlayerFactory.Destroy(playerE, m_protoWorld);
             }
         }
     }

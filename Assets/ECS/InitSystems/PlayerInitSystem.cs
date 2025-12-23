@@ -1,21 +1,16 @@
-using ECS.ECSCommon.EntityFactory;
+using ECS.RunSystems.Services;
 using Leopotam.EcsProto;
+using Leopotam.EcsProto.QoL;
 
 namespace ECS.InitSystems
 {
     public class PlayerInitSystem : IProtoInitSystem
     {
-        private readonly PlayerFactory m_playerFactory;
-
-        //TODO: отказаться от конструктора в пользу DI сервисов
-        public PlayerInitSystem(PlayerFactory playerFactory)
-        {
-            m_playerFactory = playerFactory;
-        }
+        [DI] private PlayerInfoService m_playerInfoService;
 
         public void Init(IProtoSystems systems)
         {
-            m_playerFactory.Create(systems.World());
+            m_playerInfoService.PlayerFactory.Create(systems.World());
         }
     }
 }
