@@ -12,6 +12,10 @@ namespace GameConfig.AsteroidsConfig
         public AsteroidInfo MediumAsteroidInfo;
         public AsteroidInfo SmallAsteroidInfo;
 
+        public GameObject SmallAsteroidViewPrefab;
+        public GameObject MediumAsteroidViewPrefab;
+        public GameObject LargeAsteroidViewPrefab;
+
         public AsteroidsSpawnInfo AsteroidsSpawnInfo;
     }
 
@@ -21,6 +25,7 @@ namespace GameConfig.AsteroidsConfig
         public AsteroidSize Size;
         public int Health;
         public float Speed;
+        public float Radius;
         public float Score;
     }
 

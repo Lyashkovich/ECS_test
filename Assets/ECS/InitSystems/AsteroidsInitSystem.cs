@@ -9,7 +9,7 @@ namespace ECS.InitSystems
     public class AsteroidsInitSystem : IProtoInitSystem
     {
         [DI] private AsteroidsService m_info;
-        private const float SPAWN_MIN_RADIUS = 12f;
+        private const float SPAWN_MIN_RADIUS = 20f;
 
         public void Init(IProtoSystems systems)
         {
@@ -23,7 +23,7 @@ namespace ECS.InitSystems
                 m_info.AsteroidFactory.Create(world,
                     x: (float)Math.Cos(angle) * SPAWN_MIN_RADIUS,
                     y: (float)Math.Sin(angle) * SPAWN_MIN_RADIUS,
-                    AsteroidSize.Large);
+                    m_info.LargeAsteroidInfo);
             }
         }
     }

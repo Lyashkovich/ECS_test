@@ -11,7 +11,7 @@ namespace ECS.RunSystems.Services
         public readonly PlayerInfo PlayerInfo;
         public readonly PlayerFactory PlayerFactory;
 
-        public PlayerInfoService(PlayerFactory playerFactory, PlayerInfo playerInfo)
+        public PlayerInfoService(PlayerInfo playerInfo, PlayerFactory playerFactory)
         {
             PlayerFactory = playerFactory;
             PlayerInfo = playerInfo;

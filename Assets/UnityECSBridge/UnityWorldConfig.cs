@@ -13,8 +13,6 @@ namespace UnityECSBridge
         //View
         public GameObject PlayerViewPrefab;
         public GameObject BulletViewPrefab;
-        public GameObject SmallAsteroidViewPrefab;
-        public GameObject MediumAsteroidViewPrefab;
-        public GameObject LargeAsteroidViewPrefab;
+
     }
 }

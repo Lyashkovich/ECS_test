@@ -11,7 +11,7 @@ namespace ECS.RunSystems.AsteroidSpawnSystem
     {
         [DI] private GameRootAspect m_aspect;
         [DI] private ProtoWorld m_world;
-        [DI] private AsteroidsService m_service;
+        [DI] private AsteroidsService m_asteroidsService;
 
         private float m_spawnTimer;
 
@@ -26,12 +26,12 @@ namespace ECS.RunSystems.AsteroidSpawnSystem
                 currentCount++;
             }
 
-            if (currentCount >= m_service.MaxAsteroids)
+            if (currentCount >= m_asteroidsService.MaxAsteroids)
             {
                 return;
             }
 
-            if (currentCount >= m_service.MinAsteroids)
+            if (currentCount >= m_asteroidsService.MinAsteroids)
             {
                 return;
             }
@@ -45,9 +45,10 @@ namespace ECS.RunSystems.AsteroidSpawnSystem
 
             var position = GetSafeSpawnPosition();
 
-            m_service.AsteroidFactory.Create(m_world, position.x, position.y, AsteroidSize.Large);
+            m_asteroidsService.AsteroidFactory.Create(m_world, position.x, position.y,
+                m_asteroidsService.LargeAsteroidInfo);
 
-            m_spawnTimer = m_service.SpawnDelay;
+            m_spawnTimer = m_asteroidsService.SpawnDelay;
         }
 
         private Vector2 GetSafeSpawnPosition()
