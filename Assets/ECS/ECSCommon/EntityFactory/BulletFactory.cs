@@ -57,7 +57,7 @@ namespace ECS.ECSCommon.EntityFactory
             var entityId = entity.GetHashCode();
 
             var radians = playerRot.Angle * Mathf.Deg2Rad;
-            var forward = new Vector2(Mathf.Cos(radians), Mathf.Sin(radians));
+            var forward = new System.Numerics.Vector2(Mathf.Cos(radians), Mathf.Sin(radians));
 
             ref var pos = ref bulletAspect.Move.Position.Add(entity);
             pos.Position = playerPos.Position + forward * BulletOffset;
@@ -72,8 +72,10 @@ namespace ECS.ECSCommon.EntityFactory
             rad.Value = 1f;
 
             // спавним и связываем по ID
-            var bulletGo = m_pool.Count > 0 ? TakeFromPool(pos.Position) : SpawnNew(pos.Position);
-            bulletGo.transform.position = pos.Position;
+            var position = new Vector2(pos.Position.X, pos.Position.Y);
+
+            var bulletGo = m_pool.Count > 0 ? TakeFromPool(position) : SpawnNew(position);
+            bulletGo.transform.position = new Vector2(pos.Position.X, pos.Position.Y);
             m_activeBullets[entityId] = bulletGo;
 
             var tr = bulletGo.transform;
@@ -81,7 +83,7 @@ namespace ECS.ECSCommon.EntityFactory
             ref var trRef = ref bulletAspect.Move.Transform.Add(entity);
             trRef.Transform = tr;
 
-            tr.position = pos.Position;
+            tr.position = position;
             var angles = tr.eulerAngles;
             angles.z = playerRot.Angle;
             tr.eulerAngles = angles;
@@ -112,12 +114,12 @@ namespace ECS.ECSCommon.EntityFactory
             world.DelEntity(entity);
         }
 
-        private GameObject SpawnNew(Vector3 position)
+        private GameObject SpawnNew(Vector2 position)
         {
             return Object.Instantiate(m_bullet, position, Quaternion.identity, m_parent.transform);
         }
 
-        private GameObject TakeFromPool(Vector3 position)
+        private GameObject TakeFromPool(Vector2 position)
         {
             var gameObject = m_pool.Dequeue();
             gameObject.transform.position = position;

@@ -109,7 +109,6 @@ namespace ECS.ECSCommon
             m_initSystems
                 .AddModule(new AutoInjectModule())
                 .AddSystem(new PlayerInitSystem())
-                .AddSystem(new AsteroidsInitSystem())
                 .AddService(m_playerInfoService)
                 .AddService(m_asteroidsService)
                 .Init();

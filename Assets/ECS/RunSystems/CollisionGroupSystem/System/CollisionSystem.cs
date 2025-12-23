@@ -28,7 +28,7 @@ namespace ECS.RunSystems.CollisionGroupSystem.System
                     ref var astPos = ref asteroid.Move.Position.Get(asteroidE);
                     ref var astRad = ref asteroid.Radius.Get(asteroidE);
 
-                    var distSq = (bulletPos.Position - astPos.Position).sqrMagnitude;
+                    var distSq = (bulletPos.Position - astPos.Position).LengthSquared();
                     var radSum = bulletRad.Value + astRad.Value;
 
                     if (distSq < radSum * radSum)
@@ -38,7 +38,8 @@ namespace ECS.RunSystems.CollisionGroupSystem.System
 
                         bullet.Destroy.Add(bulletE);
 
-                        m_asteroidsService.AsteroidFactory.Split(m_protoWorld, asteroidE, astPos.Position);
+                        m_asteroidsService.AsteroidFactory.Split(m_protoWorld, asteroidE, astPos.Position.X,
+                            astPos.Position.Y);
                     }
                 }
             }
@@ -58,7 +59,7 @@ namespace ECS.RunSystems.CollisionGroupSystem.System
                     ref var astPos = ref asteroidAspect.Move.Position.Get(asteroidE);
                     var astRadius = asteroidAspect.Radius.Get(asteroidE).Value;
 
-                    var distSq = (playerPos.Position - astPos.Position).sqrMagnitude;
+                    var distSq = (playerPos.Position - astPos.Position).LengthSquared();
 
                     if (distSq < (playerRadius + astRadius) * (playerRadius + astRadius))
                     {

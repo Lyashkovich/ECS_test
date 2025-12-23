@@ -1,4 +1,4 @@
-using UnityEngine;
+using System.Numerics;
 using ECS.ECSCommon.Aspects;
 using ECS.ECSCommon.CommonComponents.TagComponents;
 using Leopotam.EcsProto;
@@ -27,7 +27,7 @@ namespace ECS.RunSystems.MovementGroupSystem.Systems
 
                 ref var bounds = ref m_aspect.MoveAspect.Bounds.Get(e);
 
-                pos.Position = WrapPosition(pos.Position, bounds.Min, bounds.Max);
+                pos.Position = WrapPosition(pos.Position.X, pos.Position.Y, bounds.Min, bounds.Max);
             }
 
             foreach (var e in m_asteroidsIt)
@@ -38,32 +38,34 @@ namespace ECS.RunSystems.MovementGroupSystem.Systems
 
                 ref var bounds = ref m_aspect.AsteroidAspect.Move.Bounds.Get(e);
 
-                pos.Position = WrapPosition(pos.Position, bounds.Min, bounds.Max);
+                pos.Position = WrapPosition(pos.Position.X, pos.Position.Y, bounds.Min, bounds.Max);
             }
         }
 
-        private Vector2 WrapPosition(Vector2 pos, Vector2 min, Vector2 max)
+        private Vector2 WrapPosition(float x, float y, Vector2 min, Vector2 max)
         {
-            var width = max.x - min.x;
-            var height = max.y - min.y;
+            var width = max.X - min.X;
+            var height = max.Y - min.Y;
 
-            if (pos.x > max.x)
+            if (x > max.X)
             {
-                pos.x -= width;
+                x -= width;
             }
-            else if (pos.x < min.x)
+            else if (x < min.X)
             {
-                pos.x += width;
+                x += width;
             }
 
-            if (pos.y > max.y)
+            if (y > max.Y)
             {
-                pos.y -= height;
+                y -= height;
             }
-            else if (pos.y < min.y)
+            else if (y < min.Y)
             {
-                pos.y += height;
+                y += height;
             }
+
+            var pos = new Vector2(x, y);
 
             return pos;
         }

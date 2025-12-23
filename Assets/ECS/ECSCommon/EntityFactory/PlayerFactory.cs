@@ -13,9 +13,8 @@ namespace ECS.ECSCommon.EntityFactory
         private readonly Transform m_parent;
 
         //TODO: Убрать хардкод
-        private readonly Vector2 min = new Vector2(-35, -20);
-        private readonly Vector2 max = new Vector2(35, 20);
-
+        private readonly System.Numerics.Vector2 min = new(-35, -20);
+        private readonly System.Numerics.Vector2 max = new(35, 20);
 
         private GameObject m_playerGo;
 
@@ -42,8 +41,10 @@ namespace ECS.ECSCommon.EntityFactory
             bounds.Min = min;
             bounds.Max = max;
 
-            m_playerGo = SpawnNew(position.Position);
-            m_playerGo.transform.position = position.Position;
+            var unityVector2 = new Vector3(position.Position.X, position.Position.Y);
+
+            m_playerGo = SpawnNew(unityVector2);
+            m_playerGo.transform.position = unityVector2;
 
             trRef.Transform = m_playerGo.transform;
 
@@ -57,7 +58,7 @@ namespace ECS.ECSCommon.EntityFactory
             world.DelEntity(entity);
         }
 
-        private GameObject SpawnNew(Vector3 position)
+        private GameObject SpawnNew(Vector2 position)
         {
             return Object.Instantiate(m_playerPrefab, position, Quaternion.identity, m_parent.transform);
         }

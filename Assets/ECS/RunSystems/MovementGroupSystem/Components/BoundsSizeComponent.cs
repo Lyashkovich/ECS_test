@@ -1,4 +1,4 @@
-using UnityEngine;
+using System.Numerics;
 
 namespace ECS.RunSystems.MovementGroupSystem.Components
 {

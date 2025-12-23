@@ -20,7 +20,7 @@ namespace UnityECSBridge.SyncSystems
                 ref var pos = ref m_aspect.MoveAspect.Position.Get(e);
                 ref var trRef = ref m_aspect.MoveAspect.Transform.Get(e);
 
-                trRef.Transform.localPosition = pos.Position;
+                trRef.Transform.localPosition = new Vector2(pos.Position.X, pos.Position.Y);
 
                 if (m_aspect.PlayerAspect.Move.Rotation.Has(e))
                 {

@@ -3,6 +3,7 @@ using ECS.RunSystems.Services;
 using Leopotam.EcsProto;
 using Leopotam.EcsProto.QoL;
 using UnityEngine;
+using Vector2 = System.Numerics.Vector2;
 
 namespace ECS.RunSystems.InputGroupSystem.System
 {

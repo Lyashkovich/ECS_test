@@ -23,8 +23,8 @@ namespace ECS.ECSCommon.EntityFactory
         private readonly Queue<GameObject> m_poolMedium = new();
         private readonly Queue<GameObject> m_poolSmall = new();
 
-        private readonly Vector2 min = new Vector2(-35, -20);
-        private readonly Vector2 max = new Vector2(35, 20);
+        private readonly System.Numerics.Vector2 min = new(-35, -20);
+        private readonly System.Numerics.Vector2 max = new(35, 20);
 
         public ProtoEntity Create(ProtoWorld world)
         {
@@ -58,7 +58,7 @@ namespace ECS.ECSCommon.EntityFactory
             }
         }
 
-        public ProtoEntity Create(ProtoWorld world, float x, float y, AsteroidInfo asteroidInfo, Vector2? initialVelocity = null)
+        public ProtoEntity Create(ProtoWorld world, float x, float y, AsteroidInfo asteroidInfo)
         {
             var position = new Vector2(x, y);
 
@@ -83,13 +83,13 @@ namespace ECS.ECSCommon.EntityFactory
             var entityId = entity.GetHashCode();
 
             ref var pos = ref asteroidAspect.Move.Position.Add(entity);
-            pos.Position = position;
+            pos.Position = new System.Numerics.Vector2(position.x, position.y);
 
             var speed = asteroidInfo.Speed;
             var angle = Random.Range(0f, 360f);
-            var velocity = initialVelocity ??
-                           new Vector2(Mathf.Cos(angle * Mathf.Deg2Rad), Mathf.Sin(angle * Mathf.Deg2Rad)) *
-                           speed;
+            var velocity =
+                new System.Numerics.Vector2(Mathf.Cos(angle * Mathf.Deg2Rad), Mathf.Sin(angle * Mathf.Deg2Rad)) *
+                speed;
 
             ref var vel = ref asteroidAspect.Move.Velocity.Add(entity);
             vel.Velocity = velocity;
@@ -104,7 +104,9 @@ namespace ECS.ECSCommon.EntityFactory
             ref var rot = ref asteroidAspect.Rotation.Add(entity);
             rot.Angle = Random.Range(0f, 360f);
 
-            var go = pool.Count > 0 ? TakeFromPool(pos.Position, pool) : SpawnNew(m_parent.position, prefab);
+            var go = pool.Count > 0
+                ? TakeFromPool(new Vector2(pos.Position.X, pos.Position.Y), pool)
+                : SpawnNew(m_parent.position, prefab);
             go.SetActive(true);
 
             var tr = go.transform;
@@ -119,7 +121,7 @@ namespace ECS.ECSCommon.EntityFactory
         }
 
 
-        public void Split(ProtoWorld world, ProtoEntity originalEntity, Vector2 hitPosition)
+        public void Split(ProtoWorld world, ProtoEntity originalEntity, float x, float y)
         {
             var asteroidAspect = (AsteroidAspect)world.Aspect(typeof(AsteroidAspect));
 
@@ -141,7 +143,7 @@ namespace ECS.ECSCommon.EntityFactory
             {
                 var offset = Random.insideUnitCircle * 1.5f;
 
-                Create(world, hitPosition.x + offset.x, hitPosition.y + offset.y, info);
+                Create(world, x + offset.x, y + offset.y, info);
             }
 
             Destroy(originalEntity, asteroidAspect, world);
@@ -180,7 +182,7 @@ namespace ECS.ECSCommon.EntityFactory
             return Object.Instantiate(asteroid, position, Quaternion.identity, m_parent.transform);
         }
 
-        private GameObject TakeFromPool(Vector3 position, Queue<GameObject> pool)
+        private GameObject TakeFromPool(Vector2 position, Queue<GameObject> pool)
         {
             var gameObject = pool.Dequeue();
             gameObject.transform.position = position;

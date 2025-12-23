@@ -17,6 +17,10 @@ namespace ECS.RunSystems.Services
         public readonly int InitialAsteroidsCount;
         public readonly int MinAsteroids;
         public readonly int MaxAsteroids;
+        public readonly int MaxSpawnAttempts = 20;
+        public readonly float MinSafeDistanceFromPlayer = 25f;
+        public readonly float MaxSpawnRadius = 40f;
+
         public readonly float SpawnDelay;
 
         public AsteroidsService(AsteroidsSpawnInfo spawnInfo, AsteroidInfo largeAsteroidInfo,
