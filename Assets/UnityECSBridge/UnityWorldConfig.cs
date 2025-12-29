@@ -14,5 +14,7 @@ namespace UnityECSBridge
         public GameObject PlayerViewPrefab;
         public GameObject BulletViewPrefab;
 
+        public GameObject BeamPrefab;
+
     }
 }

@@ -1,5 +1,4 @@
 using ECS.ECSCommon.Aspects;
-using ECS.ECSCommon.CommonComponents;
 using Leopotam.EcsProto;
 using Leopotam.EcsProto.QoL;
 using UnityECSBridge.RefComponents;
@@ -29,24 +28,35 @@ namespace UnityECSBridge.SyncSystems
                 }
             }
 
-            //придумать как включать и выключать луч
+            // === Супер-луч (отдельные сущности) ===
             foreach (var beamE in m_aspect.SuperBeam.Tag)
             {
-                if (!m_aspect.SuperBeam.IsActive.Has(beamE))
+                var isActive = m_aspect.SuperBeam.IsActive.Has(beamE);
+
+                ref var lrRef = ref m_aspect.SuperBeam.LineRenderer.Get(beamE);
+                var lr = lrRef.LineRenderer;
+                lr.enabled = isActive;
+
+                if (!isActive)
                 {
                     continue;
                 }
 
-                //ref var dir = ref m_aspect.SuperBeam.Direction.Get(beamE);
-                //Vector2 start = /* нос корабля */;
-                //Vector2 end = start + GetForwardVector(dir.Angle) * dir.Length;
-//
-                //ref var lineRendererRef = ref m_aspect.SuperBeam.LineRendererRef.Get(beamE);  // добавь компонент с LineRenderer
-                //var lr = lineRendererRef.Value;
-                //lr.SetPosition(0, start);
-                //lr.SetPosition(1, end);
-                //lr.enabled = true;
+                var startPos = Vector2.zero;
+                ref var dir = ref m_aspect.SuperBeam.Direction.Get(beamE);
+
+                var forward = AngleToVector2(dir.Angle);
+                var endPos = startPos + forward * dir.Length;
+
+                lr.SetPosition(0, new Vector3(startPos.x, startPos.y, 0f));
+                lr.SetPosition(1, new Vector3(endPos.x, endPos.y, 0f));
             }
+        }
+
+        private Vector2 AngleToVector2(float angle)
+        {
+            var rad = angle * Mathf.Deg2Rad;
+            return new Vector2(Mathf.Cos(rad), Mathf.Sin(rad));
         }
     }
 }

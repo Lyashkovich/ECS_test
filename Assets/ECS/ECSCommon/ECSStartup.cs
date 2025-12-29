@@ -50,6 +50,7 @@ namespace ECS.ECSCommon
 
         private PlayerInfoService m_playerInfoService;
         private AsteroidsService m_asteroidsService;
+        private BeamService m_beamService;
         private BulletService m_bulletService;
 
 
@@ -78,6 +79,8 @@ namespace ECS.ECSCommon
                 m_unityWorldConfig.AsteroidsConfig.MediumAsteroidInfo,
                 m_unityWorldConfig.AsteroidsConfig.SmallAsteroidInfo,
                 new AsteroidFactory(m_unityWorldConfig.AsteroidsConfig, m_map.transform));
+
+            m_beamService = new BeamService(new BeamFactory(m_unityWorldConfig.BeamPrefab));
         }
 
         private void InitWorld()
@@ -133,6 +136,7 @@ namespace ECS.ECSCommon
                 .AddService(m_playerInfoService)
                 .AddService(m_asteroidsService)
                 .AddService(m_bulletService)
+                .AddService(m_beamService)
                 .Init();
         }
 

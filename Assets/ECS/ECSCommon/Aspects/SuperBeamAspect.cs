@@ -2,6 +2,7 @@ using ECS.ECSCommon.CommonComponents.TagComponents;
 using ECS.RunSystems.PlayerShootSystem.Components;
 using Leopotam.EcsProto;
 using Leopotam.EcsProto.QoL;
+using UnityECSBridge.RefComponents;
 
 namespace ECS.ECSCommon.Aspects
 {
@@ -12,5 +13,6 @@ namespace ECS.ECSCommon.Aspects
         public ProtoPool<BeamIsActiveComponent> IsActive;
         public ProtoPool<BeamCooldownComponent> Cooldown;
         public ProtoPool<BeamDurationComponent> Duration;
+        public ProtoPool<LineRendererRef> LineRenderer;
     }
 }
