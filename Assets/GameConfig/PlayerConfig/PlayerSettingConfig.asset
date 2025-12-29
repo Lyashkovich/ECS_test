@@ -18,3 +18,6 @@ MonoBehaviour:
     ThrustPower: {fileID: 11400000, guid: bfe40b34fb6974841b751476f1e3bdaf, type: 2}
     AttenuationPower: {fileID: 11400000, guid: c4bf40ae23eb3f64389698f7b98aa978, type: 2}
     GunsCount: {fileID: 11400000, guid: 7b5ed935847af8d40b178c460ff42b62, type: 2}
+    BeamCooldown: {fileID: 11400000, guid: e9a89488904406c4c975c0f5401ff815, type: 2}
+    BeamActiveDuration: {fileID: 11400000, guid: 439c3b890dd246c44aeddce3e1ef99ad, type: 2}
+    BeamLength: {fileID: 11400000, guid: ac759f063cd18c94dad3eb38bb26ac65, type: 2}

@@ -48,9 +48,14 @@ namespace ECS.RunSystems.InputGroupSystem.System
 
                 if (input.FirePressed)
                 {
-                    Debug.Log("FirePressed");
+                    m_aspect.PlayerAspect.Input.FireRequest.Add(e);
+                }
 
-                    ref var fire = ref m_aspect.PlayerAspect.Input.FireRequest.Add(e);
+                if (input.SuperBeamFirePressed)
+                {
+                    Debug.Log("SuperFirePressed");
+
+                    m_aspect.PlayerAspect.Input.BeamFireRequest.Add(e);
                 }
             }
         }

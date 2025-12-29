@@ -66,16 +66,7 @@ namespace ECS.ECSCommon
 
         private void InitServices()
         {
-            var playerInfo = new PlayerInfo
-            {
-                Health = m_unityWorldConfig.PlayerStats.Value.Health,
-                PlayerTurnSpeed = m_unityWorldConfig.PlayerStats.Value.PlayerTurnSpeed,
-                ThrustPower = m_unityWorldConfig.PlayerStats.Value.ThrustPower,
-                AttenuationPower = m_unityWorldConfig.PlayerStats.Value.AttenuationPower,
-                GunsCount = m_unityWorldConfig.PlayerStats.Value.GunsCount
-            };
-
-            m_playerInfoService = new PlayerInfoService(playerInfo,
+            m_playerInfoService = new PlayerInfoService(m_unityWorldConfig.PlayerStats.Value,
                 new PlayerFactory(m_unityWorldConfig.PlayerViewPrefab, m_map.transform));
 
             m_bulletService =
@@ -123,15 +114,21 @@ namespace ECS.ECSCommon
                 .AddModule(new AutoInjectModule())
                 .AddSystem(new GameFlowSystem())
                 .AddSystem(new PlayerInputSystem())
-                .AddSystem(new PlayerShootSystem())
+                .AddSystem(new PlayerShootBulletSystem())
+                //супероружие
+                .AddSystem(new SuperBeamActivationSystem())
+                .AddSystem(new SuperBeamCooldownSystem())
+                .AddSystem(new SuperBeamDeactivationSystem())
+                //
                 .AddSystem(new MoveSystem())
                 .AddSystem(new TeleportSystem())
                 .AddSystem(new CollisionSystem())
+                .AddSystem(new SuperBeamCollisionSystem())
                 .AddSystem(new LifetimeSystem())
                 .AddSystem(new PlayerLiveCheckerSystem())
                 .AddSystem(new DestroySystem())
                 .AddSystem(new AsteroidSpawnSystem())
-                .AddSystem(new TransformSyncSystem(), -1)
+                .AddSystem(new SyncSystem(), -1)
                 .AddSystem(new ECSWorldDebugSystem(), -99)
                 .AddService(m_playerInfoService)
                 .AddService(m_asteroidsService)

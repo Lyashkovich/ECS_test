@@ -8,6 +8,7 @@ public class PlayerInput : MonoBehaviour
     [SerializeField] private KeyCode rightKey = KeyCode.D;
     [SerializeField] private KeyCode thrustKey = KeyCode.W;
     [SerializeField] private KeyCode fireKey = KeyCode.Space;
+    [SerializeField] private KeyCode beamFireKey = KeyCode.LeftShift;
     [SerializeField] private KeyCode pauseKey = KeyCode.Escape;
 
     private ProtoWorld m_world;
@@ -35,6 +36,7 @@ public class PlayerInput : MonoBehaviour
             input.Vertical = Input.GetKey(thrustKey) ? 1f : 0f;
             input.FireHold = Input.GetKey(fireKey);
             input.FirePressed = Input.GetKeyDown(fireKey);
+            input.SuperBeamFirePressed = Input.GetKeyDown(beamFireKey);
 
             break;
         }

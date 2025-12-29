@@ -9,7 +9,7 @@ namespace ECS.RunSystems.PlayerShootSystem.Systems
     /// <summary>
     /// Система создает пули по fire еквесту от игрока
     /// </summary>
-    public class PlayerShootSystem : IProtoRunSystem
+    public class PlayerShootBulletSystem : IProtoRunSystem
     {
         [DI] private GameRootAspect m_aspect;
         [DI] private ProtoWorld m_protoWorld;
