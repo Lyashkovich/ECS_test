@@ -85,7 +85,7 @@ namespace ECS.ECSCommon.EntityFactory
             lr.startColor = new Color(0f, 1f, 1f, 0.8f);
             lr.endColor = new Color(0f, 0.8f, 1f, 0f);
             lr.alignment = LineAlignment.View;
-            lr.useWorldSpace = true;
+            lr.useWorldSpace = false;
             lr.enabled = false;
         }
     }
