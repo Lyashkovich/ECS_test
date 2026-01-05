@@ -16,5 +16,6 @@ namespace UnityECSBridge
 
         public GameObject BeamPrefab;
 
+        public GameObject RocketPrefab;
     }
 }

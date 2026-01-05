@@ -13,14 +13,17 @@ namespace ECS.ECSCommon.Aspects
         //Player
         public readonly PlayerAspect PlayerAspect;
 
-        //Asteroids
+        //Obstacles
         public readonly AsteroidAspect AsteroidAspect;
+
+        public readonly RocketAspect RocketAspect;
 
         //Common
         public readonly MoveAspect MoveAspect;
 
         //Weapons
         public readonly BulletAspect BulletAspect;
+
         public readonly SuperBeamAspect SuperBeam;
     }
 }

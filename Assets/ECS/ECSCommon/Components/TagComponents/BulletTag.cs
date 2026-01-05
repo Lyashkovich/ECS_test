@@ -1,4 +1,4 @@
-namespace ECS.ECSCommon.CommonComponents.TagComponents
+namespace ECS.ECSCommon.Components.TagComponents
 {
     /// <summary>
     /// Комопонент фильтр для пуль

@@ -1,5 +1,5 @@
 using ECS.ECSCommon.Aspects;
-using ECS.ECSCommon.CommonComponents.TagComponents;
+using ECS.ECSCommon.Components.TagComponents;
 using ECS.RunSystems.MovementGroupSystem.Components;
 using ECS.RunSystems.Services;
 using Leopotam.EcsProto;

@@ -1,5 +1,5 @@
 using ECS.ECSCommon.Aspects;
-using ECS.ECSCommon.CommonComponents.TagComponents;
+using ECS.ECSCommon.Components.TagComponents;
 using ECS.RunSystems.DestroyGroupSystem.Component;
 using ECS.RunSystems.Services;
 using Leopotam.EcsProto;
@@ -16,11 +16,13 @@ namespace ECS.RunSystems.DestroyGroupSystem.Systems
         [DI] private ProtoWorld m_protoWorld;
 
         [DI] private AsteroidsService m_asteroidsService;
+        [DI] private RocketService m_rocketService;
         [DI] private BulletService m_bulletService;
         [DI] private PlayerInfoService m_playerInfoService;
 
         [DI] private readonly ProtoIt m_bullets = new(It.Inc<BulletTag, DestroyEvent>());
         [DI] private readonly ProtoIt m_asteroids = new(It.Inc<AsteroidTag, DestroyEvent>());
+        [DI] private readonly ProtoIt m_rockets = new(It.Inc<RocketTag, DestroyEvent>());
         [DI] private readonly ProtoIt m_player = new(It.Inc<PlayerTag, DestroyEvent>());
 
         public void Run()
@@ -42,6 +44,11 @@ namespace ECS.RunSystems.DestroyGroupSystem.Systems
             foreach (var asteroidE in m_asteroids)
             {
                 m_asteroidsService.AsteroidFactory.Destroy(asteroidE, m_aspect.AsteroidAspect, m_protoWorld);
+            }
+
+            foreach (var rocketE in m_rockets)
+            {
+                m_rocketService.RocketFactory.Destroy(rocketE, m_protoWorld);
             }
 
             foreach (var playerE in m_player)

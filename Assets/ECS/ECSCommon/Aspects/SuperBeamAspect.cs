@@ -1,4 +1,4 @@
-using ECS.ECSCommon.CommonComponents.TagComponents;
+using ECS.ECSCommon.Components.TagComponents;
 using ECS.RunSystems.PlayerShootSystem.Components;
 using Leopotam.EcsProto;
 using Leopotam.EcsProto.QoL;

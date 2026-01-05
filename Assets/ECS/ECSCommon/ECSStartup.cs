@@ -1,6 +1,5 @@
 using System;
 using ECS.ECSCommon.Aspects;
-using ECS.ECSCommon.CommonComponents;
 using ECS.ECSCommon.Debug;
 using ECS.ECSCommon.EntityFactory;
 using ECS.ECSCommon.Systems;
@@ -14,8 +13,6 @@ using ECS.RunSystems.LifetimeGroupSystem.Systems;
 using ECS.RunSystems.MovementGroupSystem.Systems;
 using ECS.RunSystems.PlayerShootSystem.Systems;
 using ECS.RunSystems.Services;
-using GameConfig.AsteroidsConfig;
-using GameConfig.PlayerConfig;
 using Leopotam.EcsProto;
 using Leopotam.EcsProto.QoL;
 using UnityECSBridge;
@@ -44,12 +41,15 @@ namespace ECS.ECSCommon
         [SerializeField] private UnityWorldConfig m_unityWorldConfig;
         [SerializeField] private PlayerInput m_input;
 
+        [SerializeField] private float m_rocketSpawnDelay;
+
         private ProtoWorld m_world;
         private IProtoSystems m_runSystems;
         private IProtoSystems m_initSystems;
 
         private PlayerInfoService m_playerInfoService;
         private AsteroidsService m_asteroidsService;
+        private RocketService m_rocketService;
         private BeamService m_beamService;
         private BulletService m_bulletService;
 
@@ -81,6 +81,9 @@ namespace ECS.ECSCommon
                 new AsteroidFactory(m_unityWorldConfig.AsteroidsConfig, m_map.transform));
 
             m_beamService = new BeamService(new BeamFactory(m_unityWorldConfig.BeamPrefab));
+
+            m_rocketService = new RocketService(new RocketFactory(m_unityWorldConfig.RocketPrefab, m_map.transform),
+                m_rocketSpawnDelay);
         }
 
         private void InitWorld()
@@ -108,6 +111,7 @@ namespace ECS.ECSCommon
                 .AddService(m_playerInfoService)
                 .AddService(m_asteroidsService)
                 .AddService(m_beamService)
+                .AddService(m_rocketService)
                 .Init();
         }
 
@@ -142,6 +146,7 @@ namespace ECS.ECSCommon
                 .AddService(m_asteroidsService)
                 .AddService(m_bulletService)
                 .AddService(m_beamService)
+                .AddService(m_rocketService)
                 .Init();
         }
 

@@ -1,6 +1,6 @@
 using System.Numerics;
 using ECS.ECSCommon.Aspects;
-using ECS.ECSCommon.CommonComponents.TagComponents;
+using ECS.ECSCommon.Components.TagComponents;
 using Leopotam.EcsProto;
 using Leopotam.EcsProto.QoL;
 

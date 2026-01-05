@@ -1,9 +1,8 @@
 using System.Collections.Generic;
 using ECS.ECSCommon.Aspects;
-using ECS.ECSCommon.CommonComponents.TagComponents;
+using ECS.ECSCommon.Components.TagComponents;
 using GameConfig.AsteroidsConfig;
 using Leopotam.EcsProto;
-using Leopotam.EcsProto.QoL;
 using UnityEngine;
 
 namespace ECS.ECSCommon.EntityFactory

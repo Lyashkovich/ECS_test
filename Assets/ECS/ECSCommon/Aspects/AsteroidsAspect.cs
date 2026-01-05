@@ -1,4 +1,4 @@
-using ECS.ECSCommon.CommonComponents.TagComponents;
+using ECS.ECSCommon.Components.TagComponents;
 using ECS.RunSystems.CollisionGroupSystem.Component;
 using ECS.RunSystems.DestroyGroupSystem.Component;
 using ECS.RunSystems.MovementGroupSystem.Aspect;
@@ -10,10 +10,11 @@ namespace ECS.ECSCommon.Aspects
 {
     public class AsteroidAspect : ProtoAspectInject
     {
+        public MoveAspect Move;
+
         public ProtoPool<AsteroidTag> AsteroidsTag;
         public ProtoPool<RotationComponent> Rotation;
 
-        public MoveAspect Move;
         public readonly ProtoPool<RadiusComponent> Radius;
         public readonly ProtoPool<DestroyEvent> Destroy;
     }

@@ -53,7 +53,6 @@ namespace ECS.ECSCommon.EntityFactory
             ref var cd = ref beamAspect.Cooldown.Add(beamEntity);
             cd.Cooldown = cooldown;
 
-            //TODO: вращение за кораблем не работает
             if (m_beamGo == null)
             {
                 m_beamGo = SpawnNewBeam(playerTrRef.Transform);

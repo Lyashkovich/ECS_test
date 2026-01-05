@@ -1,9 +1,5 @@
 using ECS.ECSCommon.Aspects;
-using ECS.ECSCommon.CommonComponents;
-using ECS.ECSCommon.CommonComponents.TagComponents;
-using ECS.MovementGroupSystem.Components;
-using ECS.RunSystems.MovementGroupSystem.Aspect;
-using ECS.RunSystems.MovementGroupSystem.Components;
+using ECS.ECSCommon.Components.TagComponents;
 using Leopotam.EcsProto;
 using Leopotam.EcsProto.QoL;
 using UnityECSBridge.RefComponents;

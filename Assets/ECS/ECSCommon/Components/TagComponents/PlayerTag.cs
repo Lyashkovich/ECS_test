@@ -1,7 +1,7 @@
 using System;
 using Leopotam.EcsProto.Unity;
 
-namespace ECS.ECSCommon.CommonComponents.TagComponents
+namespace ECS.ECSCommon.Components.TagComponents
 {
     /// <summary>
     /// Компонент фильтр для сущности игрока

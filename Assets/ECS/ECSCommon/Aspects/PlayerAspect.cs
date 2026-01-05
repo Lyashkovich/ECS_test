@@ -1,4 +1,4 @@
-using ECS.ECSCommon.CommonComponents.TagComponents;
+using ECS.ECSCommon.Components.TagComponents;
 using ECS.RunSystems.CollisionGroupSystem.Component;
 using ECS.RunSystems.CollisionSystem.Component;
 using ECS.RunSystems.DestroyGroupSystem.Component;

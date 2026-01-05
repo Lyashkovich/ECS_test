@@ -11,7 +11,6 @@ namespace UnityECSBridge.SyncSystems
         [DI] private GameRootAspect m_aspect;
         [DI] private readonly ProtoIt m_moveIt = new(It.Inc<TransformRef>());
 
-
         public void Run()
         {
             foreach (var e in m_moveIt)
@@ -24,6 +23,12 @@ namespace UnityECSBridge.SyncSystems
                 if (m_aspect.PlayerAspect.Move.Rotation.Has(e))
                 {
                     ref var rot = ref m_aspect.PlayerAspect.Move.Rotation.Get(e);
+                    trRef.Transform.eulerAngles = new Vector3(0, 0, rot.Angle);
+                }
+
+                if (m_aspect.RocketAspect.Rotate.Has(e))
+                {
+                    ref var rot = ref m_aspect.RocketAspect.Rotate.Get(e);
                     trRef.Transform.eulerAngles = new Vector3(0, 0, rot.Angle);
                 }
             }
