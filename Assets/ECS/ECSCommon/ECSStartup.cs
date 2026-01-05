@@ -103,8 +103,11 @@ namespace ECS.ECSCommon
             m_initSystems
                 .AddModule(new AutoInjectModule())
                 .AddSystem(new PlayerInitSystem())
+                .AddSystem(new SuperBeamActivationSystem())
+                .AddSystem(new SuperBeamRotationSyncSystem())
                 .AddService(m_playerInfoService)
                 .AddService(m_asteroidsService)
+                .AddService(m_beamService)
                 .Init();
         }
 
@@ -120,13 +123,15 @@ namespace ECS.ECSCommon
                 .AddSystem(new PlayerShootBulletSystem())
                 //супероружие
                 .AddSystem(new SuperBeamActivationSystem())
+                .AddSystem(new SuperBeamCollisionSystem())
                 .AddSystem(new SuperBeamCooldownSystem())
                 .AddSystem(new SuperBeamDeactivationSystem())
+                .AddSystem(new SuperBeamRotationSyncSystem())
+                .AddSystem(new SuperBeamDestroySystem())
                 //
                 .AddSystem(new MoveSystem())
                 .AddSystem(new TeleportSystem())
                 .AddSystem(new CollisionSystem())
-                .AddSystem(new SuperBeamCollisionSystem())
                 .AddSystem(new LifetimeSystem())
                 .AddSystem(new PlayerLiveCheckerSystem())
                 .AddSystem(new DestroySystem())

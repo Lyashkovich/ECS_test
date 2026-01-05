@@ -3,6 +3,9 @@ using ECS.ECSCommon.Aspects;
 using ECS.ECSCommon.CommonComponents;
 using Leopotam.EcsProto;
 using Leopotam.EcsProto.QoL;
+using UnityEditor;
+using UnityEngine;
+using Vector3 = System.Numerics.Vector3;
 
 namespace ECS.ECSCommon.Debug
 {
@@ -24,6 +27,7 @@ namespace ECS.ECSCommon.Debug
                 m_previousDebugInfo = currentDebugInfo;
             }
         }
+
 
         public void Init(IProtoSystems systems)
         {

@@ -1,4 +1,5 @@
 using ECS.ECSCommon.Aspects;
+using ECS.RunSystems.Services;
 using Leopotam.EcsProto;
 using Leopotam.EcsProto.QoL;
 using UnityEngine;
@@ -7,7 +8,9 @@ namespace ECS.RunSystems.PlayerShootSystem.Systems
 {
     public class SuperBeamDeactivationSystem : IProtoRunSystem
     {
-        [DI] GameRootAspect m_aspect;
+        [DI] private GameRootAspect m_aspect;
+        [DI] private ProtoWorld m_world;
+        [DI] private BeamService m_beamService;
 
         public void Run()
         {
@@ -19,6 +22,7 @@ namespace ECS.RunSystems.PlayerShootSystem.Systems
                 if (duration.Duration <= 0f)
                 {
                     m_aspect.SuperBeam.IsActive.Del(beamE);
+                    m_aspect.SuperBeam.DestroyRequest.Add(beamE);
                 }
             }
         }
