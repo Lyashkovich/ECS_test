@@ -9,15 +9,15 @@ namespace ECS.ECSCommon.Systems
 {
     public class GameFlowSystem : IProtoInitSystem, IProtoRunSystem
     {
-        [DI] GameRootAspect m_aspect;
-        [DI] ProtoWorld m_world;
+        [DI] private GameRootAspect m_aspect;
+        [DI] private ProtoWorld m_world;
 
         [DI] private readonly ProtoIt m_gameFlow = new(It.Inc<GameStateComponent>());
 
 
         public void Init(IProtoSystems systems)
         {
-            ref var gameState = ref m_aspect.GameFlowAspect.GameState.NewEntity(out ProtoEntity gameFlowE);
+            ref var gameState = ref m_aspect.GameFlowAspect.GameState.NewEntity(out var gameFlowE);
             gameState.CurrentGameStateEnum = GameStateEnum.Menu;
         }
 

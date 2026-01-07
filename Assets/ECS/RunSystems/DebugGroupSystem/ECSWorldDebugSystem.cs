@@ -48,21 +48,21 @@ namespace ECS.ECSCommon.Debug
             Slice<ProtoEntity> entities = new();
             world.AliveEntities(entities);
 
-            for (int i = 0; i < entities.Len(); i++)
+            for (var i = 0; i < entities.Len(); i++)
             {
-                ProtoEntity entity = entities.Get(i);
+                var entity = entities.Get(i);
                 sb.AppendLine($"Entity {entity.ToString()}");
 
                 Slice<object> components = new();
                 world.EntityComponents(entity, components);
 
-                for (int y = 0; y < components.Len(); y++)
+                for (var y = 0; y < components.Len(); y++)
                 {
-                    object component = components.Get(y);
+                    var component = components.Get(y);
 
                     if (component != null)
                     {
-                        Type componentType = component.GetType();
+                        var componentType = component.GetType();
 
                         sb.AppendLine(
                             $"   - Component[{y}] → {componentType.Name}"
@@ -88,12 +88,12 @@ namespace ECS.ECSCommon.Debug
                     continue;
                 }
 
-                Type poolType = pool.GetType();
-                string componentName = "Unknown";
+                var poolType = pool.GetType();
+                var componentName = "Unknown";
 
                 if (poolType.IsGenericType)
                 {
-                    Type[] genericArgs = poolType.GetGenericArguments();
+                    var genericArgs = poolType.GetGenericArguments();
 
                     if (genericArgs.Length > 0)
                     {

@@ -1,3 +1,4 @@
+using Configs.RocketConfig;
 using GameConfig.AsteroidsConfig;
 using UnityEngine;
 
@@ -9,6 +10,7 @@ namespace UnityECSBridge
         //Data
         public PlayerStatsConfig PlayerStats;
         public AsteroidsConfig AsteroidsConfig;
+        public RocketConfig RocketConfig;
 
         //View
         public GameObject PlayerViewPrefab;
@@ -16,6 +18,5 @@ namespace UnityECSBridge
 
         public GameObject BeamPrefab;
 
-        public GameObject RocketPrefab;
     }
 }

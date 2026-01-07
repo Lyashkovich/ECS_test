@@ -32,7 +32,7 @@ namespace ECS.ECSCommon.EntityFactory
 
         private void PrewarmPool(Queue<GameObject> pool, GameObject prefab, int count)
         {
-            for (int i = 0; i < count; i++)
+            for (var i = 0; i < count; i++)
             {
                 var go = Object.Instantiate(prefab, m_parent);
                 go.SetActive(false);
@@ -97,9 +97,9 @@ namespace ECS.ECSCommon.EntityFactory
         /// </summary>
         public void Destroy(ProtoEntity entity, ProtoWorld world)
         {
-            int entityId = entity.GetHashCode();
+            var entityId = entity.GetHashCode();
 
-            if (!m_activeBullets.TryGetValue(entityId, out GameObject bulletGo))
+            if (!m_activeBullets.TryGetValue(entityId, out var bulletGo))
             {
                 // Если по какой-то причине не нашли — просто удаляем сущность
                 world.DelEntity(entity);

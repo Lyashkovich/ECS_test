@@ -10,9 +10,9 @@ namespace ECS.RunSystems.CollisionGroupSystem.System
 {
     public class SuperBeamCollisionSystem : IProtoRunSystem
     {
-        [DI] GameRootAspect m_aspect;
+        [DI] private GameRootAspect m_aspect;
         [DI] private ProtoWorld m_world;
-        [DI] AsteroidsService m_asteroidsService;
+        [DI] private AsteroidsService m_asteroidsService;
 
         public void Run()
         {
@@ -41,7 +41,7 @@ namespace ECS.RunSystems.CollisionGroupSystem.System
         {
             ProtoIt it = new(new[] { typeof(PlayerTag) });
             it.Init(m_world);
-            (ProtoEntity playerE, bool ok) = it.FirstSlow();
+            (var playerE, var ok) = it.FirstSlow();
 
             var player = m_aspect.PlayerAspect;
 

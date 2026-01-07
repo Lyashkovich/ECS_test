@@ -9,8 +9,8 @@ namespace ECS.RunSystems.RocketSystem
 {
     public class RocketAimingSystem : IProtoInitSystem, IProtoRunSystem
     {
-        [DI] RocketAspect m_rocket;
-        [DI] PlayerAspect m_player;
+        [DI] private RocketAspect m_rocket;
+        [DI] private PlayerAspect m_player;
         [DI] private ProtoWorld m_protoWorld;
 
         [DI] private ProtoIt m_playerIt = new(new[] { typeof(PlayerTag) });
@@ -24,13 +24,13 @@ namespace ECS.RunSystems.RocketSystem
         {
             var entitiesCount = m_playerIt.LenSlow();
 
-            float dt = Time.deltaTime;
+            var dt = Time.deltaTime;
 
             foreach (var missileE in m_rocket.Tag)
             {
                 ref var rocket = ref m_rocket.Rocket.Get(missileE);
 
-                ProtoEntity targetE = rocket.TargetEntity;
+                var targetE = rocket.TargetEntity;
 
                 if (entitiesCount == 0)
                 {
@@ -45,24 +45,24 @@ namespace ECS.RunSystems.RocketSystem
 
                 // Рассчитываем желаемый угол к цели
                 var directionToTarget = targetPos.Position - missilePos.Position;
-                float desiredAngle = (float)Math.Atan2(directionToTarget.Y, directionToTarget.X) *
-                                     (180f / (float)Math.PI);
+                var desiredAngle = (float)Math.Atan2(directionToTarget.Y, directionToTarget.X) *
+                                   (180f / (float)Math.PI);
 
                 // Текущий угол
-                float currentAngle = missileRot.Angle;
+                var currentAngle = missileRot.Angle;
 
                 // Разница углов
-                float angleDiff = NormalizeAngle(desiredAngle - currentAngle);
+                var angleDiff = NormalizeAngle(desiredAngle - currentAngle);
 
                 // Ограничиваем поворот
-                float turnAmount = Math.Clamp(angleDiff, -rocket.TurnSpeed * dt, rocket.TurnSpeed * dt);
+                var turnAmount = Math.Clamp(angleDiff, -rocket.TurnSpeed * dt, rocket.TurnSpeed * dt);
 
                 // Обновляем угол
                 missileRot.Angle = NormalizeAngle(currentAngle + turnAmount);
 
                 // Обновляем скорость по новому углу
-                float rad = missileRot.Angle * (float)Math.PI / 180f;
-                Vector2 forward = new Vector2((float)Math.Cos(rad), (float)Math.Sin(rad));
+                var rad = missileRot.Angle * (float)Math.PI / 180f;
+                var forward = new Vector2((float)Math.Cos(rad), (float)Math.Sin(rad));
                 missileVel.Velocity = new System.Numerics.Vector2(forward.x * rocket.Speed, forward.y * rocket.Speed);
             }
         }

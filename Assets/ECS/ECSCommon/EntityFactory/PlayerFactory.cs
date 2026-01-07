@@ -27,7 +27,7 @@ namespace ECS.ECSCommon.EntityFactory
         public ProtoEntity Create(ProtoWorld world)
         {
             var playerAspect = (PlayerAspect)world.Aspect(typeof(PlayerAspect));
-            ref var playerTag = ref playerAspect.Tag.NewEntity(out ProtoEntity entity);
+            ref var playerTag = ref playerAspect.Tag.NewEntity(out var entity);
             ref var input = ref playerAspect.Input.Input.Add(entity);
             ref var position = ref playerAspect.Move.Move.Position.Add(entity);
             ref var rotation = ref playerAspect.Move.Rotation.Add(entity);

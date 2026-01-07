@@ -1,0 +1,21 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0e68ade794094cbc8f05359a13d076fe, type: 3}
+  m_Name: RocketConfig
+  m_EditorClassIdentifier: 
+  RocketInfo:
+    Speed: 10
+    TurnSpeed: 100
+    Radius: 1.5
+    Score: 20
+  RocketPrefab: {fileID: 8944553263699670913, guid: d56da8543788a3a4b9bfae4ef8e75cec, type: 3}
+  RocketSpawnDelay: 3

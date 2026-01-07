@@ -9,8 +9,8 @@ namespace ECS.RunSystems.MovementGroupSystem.Systems
 {
     public class TeleportSystem : IProtoRunSystem
     {
-        [DI] GameRootAspect m_aspect;
-        [DI] ProtoWorld m_protoWorld;
+        [DI] private GameRootAspect m_aspect;
+        [DI] private ProtoWorld m_protoWorld;
 
         [DI] private readonly ProtoIt m_playerIt = new(It.Inc<PlayerTag>());
         [DI] private readonly ProtoIt m_asteroidsIt = new(It.Inc<AsteroidTag>());

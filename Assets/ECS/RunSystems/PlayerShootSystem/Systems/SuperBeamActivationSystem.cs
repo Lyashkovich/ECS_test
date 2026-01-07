@@ -15,7 +15,7 @@ namespace ECS.RunSystems.PlayerShootSystem.Systems
         [DI] private ProtoWorld m_world;
 
 
-        [DI] ProtoIt m_beamIt = new(new[] { typeof(SuperBeamTag) });
+        [DI] private ProtoIt m_beamIt = new(new[] { typeof(SuperBeamTag) });
 
 
         public void Init(IProtoSystems systems)

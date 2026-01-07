@@ -14,6 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   PlayerStats: {fileID: 11400000, guid: fd2e2006521f496439de0de730b370ef, type: 2}
   AsteroidsConfig: {fileID: 11400000, guid: 35313d8f106d01b4997c69ba3ff49323, type: 2}
+  RocketConfig: {fileID: 11400000, guid: 2c7ba529e33d3214e8fd19091151d993, type: 2}
   PlayerViewPrefab: {fileID: 7455644559680025721, guid: 124f26c647df3554391169979f85dba7, type: 3}
   BulletViewPrefab: {fileID: 3405346590478033170, guid: a6c1fd3852957e3428bc8900759b2b2c, type: 3}
   BeamPrefab: {fileID: 2074103173755808801, guid: 9a695e734f628a04d9a5ba21ccc1858e, type: 3}

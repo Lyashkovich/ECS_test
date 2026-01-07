@@ -20,7 +20,7 @@ namespace ECS.RunSystems.MovementGroupSystem.Systems
 
         public void Run()
         {
-            float dt = Time.deltaTime;
+            var dt = Time.deltaTime;
 
             foreach (var entity in m_moveIt)
             {

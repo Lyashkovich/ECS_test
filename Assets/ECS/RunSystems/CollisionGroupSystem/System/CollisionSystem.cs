@@ -78,16 +78,16 @@ namespace ECS.RunSystems.CollisionGroupSystem.System
                 var rocketAspect = m_aspect.RocketAspect;
 
                 ref var missilePos = ref rocketAspect.Move.Position.Get(missileE);
-                float missileRadius = rocketAspect.Radius.Get(missileE).Value;
+                var missileRadius = rocketAspect.Radius.Get(missileE).Value;
 
                 foreach (var playerE in m_aspect.PlayerAspect.Tag)
                 {
                     var playerAspect = m_aspect.PlayerAspect;
 
                     ref var playerPos = ref playerAspect.Move.Move.Position.Get(playerE);
-                    float playerRadius = playerAspect.Radius.Get(playerE).Value;
+                    var playerRadius = playerAspect.Radius.Get(playerE).Value;
 
-                    float distSq = (missilePos.Position - playerPos.Position).LengthSquared();
+                    var distSq = (missilePos.Position - playerPos.Position).LengthSquared();
                     if (distSq < (missileRadius + playerRadius) * (missileRadius + playerRadius))
                     {
                         // Разрушаем ракету

@@ -30,7 +30,7 @@ namespace ECS.RunSystems.PlayerShootSystem.Systems
                 }
 
                 ref var owner = ref beamAspect.Owner.Get(beamE);
-                ProtoEntity playerE = owner.Owner;
+                var playerE = owner.Owner;
 
                 if (entitiesCount != 1)
                 {

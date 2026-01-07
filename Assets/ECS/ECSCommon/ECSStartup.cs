@@ -12,6 +12,7 @@ using ECS.RunSystems.InputGroupSystem.System;
 using ECS.RunSystems.LifetimeGroupSystem.Systems;
 using ECS.RunSystems.MovementGroupSystem.Systems;
 using ECS.RunSystems.PlayerShootSystem.Systems;
+using ECS.RunSystems.RocketSystem;
 using ECS.RunSystems.Services;
 using Leopotam.EcsProto;
 using Leopotam.EcsProto.QoL;
@@ -82,8 +83,9 @@ namespace ECS.ECSCommon
 
             m_beamService = new BeamService(new BeamFactory(m_unityWorldConfig.BeamPrefab));
 
-            m_rocketService = new RocketService(new RocketFactory(m_unityWorldConfig.RocketPrefab, m_map.transform),
-                m_rocketSpawnDelay);
+            m_rocketService = new RocketService(
+                new RocketFactory(m_unityWorldConfig.RocketConfig.RocketPrefab, m_map.transform),
+                m_unityWorldConfig.RocketConfig.RocketSpawnDelay, m_unityWorldConfig.RocketConfig.RocketInfo);
         }
 
         private void InitWorld()
@@ -123,6 +125,7 @@ namespace ECS.ECSCommon
             m_runSystems
                 .AddModule(new AutoInjectModule())
                 .AddSystem(new GameFlowSystem())
+                //модуль ввода
                 .AddSystem(new PlayerInputSystem())
                 .AddSystem(new PlayerShootBulletSystem())
                 //супероружие
@@ -132,7 +135,7 @@ namespace ECS.ECSCommon
                 .AddSystem(new SuperBeamDeactivationSystem())
                 .AddSystem(new SuperBeamRotationSyncSystem())
                 .AddSystem(new SuperBeamDestroySystem())
-                //
+                // модуль передвижений
                 .AddSystem(new MoveSystem())
                 .AddSystem(new TeleportSystem())
                 .AddSystem(new CollisionSystem())
@@ -140,6 +143,10 @@ namespace ECS.ECSCommon
                 .AddSystem(new PlayerLiveCheckerSystem())
                 .AddSystem(new DestroySystem())
                 .AddSystem(new AsteroidSpawnSystem())
+                //модуль ракет
+                .AddSystem(new RocketSpawnSystem())
+                .AddSystem(new RocketAimingSystem())
+                //модуль взаимодействия с визуалом
                 .AddSystem(new SyncSystem(), -1)
                 .AddSystem(new ECSWorldDebugSystem(), -99)
                 .AddService(m_playerInfoService)

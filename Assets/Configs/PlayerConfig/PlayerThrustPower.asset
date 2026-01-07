@@ -12,4 +12,4 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 21ee47d0a0ade3c4198f3e7cb95f01ae, type: 3}
   m_Name: PlayerThrustPower
   m_EditorClassIdentifier: 
-  m_value: 200
+  m_value: 50

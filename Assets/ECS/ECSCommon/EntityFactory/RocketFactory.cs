@@ -1,13 +1,16 @@
 using System;
 using System.Collections.Generic;
+using Configs.RocketConfig;
 using ECS.ECSCommon.Aspects;
 using Leopotam.EcsProto;
 using UnityEngine;
 using Object = UnityEngine.Object;
+using Vector2 = System.Numerics.Vector2;
+
 
 namespace ECS.ECSCommon.EntityFactory
 {
-    public class RocketFactory: IEntityFactory
+    public class RocketFactory : IEntityFactory
     {
         private readonly GameObject m_missilePrefab;
         private readonly Transform m_parent;
@@ -15,31 +18,29 @@ namespace ECS.ECSCommon.EntityFactory
         private readonly Queue<GameObject> m_pool = new();
         private readonly Dictionary<int, GameObject> m_activeRockets = new();
 
-        private const float MISSILE_SPEED = 100f;
-        private const float MISSILE_TURN_SPEED = 120f;
-        private const float MISSILE_RADIUS = 1f;
 
         public RocketFactory(GameObject missilePrefab, Transform parent, int prewarm = 10)
         {
             m_missilePrefab = missilePrefab;
             m_parent = parent;
 
-            for (int i = 0; i < prewarm; i++)
+            for (var i = 0; i < prewarm; i++)
             {
-                GameObject go = Object.Instantiate(m_missilePrefab, m_parent);
+                var go = Object.Instantiate(m_missilePrefab, m_parent);
                 go.SetActive(false);
                 m_pool.Enqueue(go);
             }
         }
 
-        public ProtoEntity Create(ProtoWorld world, Vector2 position, float initialAngle, ProtoEntity targetPlayer)
+        public ProtoEntity Create(ProtoWorld world, Vector2 position, float initialAngle, ProtoEntity targetPlayer,
+            RocketInfo rocketInfo)
         {
             var aspect = (RocketAspect)world.Aspect(typeof(RocketAspect));
 
             // GO из пула
             var go = m_pool.Count > 0 ? m_pool.Dequeue() : Object.Instantiate(m_missilePrefab, m_parent);
             go.SetActive(true);
-            go.transform.position = new Vector3(position.x, position.y, 0f);
+            go.transform.position = new Vector3(position.X, position.Y, 0f);
 
             // Сущность
             ref var tag = ref aspect.Tag.NewEntity(out var entity);
@@ -47,7 +48,7 @@ namespace ECS.ECSCommon.EntityFactory
 
             // Позиция
             ref var pos = ref aspect.Move.Position.Add(entity);
-            pos.Position = new System.Numerics.Vector2(position.x, position.y);
+            pos.Position = new Vector2(position.X, position.Y);
 
 
             // Начальная скорость
@@ -55,22 +56,22 @@ namespace ECS.ECSCommon.EntityFactory
                 (float)Math.Sin(initialAngle * Math.PI / 180f));
             ref var vel = ref aspect.Move.Velocity.Add(entity);
 
-            vel.Velocity = new System.Numerics.Vector2(forward.x * MISSILE_SPEED, forward.y * MISSILE_SPEED);
+            vel.Velocity = new Vector2(forward.X * rocketInfo.Speed,
+                forward.Y * rocketInfo.Speed);
 
             // Угол
             ref var rot = ref aspect.Rotate.Add(entity);
             rot.Angle = initialAngle;
 
             // Наведение
-            ref var homing = ref aspect.Rocket.Add(entity);
-            homing.TargetEntity = targetPlayer;
-            homing.TurnSpeed = MISSILE_TURN_SPEED;
-            homing.Speed = MISSILE_SPEED;
+            ref var rocket = ref aspect.Rocket.Add(entity);
+            rocket.TargetEntity = targetPlayer;
+            rocket.TurnSpeed = rocketInfo.TurnSpeed;
+            rocket.Speed = rocketInfo.Speed;
 
             // Радиус для коллизий
             ref var radius = ref aspect.Radius.Add(entity);
-            radius.Value = MISSILE_RADIUS;
-
+            radius.Value = rocketInfo.Radius;
 
             // TransformRef
             ref var trRef = ref aspect.Transform.Add(entity);
@@ -86,7 +87,7 @@ namespace ECS.ECSCommon.EntityFactory
         {
             var entityId = entity.GetHashCode();
 
-            if (!m_activeRockets.TryGetValue(entityId, out GameObject go))
+            if (!m_activeRockets.TryGetValue(entityId, out var go))
             {
                 world.DelEntity(entity);
                 return;

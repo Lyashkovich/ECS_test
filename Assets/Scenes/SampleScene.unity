@@ -392,6 +392,7 @@ MonoBehaviour:
   m_map: {fileID: 1428720222}
   m_unityWorldConfig: {fileID: 11400000, guid: 0472886c6efb2424fb059fa51fcd2104, type: 2}
   m_input: {fileID: 651780197}
+  m_rocketSpawnDelay: 2
 --- !u!114 &651780197
 MonoBehaviour:
   m_ObjectHideFlags: 0
