@@ -21,7 +21,8 @@ namespace ECS.RunSystems.RocketSystem
         private readonly Vector2 m_min = new(-35f, -20f);
         private readonly Vector2 m_max = new(35f, 20f);
         private readonly Random m_random = new();
-        private float m_spawnTimer;
+
+        private float m_spawnTimer = 5f;
 
         public void Run()
         {

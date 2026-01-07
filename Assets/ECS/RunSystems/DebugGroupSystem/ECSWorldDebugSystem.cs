@@ -1,10 +1,6 @@
-using System;
 using ECS.ECSCommon.Aspects;
 using Leopotam.EcsProto;
 using Leopotam.EcsProto.QoL;
-using UnityEditor;
-using UnityEngine;
-using Vector3 = System.Numerics.Vector3;
 
 namespace ECS.ECSCommon.Debug
 {

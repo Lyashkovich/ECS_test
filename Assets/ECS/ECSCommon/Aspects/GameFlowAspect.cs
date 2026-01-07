@@ -1,4 +1,3 @@
-using ECS.ECSCommon.Components;
 using ECS.ECSCommon.Components.GameState;
 using Leopotam.EcsProto;
 using Leopotam.EcsProto.QoL;

@@ -108,7 +108,6 @@ namespace ECS.ECSCommon
             m_initSystems
                 .AddModule(new AutoInjectModule())
                 .AddSystem(new PlayerInitSystem())
-                .AddSystem(new SuperBeamActivationSystem())
                 .AddSystem(new SuperBeamRotationSyncSystem())
                 .AddService(m_playerInfoService)
                 .AddService(m_asteroidsService)

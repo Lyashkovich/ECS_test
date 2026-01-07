@@ -13,6 +13,7 @@ namespace ECS.RunSystems.CollisionGroupSystem.System
         [DI] private GameRootAspect m_aspect;
         [DI] private ProtoWorld m_world;
         [DI] private AsteroidsService m_asteroidsService;
+        [DI] private RocketService m_rocketService;
 
         public void Run()
         {
@@ -20,10 +21,10 @@ namespace ECS.RunSystems.CollisionGroupSystem.System
             {
                 ref var dir = ref m_aspect.SuperBeam.Direction.Get(beamE);
 
-                var beamStart = GetBeamStart(beamE);
+                var beamStart = GetBeamStart();
                 var beamEnd = beamStart + GetForwardVector(dir.Angle) * dir.Length;
 
-                foreach (var asteroidE in m_aspect.AsteroidAspect.AsteroidsTag)
+                foreach (var asteroidE in m_aspect.AsteroidAspect.Tag)
                 {
                     ref var astPos = ref m_aspect.AsteroidAspect.Move.Position.Get(asteroidE);
                     var astRadius = m_aspect.AsteroidAspect.Radius.Get(asteroidE).Value;
@@ -34,14 +35,26 @@ namespace ECS.RunSystems.CollisionGroupSystem.System
                             astPos.Position.Y);
                     }
                 }
+
+                foreach (var rocketE in m_aspect.RocketAspect.Tag)
+                {
+                    ref var astPos = ref m_aspect.RocketAspect.Move.Position.Get(rocketE);
+                    var astRadius = m_aspect.RocketAspect.Radius.Get(rocketE).Value;
+
+                    if (IsPointOnLineSegment(astPos.Position, beamStart, beamEnd, astRadius))
+                    {
+                        m_rocketService.RocketFactory.Destroy(rocketE, m_world);
+                    }
+                }
             }
         }
 
-        private Vector2 GetBeamStart(ProtoEntity beamE)
+        private Vector2 GetBeamStart()
         {
             ProtoIt it = new(new[] { typeof(PlayerTag) });
             it.Init(m_world);
-            (var playerE, var ok) = it.FirstSlow();
+
+            var (playerE, ok) = it.FirstSlow();
 
             var player = m_aspect.PlayerAspect;
 
@@ -58,7 +71,7 @@ namespace ECS.RunSystems.CollisionGroupSystem.System
         //TODO : убрать магичнеские числа
         private Vector2 GetForwardVector(float angleDegrees)
         {
-            var rad = angleDegrees * 0.017453292f; // Deg2Rad
+            var rad = angleDegrees * 0.017453292f;
             return new Vector2((float)Math.Cos(rad), (float)Math.Sin(rad));
         }
 
@@ -72,7 +85,7 @@ namespace ECS.RunSystems.CollisionGroupSystem.System
             if (lengthSq == 0f) return Vector2.Distance(point, lineStart) <= radius;
 
             var t = ((point.X - lineStart.X) * dx + (point.Y - lineStart.Y) * dy) / lengthSq;
-            t = Math.Max(0f, Math.Min(1f, t)); // проекция на сегмент
+            t = Math.Max(0f, Math.Min(1f, t));
 
             var projection = lineStart + new Vector2(dx * t, dy * t);
             var distSq = (point.X - projection.X) * (point.X - projection.X) +

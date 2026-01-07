@@ -1,5 +1,4 @@
 using ECS.ECSCommon.Aspects;
-using ECS.ECSCommon.EntityFactory;
 using ECS.RunSystems.Services;
 using Leopotam.EcsProto;
 using Leopotam.EcsProto.QoL;

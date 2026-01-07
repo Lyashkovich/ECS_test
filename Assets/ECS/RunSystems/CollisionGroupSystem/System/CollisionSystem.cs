@@ -2,6 +2,7 @@ using ECS.ECSCommon.Aspects;
 using ECS.RunSystems.Services;
 using Leopotam.EcsProto;
 using Leopotam.EcsProto.QoL;
+using UnityEngine;
 
 namespace ECS.RunSystems.CollisionGroupSystem.System
 {
@@ -10,6 +11,10 @@ namespace ECS.RunSystems.CollisionGroupSystem.System
         [DI] private GameRootAspect m_aspect;
         [DI] private ProtoWorld m_protoWorld;
         [DI] private AsteroidsService m_asteroidsService;
+        [DI] private RocketService m_rocketService;
+
+        //[DI] private readonly ProtoItExc m_moveIt = new(It.Inc<MoveAspect>(), It.Exc<PlayerAspect>());
+
 
         public void Run()
         {
@@ -21,7 +26,7 @@ namespace ECS.RunSystems.CollisionGroupSystem.System
                 ref var bulletPos = ref bullet.Move.Position.Get(bulletE);
                 ref var bulletRad = ref bullet.Radius.Get(bulletE);
 
-                foreach (var asteroidE in m_aspect.AsteroidAspect.AsteroidsTag)
+                foreach (var asteroidE in m_aspect.AsteroidAspect.Tag)
                 {
                     var asteroid = m_aspect.AsteroidAspect;
 
@@ -37,9 +42,32 @@ namespace ECS.RunSystems.CollisionGroupSystem.System
                         collision.OtherEntity = asteroidE;
 
                         bullet.Destroy.Add(bulletE);
+                        Debug.LogError("пуля - астероид");
 
                         m_asteroidsService.AsteroidFactory.Split(m_protoWorld, asteroidE, astPos.Position.X,
                             astPos.Position.Y);
+                    }
+                }
+
+                foreach (var rocketE in m_aspect.RocketAspect.Tag)
+                {
+                    var rocketAspect = m_aspect.RocketAspect;
+
+                    ref var rocPos = ref rocketAspect.Move.Position.Get(rocketE);
+                    ref var rocRad = ref rocketAspect.Radius.Get(rocketE);
+
+                    var distSq = (bulletPos.Position - rocPos.Position).LengthSquared();
+                    var radSum = bulletRad.Value + rocRad.Value;
+
+                    if (distSq < radSum * radSum)
+                    {
+                        ref var collision = ref bullet.Collision.Add(bulletE);
+                        collision.OtherEntity = rocketE;
+
+                        bullet.Destroy.Add(bulletE);
+                        Debug.LogError("пуля - ракета");
+
+                        m_rocketService.RocketFactory.Destroy(rocketE, m_protoWorld);
                     }
                 }
             }
@@ -52,7 +80,7 @@ namespace ECS.RunSystems.CollisionGroupSystem.System
                 ref var playerPos = ref playerAspect.Move.Move.Position.Get(playerE);
                 var playerRadius = playerAspect.Radius.Get(playerE).Value;
 
-                foreach (var asteroidE in m_aspect.AsteroidAspect.AsteroidsTag)
+                foreach (var asteroidE in m_aspect.AsteroidAspect.Tag)
                 {
                     var asteroidAspect = m_aspect.AsteroidAspect;
 
@@ -65,6 +93,7 @@ namespace ECS.RunSystems.CollisionGroupSystem.System
                     {
                         m_asteroidsService.AsteroidFactory.Destroy(asteroidE, asteroidAspect, m_protoWorld);
 
+                        Debug.LogError("Игрок - астероид");
                         ref var collision = ref playerAspect.Collision.Add(playerE);
                         collision.OtherEntity = asteroidE;
                         break;
@@ -73,12 +102,12 @@ namespace ECS.RunSystems.CollisionGroupSystem.System
             }
 
             // Ракета - игрок
-            foreach (var missileE in m_aspect.RocketAspect.Tag)
+            foreach (var rocketE in m_aspect.RocketAspect.Tag)
             {
                 var rocketAspect = m_aspect.RocketAspect;
 
-                ref var missilePos = ref rocketAspect.Move.Position.Get(missileE);
-                var missileRadius = rocketAspect.Radius.Get(missileE).Value;
+                ref var missilePos = ref rocketAspect.Move.Position.Get(rocketE);
+                var missileRadius = rocketAspect.Radius.Get(rocketE).Value;
 
                 foreach (var playerE in m_aspect.PlayerAspect.Tag)
                 {
@@ -91,10 +120,10 @@ namespace ECS.RunSystems.CollisionGroupSystem.System
                     if (distSq < (missileRadius + playerRadius) * (missileRadius + playerRadius))
                     {
                         // Разрушаем ракету
-                        rocketAspect.Destroy.Add(missileE);
+                        rocketAspect.Destroy.Add(rocketE);
 
-                        // Урон игроку
-                        playerAspect.Collision.Add(playerE);
+                        ref var collision = ref playerAspect.Collision.Add(playerE);
+                        collision.OtherEntity = rocketE;
                     }
                 }
             }

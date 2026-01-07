@@ -5,7 +5,6 @@ using ECS.RunSystems.MovementGroupSystem.Aspect;
 using ECS.RunSystems.MovementGroupSystem.Components;
 using Leopotam.EcsProto;
 using Leopotam.EcsProto.QoL;
-using UnityECSBridge.RefComponents;
 
 namespace ECS.ECSCommon.Aspects
 {
@@ -18,7 +17,6 @@ namespace ECS.ECSCommon.Aspects
         public readonly ProtoPool<RotationComponent> Rotate;
         public readonly ProtoPool<RadiusComponent> Radius;
         public readonly ProtoPool<DestroyEvent> Destroy;
-        public readonly ProtoPool<TransformRef> Transform;
     }
 
     public struct RocketComponent

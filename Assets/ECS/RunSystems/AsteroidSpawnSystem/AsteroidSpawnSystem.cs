@@ -50,7 +50,7 @@ namespace ECS.RunSystems.AsteroidSpawnSystem
         private int CountAsteroids()
         {
             var count = 0;
-            foreach (var _ in m_aspect.AsteroidAspect.AsteroidsTag)
+            foreach (var _ in m_aspect.AsteroidAspect.Tag)
                 count++;
             return count;
         }

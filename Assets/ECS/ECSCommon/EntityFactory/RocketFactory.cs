@@ -74,7 +74,7 @@ namespace ECS.ECSCommon.EntityFactory
             radius.Value = rocketInfo.Radius;
 
             // TransformRef
-            ref var trRef = ref aspect.Transform.Add(entity);
+            ref var trRef = ref aspect.Move.Transform.Add(entity);
             trRef.Transform = go.transform;
 
             // Сохраняем для пулинга

@@ -77,7 +77,7 @@ namespace ECS.ECSCommon.EntityFactory
                 _ => m_poolSmall
             };
 
-            ref var tag = ref asteroidAspect.AsteroidsTag.NewEntity(out var entity);
+            ref var tag = ref asteroidAspect.Tag.NewEntity(out var entity);
             tag.AsteroidSize = asteroidInfo.Size;
             var entityId = entity.GetHashCode();
 
@@ -124,9 +124,9 @@ namespace ECS.ECSCommon.EntityFactory
         {
             var asteroidAspect = (AsteroidAspect)world.Aspect(typeof(AsteroidAspect));
 
-            if (!asteroidAspect.AsteroidsTag.Has(originalEntity)) return;
+            if (!asteroidAspect.Tag.Has(originalEntity)) return;
 
-            var size = asteroidAspect.AsteroidsTag.Get(originalEntity).AsteroidSize;
+            var size = asteroidAspect.Tag.Get(originalEntity).AsteroidSize;
 
             if (size == AsteroidSize.Small)
             {
@@ -161,7 +161,7 @@ namespace ECS.ECSCommon.EntityFactory
 
             m_activeAsteroids.Remove(entityId);
 
-            var size = aspect.AsteroidsTag.Get(entity).AsteroidSize;
+            var size = aspect.Tag.Get(entity).AsteroidSize;
 
             var pool = size switch
             {

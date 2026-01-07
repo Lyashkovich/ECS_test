@@ -20,26 +20,26 @@ namespace ECS.RunSystems.DestroyGroupSystem
 
         public void Run()
         {
-            var playerAspect = m_aspect.PlayerAspect;
-
-            foreach (var playerE in playerAspect.Collision)
+            foreach (var playerE in m_aspect.PlayerAspect.Tag)
             {
                 // Столкновение произошло
-
-                m_currentLives--;
-
-                if (m_currentLives > 0)
+                if (m_aspect.PlayerAspect.Collision.Has(playerE))
                 {
-                    //TODO: добавить обработку
-                    Debug.LogError($" Столкновение! -1 жизнь. Осталось: {m_currentLives}");
-                }
-                else
-                {
-                    Debug.LogError(" Жизней больше нет! Игрок уничтожен.");
-                    playerAspect.Destroy.Add(playerE);
-                }
+                    m_currentLives--;
 
-                playerAspect.Collision.Del(playerE);
+                    if (m_currentLives > 0)
+                    {
+                        //TODO: добавить обработку
+                        Debug.LogError($" Столкновение! -1 жизнь. Осталось: {m_currentLives}");
+                    }
+                    else
+                    {
+                        Debug.LogError(" Жизней больше нет! Игрок уничтожен.");
+                        m_aspect.PlayerAspect.Destroy.Add(playerE);
+                    }
+
+                    m_aspect.PlayerAspect.Collision.Del(playerE);
+                }
             }
         }
     }

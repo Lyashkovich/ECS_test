@@ -12,7 +12,7 @@ namespace ECS.ECSCommon.Aspects
     {
         public MoveAspect Move;
 
-        public ProtoPool<AsteroidTag> AsteroidsTag;
+        public ProtoPool<AsteroidTag> Tag;
         public ProtoPool<RotationComponent> Rotation;
 
         public readonly ProtoPool<RadiusComponent> Radius;

@@ -11,7 +11,6 @@ namespace ECS.ECSCommon.Aspects
         public ProtoPool<BeamOwnerComponent> Owner;
         public ProtoPool<BeamDirectionComponent> Direction;
         public ProtoPool<BeamIsActiveComponent> IsActive;
-        public ProtoPool<BeamCooldownComponent> Cooldown;
         public ProtoPool<BeamDurationComponent> Duration;
         public ProtoPool<BeamDestroyComponent> DestroyRequest;
     }

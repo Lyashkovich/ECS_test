@@ -1,5 +1,4 @@
 using ECS.ECSCommon.Aspects;
-using ECS.ECSCommon.Components;
 using ECS.ECSCommon.Components.GameState;
 using Leopotam.EcsProto;
 using Leopotam.EcsProto.QoL;
@@ -109,7 +108,7 @@ namespace ECS.ECSCommon.Systems
                 m_world.DelEntity(e);
             }
 
-            foreach (var e in m_aspect.AsteroidAspect.AsteroidsTag)
+            foreach (var e in m_aspect.AsteroidAspect.Tag)
             {
                 m_world.DelEntity(e);
             }

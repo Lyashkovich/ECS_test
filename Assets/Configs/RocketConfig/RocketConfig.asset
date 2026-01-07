@@ -18,4 +18,4 @@ MonoBehaviour:
     Radius: 1.5
     Score: 20
   RocketPrefab: {fileID: 8944553263699670913, guid: d56da8543788a3a4b9bfae4ef8e75cec, type: 3}
-  RocketSpawnDelay: 3
+  RocketSpawnDelay: 10

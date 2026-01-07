@@ -26,7 +26,7 @@ namespace ECS.ECSCommon.EntityFactory
         /// Создаёт луч и привязывает его к игроку
         /// </summary>
         public ProtoEntity CreateBeam(ProtoWorld world, ProtoEntity playerEntity,
-            float length, float duration, float cooldown)
+            float length, float duration)
         {
             var beamAspect = (SuperBeamAspect)world.Aspect(typeof(SuperBeamAspect));
 
@@ -49,9 +49,6 @@ namespace ECS.ECSCommon.EntityFactory
             dur.Duration = duration;
 
             beamAspect.IsActive.Add(beamEntity);
-
-            ref var cd = ref beamAspect.Cooldown.Add(beamEntity);
-            cd.Cooldown = cooldown;
 
             if (m_beamGo == null)
             {
@@ -85,15 +82,14 @@ namespace ECS.ECSCommon.EntityFactory
 
         private GameObject SpawnNewBeam(Transform parent)
         {
-            return Object.Instantiate(m_beamPrefab, Vector3.zero, Quaternion.identity, parent.transform);
+            return Object.Instantiate(m_beamPrefab, new Vector3(2f, 0f, 0f), Quaternion.identity, parent.transform);
         }
-
 
         private void ConfigureLineRenderer(LineRenderer lr)
         {
             lr.positionCount = 2;
-            lr.startWidth = 0.6f;
-            lr.endWidth = 0.3f;
+            lr.startWidth = 1f;
+            lr.endWidth = 1f;
             lr.startColor = new Color(0f, 1f, 1f, 0.8f);
             lr.endColor = new Color(0f, 0.8f, 1f, 0f);
             lr.alignment = LineAlignment.View;
