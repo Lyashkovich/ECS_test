@@ -51,6 +51,7 @@ namespace ECS.RunSystems.InputGroupSystem.System
                     m_aspect.PlayerAspect.Input.FireRequest.Add(e);
                 }
 
+
                 if (input.SuperBeamFirePressed)
                 {
                     Debug.Log("SuperFirePressed");

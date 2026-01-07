@@ -408,8 +408,8 @@ MonoBehaviour:
   leftKey: 97
   rightKey: 100
   thrustKey: 119
-  fireKey: 32
-  beamFireKey: 304
+  fireKey: 323
+  beamFireKey: 32
   pauseKey: 27
 --- !u!224 &724743195 stripped
 RectTransform:

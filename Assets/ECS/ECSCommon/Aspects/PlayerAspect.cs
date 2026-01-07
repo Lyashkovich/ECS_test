@@ -18,7 +18,7 @@ namespace ECS.ECSCommon.Aspects
         public readonly ProtoPool<CollisionEvent> Collision;
         public readonly ProtoPool<RadiusComponent> Radius;
 
-        public readonly ProtoPool<BeamCooldownComponent> Cooldown;
+        public readonly ProtoPool<BeamCooldownComponent> BeamCooldown;
 
         //заменить на потерю жизни и проигрыш
         public readonly ProtoPool<DestroyEvent> Destroy;

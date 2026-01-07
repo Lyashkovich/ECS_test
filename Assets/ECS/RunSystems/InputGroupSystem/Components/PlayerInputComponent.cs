@@ -7,6 +7,5 @@ namespace ECS.RunSystems.InputGroupSystem.Components
         public bool FirePressed;
         public bool SuperBeamFirePressed;
         public bool FireHold;
-        private float TurnSpeed;
     }
 }

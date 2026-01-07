@@ -7,8 +7,8 @@ public class PlayerInput : MonoBehaviour
     [SerializeField] private KeyCode leftKey = KeyCode.A;
     [SerializeField] private KeyCode rightKey = KeyCode.D;
     [SerializeField] private KeyCode thrustKey = KeyCode.W;
-    [SerializeField] private KeyCode fireKey = KeyCode.Space;
-    [SerializeField] private KeyCode beamFireKey = KeyCode.LeftShift;
+    [SerializeField] private KeyCode fireKey = KeyCode.Mouse0;
+    [SerializeField] private KeyCode beamFireKey = KeyCode.Space;
     [SerializeField] private KeyCode pauseKey = KeyCode.Escape;
 
     private ProtoWorld m_world;

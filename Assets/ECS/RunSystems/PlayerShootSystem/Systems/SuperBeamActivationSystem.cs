@@ -23,14 +23,14 @@ namespace ECS.RunSystems.PlayerShootSystem.Systems
                 {
                     playerAspect.Input.BeamFireRequest.Del(playerE);
 
-                    if (!playerAspect.Cooldown.Has(playerE))
+                    if (!playerAspect.BeamCooldown.Has(playerE))
                     {
                         m_beamService.BeamFactory.CreateBeam(m_world, playerE,
                             m_infoService.PlayerInfo.BeamLength.Value,
                             m_infoService.PlayerInfo.BeamActiveDuration.Value
                         );
 
-                        ref var cooldown = ref m_aspect.PlayerAspect.Cooldown.Add(playerE);
+                        ref var cooldown = ref m_aspect.PlayerAspect.BeamCooldown.Add(playerE);
                         cooldown.Cooldown = m_infoService.PlayerInfo.BeamCooldown.Value;
                     }
                 }

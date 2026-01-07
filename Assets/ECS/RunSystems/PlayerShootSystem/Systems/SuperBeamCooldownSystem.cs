@@ -11,14 +11,14 @@ namespace ECS.RunSystems.PlayerShootSystem.Systems
 
         public void Run()
         {
-            foreach (var playerE in m_aspect.PlayerAspect.Cooldown)
+            foreach (var playerE in m_aspect.PlayerAspect.BeamCooldown)
             {
-                ref var cooldown = ref m_aspect.PlayerAspect.Cooldown.Get(playerE);
+                ref var cooldown = ref m_aspect.PlayerAspect.BeamCooldown.Get(playerE);
                 cooldown.Cooldown -= Time.deltaTime;
 
                 if (cooldown.Cooldown <= 0f)
                 {
-                    m_aspect.PlayerAspect.Cooldown.Del(playerE);
+                    m_aspect.PlayerAspect.BeamCooldown.Del(playerE);
                 }
             }
         }

@@ -23,7 +23,6 @@ namespace ECS.RunSystems.RocketSystem
         private readonly Random m_random = new();
 
         private float m_spawnTimer = 5f;
-
         public void Run()
         {
             m_spawnTimer -= Time.deltaTime;
