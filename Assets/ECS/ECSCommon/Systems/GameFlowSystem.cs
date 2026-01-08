@@ -43,7 +43,6 @@ namespace ECS.ECSCommon.Systems
                     UnityEngine.Debug.LogError("Pause system");
                     gameFlow.Pause.Del(e);
                     gameState.CurrentGameStateEnum = GameStateEnum.Paused;
-
                     OnGamePaused();
                 }
 
@@ -56,14 +55,13 @@ namespace ECS.ECSCommon.Systems
                     OnGameStartedOrResumed();
                 }
 
-                if (gameFlow.GameState.Has(e))
+                if (gameFlow.GameOver.Has(e))
                 {
-                    if (gameState.CurrentGameStateEnum == GameStateEnum.GameOver)
-                    {
-                        UnityEngine.Debug.LogError("GameOver");
+                    UnityEngine.Debug.LogError("GameOver");
+                    gameFlow.GameOver.Del(e);
+                    gameState.CurrentGameStateEnum = GameStateEnum.GameOver;
 
-                        ClearWorld();
-                    }
+                    ClearWorld();
                 }
             }
         }
@@ -82,7 +80,6 @@ namespace ECS.ECSCommon.Systems
         {
             Time.timeScale = 0f;
             ClearAllEntities();
-            m_world.Destroy();
         }
 
         private void ClearAllEntities()

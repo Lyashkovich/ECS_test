@@ -1,4 +1,5 @@
 using ECS.ECSCommon.Aspects;
+using ECS.ECSCommon.Components.GameState;
 using Leopotam.EcsProto;
 using Leopotam.EcsProto.QoL;
 using UnityEngine;
@@ -9,13 +10,19 @@ namespace ECS.RunSystems.DestroyGroupSystem
     {
         [DI] private GameRootAspect m_aspect;
 
+        [DI] private ProtoWorld m_world;
         private const int START_LIVES = 3;
 
         private int m_currentLives;
 
+
+        private ProtoIt m_gameFlowIt = new(It.Inc<GameStateComponent>());
+
         public void Init(IProtoSystems systems)
         {
             m_currentLives = START_LIVES;
+            m_gameFlowIt = new(new[] { typeof(GameStateComponent) });
+            m_gameFlowIt.Init(m_world);
         }
 
         public void Run()
@@ -36,6 +43,13 @@ namespace ECS.RunSystems.DestroyGroupSystem
                     {
                         Debug.LogError(" Жизней больше нет! Игрок уничтожен.");
                         m_aspect.PlayerAspect.Destroy.Add(playerE);
+
+                        (ProtoEntity entity, bool ok) = m_gameFlowIt.FirstSlow();
+
+                        if (ok)
+                        {
+                            m_aspect.GameFlowAspect.GameOver.Add(entity);
+                        }
                     }
 
                     m_aspect.PlayerAspect.Collision.Del(playerE);
