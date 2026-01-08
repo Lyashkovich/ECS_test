@@ -1,4 +1,5 @@
 using ECS.ECSCommon.Aspects;
+using ECS.ECSCommon.Components.GameState;
 using ECS.RunSystems.Services;
 using Leopotam.EcsProto;
 using Leopotam.EcsProto.QoL;
@@ -23,6 +24,18 @@ namespace ECS.RunSystems.InputGroupSystem.System
 
         public void Run()
         {
+            foreach (var entity in m_aspect.GameFlowAspect.GameState)
+            {
+                ref var gameState = ref m_aspect.GameFlowAspect.GameState.Get(entity);
+
+                if (gameState.CurrentGameStateEnum == GameStateEnum.Paused ||
+                    gameState.CurrentGameStateEnum == GameStateEnum.GameOver ||
+                    gameState.CurrentGameStateEnum == GameStateEnum.Menu)
+                {
+                    return;
+                }
+            }
+
             foreach (var e in m_aspect.PlayerAspect.Tag)
             {
                 ref var rot = ref m_aspect.PlayerAspect.Move.Rotation.Get(e);
@@ -51,11 +64,8 @@ namespace ECS.RunSystems.InputGroupSystem.System
                     m_aspect.PlayerAspect.Input.FireRequest.Add(e);
                 }
 
-
                 if (input.SuperBeamFirePressed)
                 {
-                    Debug.Log("SuperFirePressed");
-
                     m_aspect.PlayerAspect.Input.BeamFireRequest.Add(e);
                 }
             }

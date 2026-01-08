@@ -23,7 +23,7 @@ namespace ECS.RunSystems.PlayerShootSystem.Systems
                 ref var playerPos = ref playerAspect.Move.Move.Position.Get(playerE);
                 ref var playerRot = ref playerAspect.Move.Rotation.Get(playerE);
 
-                var bullet = m_bulletService.BulletFactory.Create(m_protoWorld, ref playerPos, ref playerRot);
+                m_bulletService.BulletFactory.Create(m_protoWorld, ref playerPos, ref playerRot);
                 playerAspect.Input.FireRequest.Del(playerE);
             }
         }

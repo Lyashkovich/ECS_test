@@ -23,7 +23,7 @@ namespace ECS.RunSystems.MovementGroupSystem.Systems
             {
                 ref var pos = ref m_aspect.MoveAspect.Position.Get(e);
 
-                ref var vel = ref m_aspect.MoveAspect.Velocity.Get(e);
+                m_aspect.MoveAspect.Velocity.Get(e);
 
                 ref var bounds = ref m_aspect.MoveAspect.Bounds.Get(e);
 
@@ -34,7 +34,7 @@ namespace ECS.RunSystems.MovementGroupSystem.Systems
             {
                 ref var pos = ref m_aspect.MoveAspect.Position.Get(e);
 
-                ref var vel = ref m_aspect.MoveAspect.Velocity.Get(e);
+                m_aspect.MoveAspect.Velocity.Get(e);
 
                 ref var bounds = ref m_aspect.AsteroidAspect.Move.Bounds.Get(e);
 

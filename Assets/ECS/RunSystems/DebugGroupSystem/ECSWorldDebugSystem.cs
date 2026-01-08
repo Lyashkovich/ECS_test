@@ -31,8 +31,8 @@ namespace ECS.ECSCommon.Debug
 
         private string GetWorldDebugInfo(ProtoWorld world)
         {
-            var entityMasks = world.EntityMasks();
-            var entityGens = world.EntityGens();
+            world.EntityMasks();
+            world.EntityGens();
 
             var pools = world.Pools();
             var aspects = world.Aspects();

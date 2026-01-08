@@ -43,7 +43,7 @@ namespace ECS.ECSCommon.EntityFactory
             go.transform.position = new Vector3(position.X, position.Y, 0f);
 
             // Сущность
-            ref var tag = ref aspect.Tag.NewEntity(out var entity);
+            aspect.Tag.NewEntity(out var entity);
             var entityId = entity.GetHashCode();
 
             // Позиция

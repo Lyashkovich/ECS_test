@@ -13,11 +13,10 @@ namespace ECS.ECSCommon.Systems
 
         [DI] private readonly ProtoIt m_gameFlow = new(It.Inc<GameStateComponent>());
 
-
         public void Init(IProtoSystems systems)
         {
-            ref var gameState = ref m_aspect.GameFlowAspect.GameState.NewEntity(out var gameFlowE);
-            gameState.CurrentGameStateEnum = GameStateEnum.Menu;
+            ref var gameState = ref m_aspect.GameFlowAspect.GameState.NewEntity(out _);
+            gameState.CurrentGameStateEnum = GameStateEnum.Playing;
         }
 
         public void Run()
@@ -25,18 +24,22 @@ namespace ECS.ECSCommon.Systems
             foreach (var e in m_gameFlow)
             {
                 var gameFlow = m_aspect.GameFlowAspect;
+                ref var gameState = ref gameFlow.GameState.Get(e);
 
                 if (gameFlow.Start.Has(e))
                 {
                     UnityEngine.Debug.LogError("Start");
                     gameFlow.Start.Del(e);
+                    gameState.CurrentGameStateEnum = GameStateEnum.Playing;
                     OnGameStartedOrResumed();
                 }
 
                 if (gameFlow.Pause.Has(e))
                 {
-                    UnityEngine.Debug.LogError("Pause");
+                    UnityEngine.Debug.LogError("Pause system");
                     gameFlow.Pause.Del(e);
+                    gameState.CurrentGameStateEnum = GameStateEnum.Paused;
+
                     OnGamePaused();
                 }
 
@@ -44,6 +47,8 @@ namespace ECS.ECSCommon.Systems
                 {
                     UnityEngine.Debug.LogError("Resume");
                     gameFlow.Resume.Del(e);
+                    gameState.CurrentGameStateEnum = GameStateEnum.Playing;
+
                     OnGameStartedOrResumed();
                 }
 
@@ -51,6 +56,8 @@ namespace ECS.ECSCommon.Systems
                 {
                     UnityEngine.Debug.LogError("Restart");
                     gameFlow.Restart.Del(e);
+                    gameState.CurrentGameStateEnum = GameStateEnum.Menu;
+
                     RestartGame();
                 }
 
@@ -58,16 +65,17 @@ namespace ECS.ECSCommon.Systems
                 {
                     UnityEngine.Debug.LogError("Quit");
                     gameFlow.Quit.Del(e);
+                    gameState.CurrentGameStateEnum = GameStateEnum.Menu;
+
                     QuitGame();
                 }
 
                 if (gameFlow.GameState.Has(e))
                 {
-                    ref var gameState = ref gameFlow.GameState.Get(e);
-
                     if (gameState.CurrentGameStateEnum == GameStateEnum.GameOver)
                     {
                         UnityEngine.Debug.LogError("GameOver");
+
                         RestartGame();
                     }
                 }

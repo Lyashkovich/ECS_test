@@ -27,11 +27,11 @@ namespace ECS.ECSCommon.EntityFactory
         public ProtoEntity Create(ProtoWorld world)
         {
             var playerAspect = (PlayerAspect)world.Aspect(typeof(PlayerAspect));
-            ref var playerTag = ref playerAspect.Tag.NewEntity(out var entity);
-            ref var input = ref playerAspect.Input.Input.Add(entity);
+            playerAspect.Tag.NewEntity(out var entity);
+            playerAspect.Input.Input.Add(entity);
             ref var position = ref playerAspect.Move.Move.Position.Add(entity);
-            ref var rotation = ref playerAspect.Move.Rotation.Add(entity);
-            ref var velocity = ref playerAspect.Move.Move.Velocity.Add(entity);
+            playerAspect.Move.Rotation.Add(entity);
+            playerAspect.Move.Move.Velocity.Add(entity);
             ref var trRef = ref playerAspect.Move.Move.Transform.Add(entity);
             ref var radius = ref playerAspect.Radius.Add(entity);
             radius.Value = 2f;

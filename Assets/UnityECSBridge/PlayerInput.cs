@@ -1,4 +1,6 @@
+using System;
 using ECS.ECSCommon.Aspects;
+using ECS.ECSCommon.Components.GameState;
 using Leopotam.EcsProto;
 using UnityEngine;
 
@@ -13,6 +15,12 @@ public class PlayerInput : MonoBehaviour
 
     private ProtoWorld m_world;
 
+
+    public Action Pause;
+    public Action Resume;
+    public Action Quit;
+    public Action GameOver;
+
     public void Init(ProtoWorld world)
     {
         m_world = world;
@@ -24,6 +32,8 @@ public class PlayerInput : MonoBehaviour
         {
             return;
         }
+
+        var gameFlowAspect = (GameFlowAspect)m_world.Aspect(typeof(GameFlowAspect));
 
 
         var playerAspect = (PlayerAspect)m_world.Aspect(typeof(PlayerAspect));
@@ -37,18 +47,33 @@ public class PlayerInput : MonoBehaviour
             input.FireHold = Input.GetKey(fireKey);
             input.FirePressed = Input.GetKeyDown(fireKey);
             input.SuperBeamFirePressed = Input.GetKeyDown(beamFireKey);
-
             break;
         }
-
-        var gameFlowAspect = (GameFlowAspect)m_world.Aspect(typeof(GameFlowAspect));
 
         foreach (var entity in gameFlowAspect.GameState)
         {
             if (Input.GetKeyDown(pauseKey))
             {
-                ref var input = ref gameFlowAspect.Pause.Add(entity);
-                break;
+                if (gameFlowAspect.GameState.Get(entity).CurrentGameStateEnum == GameStateEnum.Paused)
+                {
+                    Debug.LogError("Unpause");
+                    gameFlowAspect.Resume.Add(entity);
+                    Resume?.Invoke();
+                    break;
+                }
+                else
+                {
+                    Debug.LogError("Pause input");
+                    gameFlowAspect.Pause.Add(entity);
+                    Pause?.Invoke();
+                    break;
+                }
+            }
+
+
+            if (gameFlowAspect.GameState.Get(entity).CurrentGameStateEnum == GameStateEnum.Paused)
+            {
+                return;
             }
         }
     }

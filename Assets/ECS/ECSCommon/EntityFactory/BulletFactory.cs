@@ -53,7 +53,7 @@ namespace ECS.ECSCommon.EntityFactory
         {
             var bulletAspect = (BulletAspect)world.Aspect(typeof(BulletAspect));
 
-            ref var tag = ref bulletAspect.BulletTag.NewEntity(out var entity);
+            bulletAspect.BulletTag.NewEntity(out var entity);
             var entityId = entity.GetHashCode();
 
             var radians = playerRot.Angle * Mathf.Deg2Rad;
