@@ -391,6 +391,7 @@ MonoBehaviour:
   m_map: {fileID: 1428720222}
   m_unityWorldConfig: {fileID: 11400000, guid: 0472886c6efb2424fb059fa51fcd2104, type: 2}
   m_input: {fileID: 651780197}
+  m_uiController: {fileID: 999031375}
   m_rocketSpawnDelay: 2
 --- !u!114 &651780197
 MonoBehaviour:
@@ -483,6 +484,17 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &999031375 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 2705050240553169959, guid: cb832e484d0b5804e99fc51290123e8f, type: 3}
+  m_PrefabInstance: {fileID: 1258409164246863541}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: aa969645f78bf584582e3a50f71a6ef0, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!1 &1391638441
 GameObject:
   m_ObjectHideFlags: 0

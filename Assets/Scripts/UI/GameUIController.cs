@@ -1,3 +1,8 @@
+using System;
+using ECS.ECSCommon.Aspects;
+using ECS.ECSCommon.Components.GameState;
+using Leopotam.EcsProto;
+using Leopotam.EcsProto.QoL;
 using UnityEngine;
 
 namespace UI
@@ -7,20 +12,86 @@ namespace UI
         [SerializeField] private UIStats m_allStats;
         [SerializeField] private UIMenuControls m_controls;
         [SerializeField] private UIHighScore m_score;
-        [SerializeField] private PlayerInput m_playerInput;
+
+
+        private bool m_hasReqToResumeGame;
+
+        private GameStateEnum m_currentGameState = GameStateEnum.Playing;
+        private ProtoWorld m_world;
+
+        private ProtoIt m_gameFlowIt = new(It.Inc<GameStateComponent>());
+
+        public void Init(ProtoWorld world)
+        {
+            m_world = world;
+            m_gameFlowIt = new(new[] { typeof(GameStateComponent) });
+            m_gameFlowIt.Init(world);
+        }
 
         private void Start()
         {
-            m_playerInput.Resume += Resume;
-            m_playerInput.Pause += Pause;
-            m_playerInput.GameOver += GameOver;
+            Resume();
         }
 
-        private void OnDestroy()
+        private void Update()
         {
-            m_playerInput.Resume -= Resume;
-            m_playerInput.Pause -= Pause;
-            m_playerInput.GameOver -= GameOver;
+            if (m_world == null)
+            {
+                return;
+            }
+
+            var gameFlowAspect = (GameFlowAspect)m_world.Aspect(typeof(GameFlowAspect));
+
+            (ProtoEntity entity, bool ok) = m_gameFlowIt.FirstSlow();
+
+            if (ok)
+            {
+                ref var gameState = ref gameFlowAspect.GameState.Get(entity);
+
+                if (m_currentGameState != gameState.CurrentGameStateEnum)
+                {
+                    m_currentGameState = gameState.CurrentGameStateEnum;
+
+                    switch (m_currentGameState)
+                    {
+                        case GameStateEnum.Menu:
+                            Debug.LogError("Menu");
+
+                            Pause();
+                            break;
+                        case GameStateEnum.Playing:
+                            Debug.LogError("Playing");
+
+                            Resume();
+                            break;
+                        case GameStateEnum.Paused:
+                            Debug.LogError("Paused");
+
+                            Pause();
+                            break;
+                        case GameStateEnum.GameOver:
+                            Debug.LogError("GameOver");
+
+                            GameOver();
+                            break;
+                    }
+                }
+            }
+
+            if (m_hasReqToResumeGame)
+            {
+                if (gameFlowAspect.GameState.Get(entity).CurrentGameStateEnum == GameStateEnum.Paused)
+                {
+                    gameFlowAspect.Resume.Add(entity);
+                }
+
+                m_hasReqToResumeGame = false;
+            }
+        }
+
+        public void ResumeGame()
+        {
+            m_hasReqToResumeGame = true;
         }
 
         private void GameOver()

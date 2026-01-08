@@ -16,6 +16,7 @@ using ECS.RunSystems.RocketSystem;
 using ECS.RunSystems.Services;
 using Leopotam.EcsProto;
 using Leopotam.EcsProto.QoL;
+using UI;
 using UnityECSBridge;
 using UnityECSBridge.SyncSystems;
 using UnityEngine;
@@ -41,6 +42,7 @@ namespace ECS.ECSCommon
 
         [SerializeField] private UnityWorldConfig m_unityWorldConfig;
         [SerializeField] private PlayerInput m_input;
+        [SerializeField] private GameUIController m_uiController;
 
         [SerializeField] private float m_rocketSpawnDelay;
 
@@ -161,6 +163,7 @@ namespace ECS.ECSCommon
         private void InitUnityToECSBridgeComponent()
         {
             m_input.Init(m_world);
+            m_uiController.Init(m_world);
         }
 
         private void Update()

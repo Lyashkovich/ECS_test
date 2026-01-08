@@ -1,4 +1,3 @@
-using System;
 using ECS.ECSCommon.Aspects;
 using ECS.ECSCommon.Components.GameState;
 using Leopotam.EcsProto;
@@ -15,12 +14,6 @@ public class PlayerInput : MonoBehaviour
 
     private ProtoWorld m_world;
 
-
-    public Action Pause;
-    public Action Resume;
-    public Action Quit;
-    public Action GameOver;
-
     public void Init(ProtoWorld world)
     {
         m_world = world;
@@ -34,8 +27,6 @@ public class PlayerInput : MonoBehaviour
         }
 
         var gameFlowAspect = (GameFlowAspect)m_world.Aspect(typeof(GameFlowAspect));
-
-
         var playerAspect = (PlayerAspect)m_world.Aspect(typeof(PlayerAspect));
 
         foreach (var entity in playerAspect.Tag)
@@ -56,24 +47,12 @@ public class PlayerInput : MonoBehaviour
             {
                 if (gameFlowAspect.GameState.Get(entity).CurrentGameStateEnum == GameStateEnum.Paused)
                 {
-                    Debug.LogError("Unpause");
                     gameFlowAspect.Resume.Add(entity);
-                    Resume?.Invoke();
                     break;
                 }
-                else
-                {
-                    Debug.LogError("Pause input");
-                    gameFlowAspect.Pause.Add(entity);
-                    Pause?.Invoke();
-                    break;
-                }
-            }
 
-
-            if (gameFlowAspect.GameState.Get(entity).CurrentGameStateEnum == GameStateEnum.Paused)
-            {
-                return;
+                gameFlowAspect.Pause.Add(entity);
+                break;
             }
         }
     }

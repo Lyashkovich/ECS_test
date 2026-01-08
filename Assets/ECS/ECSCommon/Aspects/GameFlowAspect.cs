@@ -11,7 +11,7 @@ namespace ECS.ECSCommon.Aspects
         public ProtoPool<StartGameEvent> Start;
         public ProtoPool<PauseEvent> Pause;
         public ProtoPool<ResumeEvent> Resume;
-        public ProtoPool<RestartEvent> Restart;
-        public ProtoPool<QuitToMenuEvent> Quit;
+       // public ProtoPool<RestartEvent> Restart;
+       // public ProtoPool<QuitToMenuEvent> Quit;
     }
 }

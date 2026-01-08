@@ -1,3 +1,4 @@
+using System;
 using ECS.ECSCommon.Aspects;
 using ECS.ECSCommon.Components.GameState;
 using Leopotam.EcsProto;
@@ -11,7 +12,7 @@ namespace ECS.ECSCommon.Systems
         [DI] private GameRootAspect m_aspect;
         [DI] private ProtoWorld m_world;
 
-        [DI] private readonly ProtoIt m_gameFlow = new(It.Inc<GameStateComponent>());
+        [DI] private readonly ProtoIt m_gameFlowIt = new(It.Inc<GameStateComponent>());
 
         public void Init(IProtoSystems systems)
         {
@@ -21,7 +22,10 @@ namespace ECS.ECSCommon.Systems
 
         public void Run()
         {
-            foreach (var e in m_gameFlow)
+            //НЕ удалять пока не разберешься с тем, что у тебя 2 гейм флоу сушности
+            UnityEngine.Debug.LogError(m_gameFlowIt.LenSlow());
+
+            foreach (var e in m_gameFlowIt)
             {
                 var gameFlow = m_aspect.GameFlowAspect;
                 ref var gameState = ref gameFlow.GameState.Get(e);
@@ -52,31 +56,13 @@ namespace ECS.ECSCommon.Systems
                     OnGameStartedOrResumed();
                 }
 
-                if (gameFlow.Restart.Has(e))
-                {
-                    UnityEngine.Debug.LogError("Restart");
-                    gameFlow.Restart.Del(e);
-                    gameState.CurrentGameStateEnum = GameStateEnum.Menu;
-
-                    RestartGame();
-                }
-
-                if (gameFlow.Quit.Has(e))
-                {
-                    UnityEngine.Debug.LogError("Quit");
-                    gameFlow.Quit.Del(e);
-                    gameState.CurrentGameStateEnum = GameStateEnum.Menu;
-
-                    QuitGame();
-                }
-
                 if (gameFlow.GameState.Has(e))
                 {
                     if (gameState.CurrentGameStateEnum == GameStateEnum.GameOver)
                     {
                         UnityEngine.Debug.LogError("GameOver");
 
-                        RestartGame();
+                        ClearWorld();
                     }
                 }
             }
@@ -92,16 +78,11 @@ namespace ECS.ECSCommon.Systems
             Time.timeScale = 0f;
         }
 
-        private void QuitGame()
+        private void ClearWorld()
         {
-            //Time.timeScale = 0f;
-        }
-
-        private void RestartGame()
-        {
-            Time.timeScale = 1f;
+            Time.timeScale = 0f;
             ClearAllEntities();
-            OnGameStartedOrResumed(); // спавн всего заново
+            m_world.Destroy();
         }
 
         private void ClearAllEntities()
