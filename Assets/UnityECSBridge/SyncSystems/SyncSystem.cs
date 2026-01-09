@@ -1,4 +1,4 @@
-using ECS.ECSCommon.Aspects;
+using ECS.CommonModule.Aspects;
 using Leopotam.EcsProto;
 using Leopotam.EcsProto.QoL;
 using UnityECSBridge.RefComponents;

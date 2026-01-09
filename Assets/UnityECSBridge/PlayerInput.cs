@@ -1,5 +1,5 @@
-using ECS.ECSCommon.Aspects;
-using ECS.ECSCommon.Components.GameState;
+using ECS.CommonModule.Aspects;
+using ECS.CommonModule.Components.GameState;
 using Leopotam.EcsProto;
 using UnityEngine;
 

@@ -1,5 +1,5 @@
 using System;
-using ECS.ECSCommon.Components.TagComponents;
+using ECS.CommonModule.Components.TagComponents;
 using UnityEngine;
 
 // ReSharper disable InconsistentNaming
