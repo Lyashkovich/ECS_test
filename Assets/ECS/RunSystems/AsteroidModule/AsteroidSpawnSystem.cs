@@ -1,5 +1,6 @@
 using System;
 using ECS.CommonModule.Aspects;
+using ECS.CommonModule.Components.TagComponents;
 using ECS.Services;
 using Leopotam.EcsProto;
 using Leopotam.EcsProto.QoL;
@@ -32,15 +33,19 @@ namespace ECS.RunSystems.AsteroidModule
             m_spawnTimer -= dt;
 
             if (m_spawnTimer > 0f)
+            {
                 return;
+            }
 
-            var currentCount = CountAsteroids();
-
-            if (currentCount >= m_asteroidsService.MaxAsteroids)
+            if (CountBigAndMediumAsteroids() >= m_asteroidsService.MaxAsteroids)
+            {
                 return;
+            }
 
-            if (currentCount >= m_asteroidsService.MinAsteroids)
+            if (CountBigAsteroids() >= m_asteroidsService.MinAsteroids)
+            {
                 return;
+            }
 
             var playerPosition = Vector2.Zero;
             var hasPlayer = false;
@@ -61,13 +66,39 @@ namespace ECS.RunSystems.AsteroidModule
             m_spawnTimer = m_asteroidsService.SpawnDelay;
         }
 
-        private int CountAsteroids()
-        {
-            var count = 0;
 
-            foreach (var _ in m_aspect.AsteroidAspect.Tag)
+        /// <summary>
+        /// Считает только большие и средние астероиды
+        /// </summary>
+        private int CountBigAndMediumAsteroids()
+        {
+            int count = 0;
+
+            foreach (var asteroidE in m_aspect.AsteroidAspect.Tag)
             {
-                count++;
+                var size = m_aspect.AsteroidAspect.Tag.Get(asteroidE).AsteroidSize;
+
+                if (size == AsteroidSize.Large || size == AsteroidSize.Medium)
+                {
+                    count++;
+                }
+            }
+
+            return count;
+        }
+
+        private int CountBigAsteroids()
+        {
+            int count = 0;
+
+            foreach (var asteroidE in m_aspect.AsteroidAspect.Tag)
+            {
+                var size = m_aspect.AsteroidAspect.Tag.Get(asteroidE).AsteroidSize;
+
+                if (size == AsteroidSize.Large)
+                {
+                    count++;
+                }
             }
 
             return count;
