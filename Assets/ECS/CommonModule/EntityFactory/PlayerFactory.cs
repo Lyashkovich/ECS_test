@@ -11,6 +11,8 @@ namespace ECS.CommonModule.EntityFactory
     /// </summary>
     public class PlayerFactory : IEntityFactory
     {
+        private const int START_LIVES = 3;
+
         private readonly GameObject m_playerPrefab;
         private readonly Transform m_parent;
 
@@ -41,6 +43,9 @@ namespace ECS.CommonModule.EntityFactory
 
             ref var playerScore = ref playerAspect.CurrentScore.Add(entity);
             playerScore.CurrentScore = 0;
+
+            ref var playerHealth = ref playerAspect.CurrentHealth.Add(entity);
+            playerHealth.CurrentHealth = START_LIVES;
 
             //TODO: как будто бы нужно что-то более общее
             ref var bounds = ref playerAspect.Move.Move.Bounds.Add(entity);

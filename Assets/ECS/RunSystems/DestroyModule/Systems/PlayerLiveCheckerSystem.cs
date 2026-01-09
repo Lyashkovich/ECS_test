@@ -11,7 +11,6 @@ namespace ECS.RunSystems.DestroyModule.Systems
         [DI] private GameRootAspect m_aspect;
 
         [DI] private ProtoWorld m_world;
-        private const int START_LIVES = 3;
 
         private int m_currentLives;
 
@@ -20,7 +19,6 @@ namespace ECS.RunSystems.DestroyModule.Systems
 
         public void Init(IProtoSystems systems)
         {
-            m_currentLives = START_LIVES;
             m_gameFlowIt = new(new[] { typeof(GameStateComponent) });
             m_gameFlowIt.Init(m_world);
         }
@@ -32,12 +30,13 @@ namespace ECS.RunSystems.DestroyModule.Systems
                 // Столкновение произошло
                 if (m_aspect.PlayerAspect.Collision.Has(playerE))
                 {
-                    m_currentLives--;
+                    ref var currentLives = ref m_aspect.PlayerAspect.CurrentHealth.Get(playerE);
+                    currentLives.CurrentHealth -= 1;
 
-                    if (m_currentLives > 0)
+                    if (currentLives.CurrentHealth > 0)
                     {
                         //TODO: добавить обработку
-                        Debug.LogError($" Столкновение! -1 жизнь. Осталось: {m_currentLives}");
+                        Debug.LogError($" Столкновение! -1 жизнь. Осталось: {currentLives}");
                     }
                     else
                     {

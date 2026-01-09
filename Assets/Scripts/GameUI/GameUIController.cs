@@ -86,8 +86,27 @@ namespace UI
 
             foreach (var playerE in playerAspect.Tag)
             {
-                ref var currentScore = ref playerAspect.CurrentScore.Get(playerE);
-                m_score.ApplyScore(currentScore.CurrentScore);
+                m_score.ApplyScore(playerAspect.CurrentScore.Get(playerE).CurrentScore);
+
+                m_allStats.HealthPanel.StatText.text = playerAspect.CurrentHealth.Get(playerE).CurrentHealth.ToString();
+                m_allStats.PositionPanel.StatText.text =
+                    playerAspect.Move.Move.Position.Get(playerE).Position.ToString("F2");
+                m_allStats.RotationPanel.StatText.text = playerAspect.Move.Rotation.Get(playerE).Angle.ToString("F2");
+                m_allStats.VelocityPanel.StatText.text =
+                    playerAspect.Move.Move.Velocity.Get(playerE).Velocity.ToString("F2");
+                m_allStats.ScorePanel.StatText.text = playerAspect.CurrentScore.Get(playerE).CurrentScore.ToString();
+
+
+                if (playerAspect.BeamCooldown.Has(playerE))
+                {
+                    m_allStats.RefilCooldownPanel.StatText.text =
+                        playerAspect.BeamCooldown.Get(playerE).Cooldown.ToString("F2");
+                }
+                else
+                {
+                    m_allStats.RefilCooldownPanel.StatText.text = 0.ToString();
+                }
+
                 break;
             }
         }

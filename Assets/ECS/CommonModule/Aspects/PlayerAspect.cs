@@ -21,6 +21,7 @@ namespace ECS.CommonModule.Aspects
         public readonly ProtoPool<BeamCooldownComponent> BeamCooldown;
         public readonly ProtoPool<DestroyEvent> Destroy;
 
+        public readonly ProtoPool<PlayerLifeCountComponent> CurrentHealth;
         public readonly ProtoPool<PlayerCurrentScore> CurrentScore;
     }
 }
