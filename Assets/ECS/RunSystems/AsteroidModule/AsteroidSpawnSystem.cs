@@ -53,41 +53,12 @@ namespace ECS.RunSystems.AsteroidModule
                 break;
             }
 
-            // Спавним астероид за экраном
             var spawnPosition = FindSpawnPositionOnBorder(hasPlayer ? playerPosition : Vector2.Zero, hasPlayer);
 
             m_asteroidsService.AsteroidFactory.Create(m_world, spawnPosition.X, spawnPosition.Y,
                 m_asteroidsService.LargeAsteroidInfo);
 
             m_spawnTimer = m_asteroidsService.SpawnDelay;
-
-
-            //старый вариант спавно
-            /*var currentCount = CountAsteroids();
-
-            if (currentCount >= m_asteroidsService.MaxAsteroids)
-            {
-                return;
-            }
-
-            if (currentCount >= m_asteroidsService.MinAsteroids)
-            {
-                return;
-            }
-
-            m_spawnTimer -= Time.deltaTime;
-
-            if (m_spawnTimer > 0f)
-            {
-                return;
-            }
-
-            var safePosition = FindSafeSpawnPosition();
-
-            m_asteroidsService.AsteroidFactory.Create(m_world, safePosition.X, safePosition.Y,
-                m_asteroidsService.LargeAsteroidInfo);
-
-            m_spawnTimer = m_asteroidsService.SpawnDelay;*/
         }
 
         private int CountAsteroids()
@@ -122,7 +93,6 @@ namespace ECS.RunSystems.AsteroidModule
                 }
             }
 
-            // Fallback: самая дальняя сторона от игрока
             return GetFarthestBorderPoint(playerPos);
         }
 
@@ -148,51 +118,5 @@ namespace ECS.RunSystems.AsteroidModule
         }
 
         private float Lerp(float a, float b, float t) => a + (b - a) * t;
-
-        //Старый вариант спавна
-        /*private Vector2 FindSafeSpawnPosition(bool preferFarFromCenter = false)
-        {
-            var playerAspect = m_aspect.PlayerAspect;
-
-            var playerCount = 0;
-            var playerPosition = Vector2.Zero;
-
-            foreach (var entity in playerAspect.Tag)
-            {
-                ref var pos = ref playerAspect.Move.Move.Position.Get(entity);
-                playerPosition = pos.Position;
-                playerCount++;
-            }
-
-
-            for (var i = 0; i < m_asteroidsService.MaxSpawnAttempts; i++)
-            {
-                var angleRad = m_random.NextDouble() * 2 * Math.PI;
-                var distance = preferFarFromCenter
-                    ? (float)(m_random.NextDouble() *
-                              (m_asteroidsService.MaxSpawnRadius - m_asteroidsService.MinSafeDistanceFromPlayer) +
-                              m_asteroidsService.MinSafeDistanceFromPlayer)
-                    : (float)(m_random.NextDouble() * m_asteroidsService.MaxSpawnRadius);
-
-                var candidate = new Vector2(
-                    (float)Math.Cos(angleRad) * distance,
-                    (float)Math.Sin(angleRad) * distance
-                );
-
-                if (playerCount == 1 && Vector2.Distance(candidate, playerPosition) >=
-                    m_asteroidsService.MinSafeDistanceFromPlayer)
-                {
-                    return candidate;
-                }
-            }
-
-            if (playerCount == 1)
-            {
-                var directionAway = Vector2.Normalize(Vector2.Zero - playerPosition);
-                return directionAway * m_asteroidsService.MaxSpawnRadius;
-            }
-
-            return new Vector2(m_asteroidsService.MaxSpawnRadius, 0f);
-        }*/
     }
 }
