@@ -3,6 +3,7 @@ using ECS.RunSystems.CollisionModule.Component;
 using ECS.RunSystems.DestroyModule.Component;
 using ECS.RunSystems.MovementModule.Aspect;
 using ECS.RunSystems.MovementModule.Components;
+using ECS.RunSystems.ScoreModule.Components;
 using Leopotam.EcsProto;
 using Leopotam.EcsProto.QoL;
 
@@ -17,12 +18,7 @@ namespace ECS.CommonModule.Aspects
         public readonly ProtoPool<RotationComponent> Rotate;
         public readonly ProtoPool<RadiusComponent> Radius;
         public readonly ProtoPool<DestroyEvent> Destroy;
-    }
 
-    public struct RocketComponent
-    {
-        public ProtoEntity TargetEntity;
-        public float TurnSpeed;
-        public float Speed;
+        public readonly ProtoPool<ScoreComponent> Score;
     }
 }

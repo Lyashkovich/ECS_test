@@ -18,7 +18,7 @@ namespace ECS.RunSystems.CollisionModule.System
 
         public void Run()
         {
-            //пуля - астероид
+            //пуля - астероид или ракета
             foreach (var bulletE in m_aspect.BulletAspect.BulletTag)
             {
                 var bullet = m_aspect.BulletAspect;
@@ -42,7 +42,7 @@ namespace ECS.RunSystems.CollisionModule.System
                         collision.OtherEntity = asteroidE;
 
                         bullet.Destroy.Add(bulletE);
-                        Debug.LogError("пуля - астероид");
+                        asteroid.Destroy.Add(asteroidE);
 
                         m_asteroidsService.AsteroidFactory.Split(m_protoWorld, asteroidE, astPos.Position.X,
                             astPos.Position.Y);
@@ -51,10 +51,10 @@ namespace ECS.RunSystems.CollisionModule.System
 
                 foreach (var rocketE in m_aspect.RocketAspect.Tag)
                 {
-                    var rocketAspect = m_aspect.RocketAspect;
+                    var rocket = m_aspect.RocketAspect;
 
-                    ref var rocPos = ref rocketAspect.Move.Position.Get(rocketE);
-                    ref var rocRad = ref rocketAspect.Radius.Get(rocketE);
+                    ref var rocPos = ref rocket.Move.Position.Get(rocketE);
+                    ref var rocRad = ref rocket.Radius.Get(rocketE);
 
                     var distSq = (bulletPos.Position - rocPos.Position).LengthSquared();
                     var radSum = bulletRad.Value + rocRad.Value;
@@ -65,9 +65,7 @@ namespace ECS.RunSystems.CollisionModule.System
                         collision.OtherEntity = rocketE;
 
                         bullet.Destroy.Add(bulletE);
-                        Debug.LogError("пуля - ракета");
-
-                        m_rocketService.RocketFactory.Destroy(rocketE, m_protoWorld);
+                        rocket.Destroy.Add(rocketE);
                     }
                 }
             }
@@ -82,20 +80,18 @@ namespace ECS.RunSystems.CollisionModule.System
 
                 foreach (var asteroidE in m_aspect.AsteroidAspect.Tag)
                 {
-                    var asteroidAspect = m_aspect.AsteroidAspect;
+                    var asteroid = m_aspect.AsteroidAspect;
 
-                    ref var astPos = ref asteroidAspect.Move.Position.Get(asteroidE);
-                    var astRadius = asteroidAspect.Radius.Get(asteroidE).Value;
+                    ref var astPos = ref asteroid.Move.Position.Get(asteroidE);
+                    var astRadius = asteroid.Radius.Get(asteroidE).Value;
 
                     var distSq = (playerPos.Position - astPos.Position).LengthSquared();
 
                     if (distSq < (playerRadius + astRadius) * (playerRadius + astRadius))
                     {
-                        m_asteroidsService.AsteroidFactory.Destroy(asteroidE, asteroidAspect, m_protoWorld);
-
-                        Debug.LogError("Игрок - астероид");
                         ref var collision = ref playerAspect.Collision.Add(playerE);
                         collision.OtherEntity = asteroidE;
+                        asteroid.Destroy.Add(asteroidE);
                         break;
                     }
                 }
@@ -117,9 +113,9 @@ namespace ECS.RunSystems.CollisionModule.System
                     var playerRadius = playerAspect.Radius.Get(playerE).Value;
 
                     var distSq = (missilePos.Position - playerPos.Position).LengthSquared();
+
                     if (distSq < (missileRadius + playerRadius) * (missileRadius + playerRadius))
                     {
-                        // Разрушаем ракету
                         rocketAspect.Destroy.Add(rocketE);
 
                         ref var collision = ref playerAspect.Collision.Add(playerE);

@@ -37,21 +37,19 @@ namespace ECS.CommonModule.EntityFactory
         {
             var aspect = (RocketAspect)world.Aspect(typeof(RocketAspect));
 
-            // GO из пула
             var go = m_pool.Count > 0 ? m_pool.Dequeue() : Object.Instantiate(m_missilePrefab, m_parent);
             go.SetActive(true);
             go.transform.position = new Vector3(position.X, position.Y, 0f);
 
-            // Сущность
             aspect.Tag.NewEntity(out var entity);
             var entityId = entity.GetHashCode();
 
-            // Позиция
+            ref var score = ref aspect.Score.Add(entity);
+            score.Score = rocketInfo.Score;
+
             ref var pos = ref aspect.Move.Position.Add(entity);
             pos.Position = new Vector2(position.X, position.Y);
 
-
-            // Начальная скорость
             var forward = new Vector2((float)Math.Cos(initialAngle * Math.PI / 180f),
                 (float)Math.Sin(initialAngle * Math.PI / 180f));
             ref var vel = ref aspect.Move.Velocity.Add(entity);
@@ -59,25 +57,20 @@ namespace ECS.CommonModule.EntityFactory
             vel.Velocity = new Vector2(forward.X * rocketInfo.Speed,
                 forward.Y * rocketInfo.Speed);
 
-            // Угол
             ref var rot = ref aspect.Rotate.Add(entity);
             rot.Angle = initialAngle;
 
-            // Наведение
             ref var rocket = ref aspect.Rocket.Add(entity);
             rocket.TargetEntity = targetPlayer;
             rocket.TurnSpeed = rocketInfo.TurnSpeed;
             rocket.Speed = rocketInfo.Speed;
 
-            // Радиус для коллизий
             ref var radius = ref aspect.Radius.Add(entity);
             radius.Value = rocketInfo.Radius;
 
-            // TransformRef
             ref var trRef = ref aspect.Move.Transform.Add(entity);
             trRef.Transform = go.transform;
 
-            // Сохраняем для пулинга
             m_activeRockets[entityId] = go;
 
             return entity;

@@ -9,9 +9,9 @@ namespace UI
 
         private int m_currentScore;
 
-        public void ApplyScore(int scoreToApply)
+        public void ApplyScore(int currentScore)
         {
-            m_currentScore += scoreToApply;
+            m_currentScore = currentScore;
             m_score.text = m_currentScore.ToString();
         }
     }

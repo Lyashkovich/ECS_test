@@ -26,7 +26,7 @@ namespace GameConfig.AsteroidsConfig
         public int Health;
         public float Speed;
         public float Radius;
-        public float Score;
+        public int Score;
     }
 
     [Serializable]

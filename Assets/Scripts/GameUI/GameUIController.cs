@@ -42,7 +42,7 @@ namespace UI
 
             var gameFlowAspect = (GameFlowAspect)m_world.Aspect(typeof(GameFlowAspect));
 
-            (ProtoEntity entity, bool ok) = m_gameFlowIt.FirstSlow();
+            (var entity, var ok) = m_gameFlowIt.FirstSlow();
 
             if (ok)
             {
@@ -55,25 +55,19 @@ namespace UI
                     switch (m_currentGameState)
                     {
                         case GameStateEnum.Menu:
-                            Debug.LogError("Menu");
-
                             Pause();
                             break;
                         case GameStateEnum.Playing:
-                            Debug.LogError("Playing");
-
                             Resume();
                             break;
                         case GameStateEnum.Paused:
-                            Debug.LogError("Paused");
-
                             Pause();
                             break;
                         case GameStateEnum.GameOver:
-                            Debug.LogError("GameOver");
-
                             GameOver();
                             break;
+                        default:
+                            throw new ArgumentOutOfRangeException();
                     }
                 }
             }
@@ -86,6 +80,15 @@ namespace UI
                 }
 
                 m_hasReqToResumeGame = false;
+            }
+
+            var playerAspect = (PlayerAspect)m_world.Aspect(typeof(PlayerAspect));
+
+            foreach (var playerE in playerAspect.Tag)
+            {
+                ref var currentScore = ref playerAspect.CurrentScore.Get(playerE);
+                m_score.ApplyScore(currentScore.CurrentScore);
+                break;
             }
         }
 

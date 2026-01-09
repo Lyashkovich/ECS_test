@@ -12,6 +12,7 @@ using ECS.RunSystems.LifetimeModule.Systems;
 using ECS.RunSystems.MovementModule.Systems;
 using ECS.RunSystems.PlayerShootModule.Systems;
 using ECS.RunSystems.RocketModule;
+using ECS.RunSystems.ScoreModule.Systems;
 using ECS.Services;
 using Leopotam.EcsProto;
 using Leopotam.EcsProto.QoL;
@@ -139,10 +140,14 @@ namespace ECS.CommonModule
                 // модуль передвижений
                 .AddSystem(new MoveSystem())
                 .AddSystem(new TeleportSystem())
+                //Модуль коллизий
                 .AddSystem(new CollisionSystem())
                 .AddSystem(new LifetimeSystem())
                 .AddSystem(new PlayerLiveCheckerSystem())
+                //Модуль зачисления очков
+                .AddSystem(new ScoreAwardSystem())
                 .AddSystem(new DestroySystem())
+                //Модуль астероидов
                 .AddSystem(new AsteroidSpawnSystem())
                 //модуль ракет
                 .AddSystem(new RocketSpawnSystem())

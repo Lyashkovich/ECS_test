@@ -44,7 +44,7 @@ namespace ECS.RunSystems.DestroyModule.Systems
                         Debug.LogError(" Жизней больше нет! Игрок уничтожен.");
                         m_aspect.PlayerAspect.Destroy.Add(playerE);
 
-                        (ProtoEntity entity, bool ok) = m_gameFlowIt.FirstSlow();
+                        (var entity, var ok) = m_gameFlowIt.FirstSlow();
 
                         if (ok)
                         {

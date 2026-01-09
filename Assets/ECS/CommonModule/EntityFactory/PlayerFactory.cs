@@ -1,6 +1,8 @@
+using System;
 using ECS.CommonModule.Aspects;
 using Leopotam.EcsProto;
 using UnityEngine;
+using Object = UnityEngine.Object;
 
 namespace ECS.CommonModule.EntityFactory
 {
@@ -24,6 +26,7 @@ namespace ECS.CommonModule.EntityFactory
             m_parent = parent;
         }
 
+        [Obsolete("Убрать хардкод")]
         public ProtoEntity Create(ProtoWorld world)
         {
             var playerAspect = (PlayerAspect)world.Aspect(typeof(PlayerAspect));
@@ -36,7 +39,10 @@ namespace ECS.CommonModule.EntityFactory
             ref var radius = ref playerAspect.Radius.Add(entity);
             radius.Value = 2f;
 
-            //TODO: ак будто бы нужно что-то более общее
+            ref var playerScore = ref playerAspect.CurrentScore.Add(entity);
+            playerScore.CurrentScore = 0;
+
+            //TODO: как будто бы нужно что-то более общее
             ref var bounds = ref playerAspect.Move.Move.Bounds.Add(entity);
             bounds.Min = min;
             bounds.Max = max;

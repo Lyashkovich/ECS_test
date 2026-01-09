@@ -79,6 +79,10 @@ namespace ECS.CommonModule.EntityFactory
 
             ref var tag = ref asteroidAspect.Tag.NewEntity(out var entity);
             tag.AsteroidSize = asteroidInfo.Size;
+
+            ref var score = ref asteroidAspect.Score.Add(entity);
+            score.Score = asteroidInfo.Score;
+
             var entityId = entity.GetHashCode();
 
             ref var pos = ref asteroidAspect.Move.Position.Add(entity);
@@ -130,7 +134,7 @@ namespace ECS.CommonModule.EntityFactory
 
             if (size == AsteroidSize.Small)
             {
-                Destroy(originalEntity, asteroidAspect, world);
+                //Destroy(originalEntity, asteroidAspect, world);
                 return;
             }
 
@@ -145,7 +149,7 @@ namespace ECS.CommonModule.EntityFactory
                 Create(world, x + offset.x, y + offset.y, info);
             }
 
-            Destroy(originalEntity, asteroidAspect, world);
+            //Destroy(originalEntity, asteroidAspect, world);
         }
 
         public void Destroy(ProtoEntity entity, AsteroidAspect aspect, ProtoWorld world)

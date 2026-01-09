@@ -17,6 +17,6 @@ namespace Configs.RocketConfig
         public float Speed = 10f;
         public float TurnSpeed = 100f;
         public float Radius = 1.5f;
-        public short Score = 20;
+        public int Score = 20;
     }
 }
