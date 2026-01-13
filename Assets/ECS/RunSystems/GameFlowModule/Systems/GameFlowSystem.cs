@@ -1,8 +1,8 @@
 using ECS.CommonModule.Aspects;
 using ECS.RunSystems.GameFlowModule.Components;
+using ECS.Services;
 using Leopotam.EcsProto;
 using Leopotam.EcsProto.QoL;
-using UnityEngine;
 
 namespace ECS.RunSystems.GameFlowModule.Systems
 {
@@ -10,6 +10,7 @@ namespace ECS.RunSystems.GameFlowModule.Systems
     {
         [DI] private GameRootAspect m_aspect;
         [DI] private ProtoWorld m_world;
+        [DI] private TimeService m_timeService;
 
         [DI] private readonly ProtoIt m_gameFlowIt = new(It.Inc<GameStateComponent>());
 
@@ -21,9 +22,6 @@ namespace ECS.RunSystems.GameFlowModule.Systems
 
         public void Run()
         {
-            //НЕ удалять пока не разберешься с тем, что у тебя 2 гейм флоу сушности
-            UnityEngine.Debug.LogError(m_gameFlowIt.LenSlow());
-
             foreach (var e in m_gameFlowIt)
             {
                 var gameFlow = m_aspect.GameFlowAspect;
@@ -31,7 +29,6 @@ namespace ECS.RunSystems.GameFlowModule.Systems
 
                 if (gameFlow.Start.Has(e))
                 {
-                    UnityEngine.Debug.LogError("Start");
                     gameFlow.Start.Del(e);
                     gameState.CurrentGameStateEnum = GameStateEnum.Playing;
                     OnGameStartedOrResumed();
@@ -39,7 +36,6 @@ namespace ECS.RunSystems.GameFlowModule.Systems
 
                 if (gameFlow.Pause.Has(e))
                 {
-                    UnityEngine.Debug.LogError("Pause system");
                     gameFlow.Pause.Del(e);
                     gameState.CurrentGameStateEnum = GameStateEnum.Paused;
                     OnGamePaused();
@@ -47,7 +43,6 @@ namespace ECS.RunSystems.GameFlowModule.Systems
 
                 if (gameFlow.Resume.Has(e))
                 {
-                    UnityEngine.Debug.LogError("Resume");
                     gameFlow.Resume.Del(e);
                     gameState.CurrentGameStateEnum = GameStateEnum.Playing;
 
@@ -56,7 +51,6 @@ namespace ECS.RunSystems.GameFlowModule.Systems
 
                 if (gameFlow.GameOver.Has(e))
                 {
-                    UnityEngine.Debug.LogError("GameOver");
                     gameFlow.GameOver.Del(e);
                     gameState.CurrentGameStateEnum = GameStateEnum.GameOver;
 
@@ -67,17 +61,17 @@ namespace ECS.RunSystems.GameFlowModule.Systems
 
         private void OnGameStartedOrResumed()
         {
-            Time.timeScale = 1f;
+            m_timeService.TimeScale = 1f;
         }
 
         private void OnGamePaused()
         {
-            Time.timeScale = 0f;
+            m_timeService.TimeScale = 0f;
         }
 
         private void ClearWorld()
         {
-            Time.timeScale = 0f;
+            m_timeService.TimeScale = 0f;
             ClearAllEntities();
         }
 

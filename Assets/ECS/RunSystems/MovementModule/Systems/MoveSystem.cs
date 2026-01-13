@@ -15,7 +15,7 @@ namespace ECS.RunSystems.MovementModule.Systems
         private const int ASTEROID_TURN_SPEED_MODIFICATOR = 90;
 
         [DI] private GameRootAspect m_aspect;
-        [DI] private DeltaTimeService m_deltaTimeService;
+        [DI] private TimeService timeService;
 
         [DI] private readonly ProtoIt m_moveIt = new(It.Inc<TransformRef>());
 
@@ -23,7 +23,7 @@ namespace ECS.RunSystems.MovementModule.Systems
 
         public void Run()
         {
-            var dt = m_deltaTimeService.DeltaTime;
+            var dt = timeService.DeltaTime;
 
             foreach (var entity in m_moveIt)
             {
@@ -38,7 +38,7 @@ namespace ECS.RunSystems.MovementModule.Systems
             {
                 ref var rot = ref m_aspect.AsteroidAspect.Rotation.Get(entity);
 
-                rot.Angle += ASTEROID_TURN_SPEED_MODIFICATOR * m_deltaTimeService.DeltaTime;
+                rot.Angle += ASTEROID_TURN_SPEED_MODIFICATOR * timeService.DeltaTime;
             }
         }
     }

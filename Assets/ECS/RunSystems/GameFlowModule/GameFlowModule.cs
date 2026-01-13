@@ -8,10 +8,12 @@ namespace ECS.RunSystems.GameFlowModule
     public class GameFlowModule : IProtoModule
     {
         private readonly int m_debugSystemWeight;
+
         public GameFlowModule(int debugSystemWeight)
         {
             m_debugSystemWeight = debugSystemWeight;
         }
+
         public void Init(IProtoSystems systems)
         {
             systems

@@ -2,6 +2,7 @@ using ECS.RunSystems.MovementModule.Components;
 using Leopotam.EcsProto;
 using Leopotam.EcsProto.QoL;
 using UnityECSBridge.RefComponents;
+// ReSharper disable UnassignedField.Global
 
 namespace ECS.RunSystems.MovementModule.Aspect
 {

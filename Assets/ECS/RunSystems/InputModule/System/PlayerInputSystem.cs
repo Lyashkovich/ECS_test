@@ -1,9 +1,9 @@
+using System;
 using ECS.CommonModule.Aspects;
 using ECS.RunSystems.GameFlowModule;
 using ECS.Services;
 using Leopotam.EcsProto;
 using Leopotam.EcsProto.QoL;
-using UnityEngine;
 using Vector2 = System.Numerics.Vector2;
 
 namespace ECS.RunSystems.InputModule.System
@@ -12,6 +12,7 @@ namespace ECS.RunSystems.InputModule.System
     {
         [DI] private GameRootAspect m_aspect;
         [DI] private PlayerInfoService m_info;
+        [DI] private TimeService timeService;
 
         public void Init(IProtoSystems systems)
         {
@@ -44,15 +45,16 @@ namespace ECS.RunSystems.InputModule.System
 
                 if (input.Horizontal != 0f)
                 {
-                    rot.Angle += -input.Horizontal * m_info.PlayerInfo.PlayerTurnSpeed.Value * Time.deltaTime;
+                    rot.Angle += -input.Horizontal * m_info.PlayerInfo.PlayerTurnSpeed.Value *
+                                 timeService.DeltaTime;
                     rot.Angle = (rot.Angle % 360f + 360f) % 360f;
                 }
 
                 if (input.Vertical > 0f)
                 {
-                    var radians = rot.Angle * Mathf.Deg2Rad;
-                    var forward = new Vector2(Mathf.Cos(radians), Mathf.Sin(radians));
-                    vel.Velocity += forward * m_info.PlayerInfo.ThrustPower.Value * Time.deltaTime;
+                    var radians = rot.Angle * (Math.PI / 180.0);
+                    var forward = new Vector2((float)Math.Cos(radians), (float)Math.Sin(radians));
+                    vel.Velocity += forward * m_info.PlayerInfo.ThrustPower.Value * timeService.DeltaTime;
                 }
                 else
                 {

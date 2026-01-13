@@ -18,7 +18,7 @@ namespace ECS.RunSystems.RocketModule.Systems
         [DI] private ProtoWorld m_world;
         [DI] private RocketService m_rocketService;
         [DI] private WorldInfoService m_worldInfoService;
-        [DI] private DeltaTimeService m_deltaTimeService;
+        [DI] private TimeService timeService;
 
 
         private readonly Random m_random = new();
@@ -26,7 +26,7 @@ namespace ECS.RunSystems.RocketModule.Systems
 
         public void Run()
         {
-            m_spawnTimer -= m_deltaTimeService.DeltaTime;
+            m_spawnTimer -= timeService.DeltaTime;
 
             if (m_spawnTimer > 0f)
             {

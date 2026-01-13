@@ -1,20 +1,21 @@
 using ECS.CommonModule.Aspects;
+using ECS.Services;
 using Leopotam.EcsProto;
 using Leopotam.EcsProto.QoL;
-using UnityEngine;
 
 namespace ECS.RunSystems.LifetimeModule.Systems
 {
     public class LifetimeSystem : IProtoRunSystem
     {
         [DI] private GameRootAspect m_aspect;
+        [DI] private TimeService timeService;
 
         public void Run()
         {
             foreach (var e in m_aspect.BulletAspect.Lifetime)
             {
                 ref var life = ref m_aspect.BulletAspect.Lifetime.Get(e);
-                life.Value -= Time.deltaTime;
+                life.Value -= timeService.DeltaTime;
 
                 if (life.Value <= 0f)
                 {

@@ -10,14 +10,14 @@ namespace ECS.RunSystems.SuperBeamModule.Systems
         [DI] private GameRootAspect m_aspect;
         [DI] private ProtoWorld m_world;
         [DI] private BeamService m_beamService;
-        [DI] private DeltaTimeService m_deltaTimeService;
+        [DI] private TimeService timeService;
 
         public void Run()
         {
             foreach (var beamE in m_aspect.SuperBeam.IsActive)
             {
                 ref var duration = ref m_aspect.SuperBeam.Duration.Get(beamE);
-                duration.Duration -= m_deltaTimeService.DeltaTime;
+                duration.Duration -= timeService.DeltaTime;
 
                 if (duration.Duration <= 0f)
                 {

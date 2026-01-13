@@ -12,7 +12,7 @@ namespace ECS.RunSystems.RocketModule.Systems
         [DI] private RocketAspect m_rocket;
         [DI] private PlayerAspect m_player;
         [DI] private ProtoWorld m_protoWorld;
-        [DI] private DeltaTimeService m_deltaTimeService;
+        [DI] private TimeService timeService;
 
         [DI] private readonly ProtoIt m_playerIt = new(new[] { typeof(PlayerTag) });
 
@@ -20,7 +20,7 @@ namespace ECS.RunSystems.RocketModule.Systems
         {
             var entitiesCount = m_playerIt.LenSlow();
 
-            var dt = m_deltaTimeService.DeltaTime;
+            var dt = timeService.DeltaTime;
 
             foreach (var missileE in m_rocket.Tag)
             {
