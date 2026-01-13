@@ -1,6 +1,7 @@
 using System.Numerics;
 using ECS.CommonModule.Aspects;
 using ECS.CommonModule.Components.TagComponents;
+using ECS.RunSystems.MovementModule.Components;
 using Leopotam.EcsProto;
 using Leopotam.EcsProto.QoL;
 
@@ -11,31 +12,17 @@ namespace ECS.RunSystems.MovementModule.Systems
         [DI] private GameRootAspect m_aspect;
         [DI] private ProtoWorld m_protoWorld;
 
-        [DI] private readonly ProtoIt m_playerIt = new(It.Inc<PlayerTag>());
-        [DI] private readonly ProtoIt m_asteroidsIt = new(It.Inc<AsteroidTag>());
-
+        [DI] private readonly ProtoItExc m_moveIt = new(It.Inc<BoundsSizeComponent>(), It.Exc<BulletTag, RocketTag>());
 
         public void Run()
         {
-            // Игрок
-            foreach (var e in m_playerIt)
+            foreach (var e in m_moveIt)
             {
                 ref var pos = ref m_aspect.MoveSubAspect.Position.Get(e);
 
                 m_aspect.MoveSubAspect.Velocity.Get(e);
 
                 ref var bounds = ref m_aspect.MoveSubAspect.Bounds.Get(e);
-
-                pos.Position = WrapPosition(pos.Position.X, pos.Position.Y, bounds.Min, bounds.Max);
-            }
-
-            foreach (var e in m_asteroidsIt)
-            {
-                ref var pos = ref m_aspect.MoveSubAspect.Position.Get(e);
-
-                m_aspect.MoveSubAspect.Velocity.Get(e);
-
-                ref var bounds = ref m_aspect.AsteroidAspect.MoveSub.Bounds.Get(e);
 
                 pos.Position = WrapPosition(pos.Position.X, pos.Position.Y, bounds.Min, bounds.Max);
             }

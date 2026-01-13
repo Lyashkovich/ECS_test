@@ -1,30 +1,26 @@
 using System;
 using ECS.CommonModule.Aspects;
 using ECS.CommonModule.Components.TagComponents;
+using ECS.Services;
 using Leopotam.EcsProto;
 using Leopotam.EcsProto.QoL;
-using UnityEngine;
 
 namespace ECS.RunSystems.RocketModule.Systems
 {
-    public class RocketAimingSystem : IProtoInitSystem, IProtoRunSystem
+    public class RocketAimingSystem : IProtoRunSystem
     {
         [DI] private RocketAspect m_rocket;
         [DI] private PlayerAspect m_player;
         [DI] private ProtoWorld m_protoWorld;
+        [DI] private DeltaTimeService m_deltaTimeService;
 
-        [DI] private ProtoIt m_playerIt = new(new[] { typeof(PlayerTag) });
-
-        public void Init(IProtoSystems systems)
-        {
-            m_playerIt.Init(m_protoWorld);
-        }
+        [DI] private readonly ProtoIt m_playerIt = new(new[] { typeof(PlayerTag) });
 
         public void Run()
         {
             var entitiesCount = m_playerIt.LenSlow();
 
-            var dt = Time.deltaTime;
+            var dt = m_deltaTimeService.DeltaTime;
 
             foreach (var missileE in m_rocket.Tag)
             {
@@ -62,12 +58,13 @@ namespace ECS.RunSystems.RocketModule.Systems
 
                 // Обновляем скорость по новому углу
                 var rad = missileRot.Angle * (float)Math.PI / 180f;
-                var forward = new Vector2((float)Math.Cos(rad), (float)Math.Sin(rad));
-                missileVel.Velocity = new System.Numerics.Vector2(forward.x * rocket.Speed, forward.y * rocket.Speed);
+                var forward = new System.Numerics.Vector2((float)Math.Cos(rad), (float)Math.Sin(rad));
+                missileVel.Velocity = new System.Numerics.Vector2(forward.X * rocket.Speed, forward.Y * rocket.Speed);
             }
         }
 
-        private float NormalizeAngle(float angle)
+        //Note: высе вычисления по векторной алгебре можно вынести в сервис
+        private static float NormalizeAngle(float angle)
         {
             angle = (angle % 360f + 360f) % 360f;
             if (angle > 180f) angle -= 360f;

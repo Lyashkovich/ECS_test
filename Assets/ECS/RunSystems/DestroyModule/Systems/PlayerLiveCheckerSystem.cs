@@ -35,12 +35,10 @@ namespace ECS.RunSystems.DestroyModule.Systems
 
                     if (currentLives.CurrentHealth > 0)
                     {
-                        //TODO: добавить обработку
-                        Debug.LogError($" Столкновение! -1 жизнь. Осталось: {currentLives}");
+                        Debug.Log($" Столкновение! -1 жизнь. Осталось: {currentLives}");
                     }
                     else
                     {
-                        Debug.LogError(" Жизней больше нет! Игрок уничтожен.");
                         m_aspect.PlayerAspect.Destroy.Add(playerE);
 
                         var (entity, ok) = m_gameFlowIt.FirstSlow();

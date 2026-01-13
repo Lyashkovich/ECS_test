@@ -1,30 +1,32 @@
 using System;
+using System.Numerics;
 using ECS.CommonModule.Aspects;
 using ECS.Services;
 using Leopotam.EcsProto;
 using Leopotam.EcsProto.QoL;
-using UnityEngine;
 using Random = System.Random;
-using Vector2 = System.Numerics.Vector2;
 
 namespace ECS.RunSystems.RocketModule.Systems
 {
     public class RocketSpawnSystem : IProtoRunSystem
     {
+        private const int MAX_ATTEMPTS = 10;
+        private const float START_ROCKET_SPAWN_DELAY = 10f;
         private const float MIN_DISTANCE_FROM_PLAYER = 20f;
 
         [DI] private GameRootAspect m_aspect;
         [DI] private ProtoWorld m_world;
         [DI] private RocketService m_rocketService;
         [DI] private WorldInfoService m_worldInfoService;
+        [DI] private DeltaTimeService m_deltaTimeService;
+
 
         private readonly Random m_random = new();
-
-        private float m_spawnTimer = 5f;
+        private float m_spawnTimer = START_ROCKET_SPAWN_DELAY;
 
         public void Run()
         {
-            m_spawnTimer -= Time.deltaTime;
+            m_spawnTimer -= m_deltaTimeService.DeltaTime;
 
             if (m_spawnTimer > 0f)
             {
@@ -56,12 +58,10 @@ namespace ECS.RunSystems.RocketModule.Systems
 
         private Vector2 FindSpawnPositionOnBorder(Vector2 playerPos)
         {
-            const int maxAttempts = 10;
-
             var min = m_worldInfoService.Min;
             var max = m_worldInfoService.Max;
 
-            for (var i = 0; i < maxAttempts; i++)
+            for (var i = 0; i < MAX_ATTEMPTS; i++)
             {
                 var side = m_random.Next(0, 4);
 
@@ -104,7 +104,6 @@ namespace ECS.RunSystems.RocketModule.Systems
                 return new Vector2(x, y);
             }
         }
-
 
         private float Lerp(float a, float b, float t) => a + (b - a) * t;
     }
