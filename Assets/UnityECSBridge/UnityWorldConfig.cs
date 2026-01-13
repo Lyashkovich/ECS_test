@@ -1,5 +1,6 @@
+using Configs.AsteroidsConfig;
+using Configs.PlayerConfig;
 using Configs.RocketConfig;
-using GameConfig.AsteroidsConfig;
 using UnityEngine;
 
 namespace UnityECSBridge

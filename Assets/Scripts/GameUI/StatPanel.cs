@@ -1,8 +1,11 @@
 using TMPro;
 using UnityEngine;
 
-public class StatPanel : MonoBehaviour
+namespace GameUI
 {
-    public TextMeshProUGUI StatText;
+    public class StatPanel : MonoBehaviour
+    {
+        public TextMeshProUGUI StatText;
 
+    }
 }

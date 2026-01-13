@@ -3,6 +3,7 @@ using ECS.RunSystems.CollisionModule.Component;
 using ECS.RunSystems.DestroyModule.Component;
 using ECS.RunSystems.MovementModule.Aspect;
 using ECS.RunSystems.MovementModule.Components;
+using ECS.RunSystems.RocketModule.Components;
 using ECS.RunSystems.ScoreModule.Components;
 using Leopotam.EcsProto;
 using Leopotam.EcsProto.QoL;
@@ -14,7 +15,7 @@ namespace ECS.CommonModule.Aspects
         public ProtoPool<RocketTag> Tag;
 
         public readonly ProtoPool<RocketComponent> Rocket;
-        public readonly MoveAspect Move;
+        public readonly MoveSubAspect MoveSub;
         public readonly ProtoPool<RotationComponent> Rotate;
         public readonly ProtoPool<RadiusComponent> Radius;
         public readonly ProtoPool<DestroyEvent> Destroy;

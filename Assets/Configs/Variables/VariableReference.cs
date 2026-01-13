@@ -1,7 +1,7 @@
 using System;
 using UnityEngine;
 
-namespace GameConfig.Variables
+namespace Configs.Variables
 {
     /// <summary>
     /// Удобная обертка над переменной. Позволяет связать между собой ECS, UI

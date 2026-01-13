@@ -1,8 +1,10 @@
-using GameConfig.PlayerConfig;
-using GameConfig.Variables;
+using Configs.Variables;
 using UnityEngine;
 
-[CreateAssetMenu(menuName = "Configs/PlayerSettingsConfig")]
-public class PlayerStatsConfig : VariableReference<PlayerInfo>
+namespace Configs.PlayerConfig
 {
+    [CreateAssetMenu(menuName = "Configs/PlayerSettingsConfig")]
+    public class PlayerStatsConfig : VariableReference<PlayerInfo>
+    {
+    }
 }

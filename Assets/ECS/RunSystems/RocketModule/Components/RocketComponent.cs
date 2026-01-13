@@ -1,6 +1,6 @@
 using Leopotam.EcsProto;
 
-namespace ECS.CommonModule.Aspects
+namespace ECS.RunSystems.RocketModule.Components
 {
     public struct RocketComponent
     {

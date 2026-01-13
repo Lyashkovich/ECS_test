@@ -1,6 +1,6 @@
 using UnityEngine;
 
-namespace GameConfig.Variables
+namespace Configs.Variables
 {
     [CreateAssetMenu(menuName = "Variables/Float Variable")]
     public class FloatReference : VariableReference<float>

@@ -12,8 +12,7 @@ namespace ECS.CommonModule.Aspects
     public class AsteroidAspect : ProtoAspectInject
     {
         public readonly ProtoPool<AsteroidTag> Tag;
-
-        public readonly MoveAspect Move;
+        public readonly MoveSubAspect MoveSub;
 
         public readonly ProtoPool<RotationComponent> Rotation;
         public readonly ProtoPool<RadiusComponent> Radius;

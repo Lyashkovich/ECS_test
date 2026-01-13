@@ -23,14 +23,14 @@ namespace ECS.RunSystems.CollisionModule.System
             {
                 var bullet = m_aspect.BulletAspect;
 
-                ref var bulletPos = ref bullet.Move.Position.Get(bulletE);
+                ref var bulletPos = ref bullet.MoveSub.Position.Get(bulletE);
                 ref var bulletRad = ref bullet.Radius.Get(bulletE);
 
                 foreach (var asteroidE in m_aspect.AsteroidAspect.Tag)
                 {
                     var asteroid = m_aspect.AsteroidAspect;
 
-                    ref var astPos = ref asteroid.Move.Position.Get(asteroidE);
+                    ref var astPos = ref asteroid.MoveSub.Position.Get(asteroidE);
                     ref var astRad = ref asteroid.Radius.Get(asteroidE);
 
                     var distSq = (bulletPos.Position - astPos.Position).LengthSquared();
@@ -53,7 +53,7 @@ namespace ECS.RunSystems.CollisionModule.System
                 {
                     var rocket = m_aspect.RocketAspect;
 
-                    ref var rocPos = ref rocket.Move.Position.Get(rocketE);
+                    ref var rocPos = ref rocket.MoveSub.Position.Get(rocketE);
                     ref var rocRad = ref rocket.Radius.Get(rocketE);
 
                     var distSq = (bulletPos.Position - rocPos.Position).LengthSquared();
@@ -75,14 +75,14 @@ namespace ECS.RunSystems.CollisionModule.System
             {
                 var playerAspect = m_aspect.PlayerAspect;
 
-                ref var playerPos = ref playerAspect.Move.Move.Position.Get(playerE);
+                ref var playerPos = ref playerAspect.Move.MoveSub.Position.Get(playerE);
                 var playerRadius = playerAspect.Radius.Get(playerE).Value;
 
                 foreach (var asteroidE in m_aspect.AsteroidAspect.Tag)
                 {
                     var asteroid = m_aspect.AsteroidAspect;
 
-                    ref var astPos = ref asteroid.Move.Position.Get(asteroidE);
+                    ref var astPos = ref asteroid.MoveSub.Position.Get(asteroidE);
                     var astRadius = asteroid.Radius.Get(asteroidE).Value;
 
                     var distSq = (playerPos.Position - astPos.Position).LengthSquared();
@@ -102,14 +102,14 @@ namespace ECS.RunSystems.CollisionModule.System
             {
                 var rocketAspect = m_aspect.RocketAspect;
 
-                ref var missilePos = ref rocketAspect.Move.Position.Get(rocketE);
+                ref var missilePos = ref rocketAspect.MoveSub.Position.Get(rocketE);
                 var missileRadius = rocketAspect.Radius.Get(rocketE).Value;
 
                 foreach (var playerE in m_aspect.PlayerAspect.Tag)
                 {
                     var playerAspect = m_aspect.PlayerAspect;
 
-                    ref var playerPos = ref playerAspect.Move.Move.Position.Get(playerE);
+                    ref var playerPos = ref playerAspect.Move.MoveSub.Position.Get(playerE);
                     var playerRadius = playerAspect.Radius.Get(playerE).Value;
 
                     var distSq = (missilePos.Position - playerPos.Position).LengthSquared();

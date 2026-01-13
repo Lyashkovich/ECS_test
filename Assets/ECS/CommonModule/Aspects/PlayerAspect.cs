@@ -13,8 +13,9 @@ namespace ECS.CommonModule.Aspects
     public class PlayerAspect : ProtoAspectInject
     {
         public readonly ProtoPool<PlayerTag> Tag;
-        public readonly PlayerMoveAspect Move;
-        public readonly PlayerInputAspect Input;
+
+        public readonly PlayerMoveSubAspect Move;
+        public readonly PlayerInputSubAspect Input;
 
         public readonly ProtoPool<CollisionEvent> Collision;
         public readonly ProtoPool<RadiusComponent> Radius;

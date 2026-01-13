@@ -1,5 +1,5 @@
 using ECS.CommonModule.Aspects;
-using ECS.CommonModule.Components.GameState;
+using ECS.RunSystems.GameFlowModule;
 using ECS.Services;
 using Leopotam.EcsProto;
 using Leopotam.EcsProto.QoL;
@@ -39,7 +39,7 @@ namespace ECS.RunSystems.InputModule.System
             foreach (var e in m_aspect.PlayerAspect.Tag)
             {
                 ref var rot = ref m_aspect.PlayerAspect.Move.Rotation.Get(e);
-                ref var vel = ref m_aspect.PlayerAspect.Move.Move.Velocity.Get(e);
+                ref var vel = ref m_aspect.PlayerAspect.Move.MoveSub.Velocity.Get(e);
                 ref var input = ref m_aspect.PlayerAspect.Input.Input.Get(e);
 
                 if (input.Horizontal != 0f)

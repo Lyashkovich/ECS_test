@@ -1,6 +1,6 @@
 using UnityEngine;
 
-namespace GameConfig.Variables
+namespace Configs.Variables
 {
     [CreateAssetMenu(menuName = "Variables/String Variable")]
     public class StringReference : VariableReference<string>

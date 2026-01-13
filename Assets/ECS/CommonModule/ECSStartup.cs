@@ -1,24 +1,28 @@
 using System;
+using Configs.ECSWorldConfig;
 using ECS.CommonModule.Aspects;
-using ECS.CommonModule.EntityFactory;
-using ECS.CommonModule.Systems;
 using ECS.InitSystems;
+using ECS.InitSystems.PlayerInitModule.Systems;
 using ECS.RunSystems.AsteroidModule;
 using ECS.RunSystems.CollisionModule.System;
 using ECS.RunSystems.DebugModule;
 using ECS.RunSystems.DestroyModule.Systems;
+using ECS.RunSystems.GameFlowModule.Systems;
 using ECS.RunSystems.InputModule.System;
 using ECS.RunSystems.LifetimeModule.Systems;
 using ECS.RunSystems.MovementModule.Systems;
 using ECS.RunSystems.PlayerShootModule.Systems;
 using ECS.RunSystems.RocketModule;
+using ECS.RunSystems.RocketModule.Systems;
 using ECS.RunSystems.ScoreModule.Systems;
 using ECS.Services;
+using GameUI;
 using Leopotam.EcsProto;
 using Leopotam.EcsProto.QoL;
-using UI;
 using UnityECSBridge;
-using UnityECSBridge.SyncSystems;
+using UnityECSBridge.EntityFactory;
+using UnityECSBridge.InputModule;
+using UnityECSBridge.SyncModule;
 using UnityEngine;
 
 namespace ECS.CommonModule
@@ -129,7 +133,7 @@ namespace ECS.CommonModule
                 .AddSystem(new GameFlowSystem())
                 //модуль ввода
                 .AddSystem(new PlayerInputSystem())
-                .AddSystem(new PlayerShootBulletSystem())
+                .AddSystem(new PlayerShootInputBulletSystem())
                 //супероружие
                 .AddSystem(new SuperBeamActivationSystem())
                 .AddSystem(new SuperBeamCollisionSystem())
@@ -153,7 +157,7 @@ namespace ECS.CommonModule
                 .AddSystem(new RocketSpawnSystem())
                 .AddSystem(new RocketAimingSystem())
                 //модуль взаимодействия с визуалом
-                .AddSystem(new SyncSystem(), -1)
+                .AddSystem(new TransformSyncSystem(), -1)
                 .AddSystem(new ECSWorldDebugSystem(), -99)
                 .AddService(m_playerInfoService)
                 .AddService(m_asteroidsService)

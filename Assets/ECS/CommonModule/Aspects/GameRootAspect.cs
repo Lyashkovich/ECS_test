@@ -19,7 +19,7 @@ namespace ECS.CommonModule.Aspects
         public readonly RocketAspect RocketAspect;
 
         //Common
-        public readonly MoveAspect MoveAspect;
+        public readonly MoveSubAspect MoveSubAspect;
 
         //Weapons
         public readonly BulletAspect BulletAspect;

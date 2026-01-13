@@ -52,7 +52,7 @@ namespace ECS.RunSystems.AsteroidModule
 
             foreach (var playerE in m_aspect.PlayerAspect.Tag)
             {
-                ref var pos = ref m_aspect.PlayerAspect.Move.Move.Position.Get(playerE);
+                ref var pos = ref m_aspect.PlayerAspect.Move.MoveSub.Position.Get(playerE);
                 playerPosition = pos.Position;
                 hasPlayer = true;
                 break;

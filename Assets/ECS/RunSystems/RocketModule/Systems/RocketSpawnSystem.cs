@@ -7,7 +7,7 @@ using UnityEngine;
 using Random = System.Random;
 using Vector2 = System.Numerics.Vector2;
 
-namespace ECS.RunSystems.RocketModule
+namespace ECS.RunSystems.RocketModule.Systems
 {
     public class RocketSpawnSystem : IProtoRunSystem
     {
@@ -46,7 +46,7 @@ namespace ECS.RunSystems.RocketModule
 
             foreach (var playerE in m_aspect.PlayerAspect.Tag)
             {
-                ref var playerPosition = ref m_aspect.PlayerAspect.Move.Move.Position.Get(playerE);
+                ref var playerPosition = ref m_aspect.PlayerAspect.Move.MoveSub.Position.Get(playerE);
 
                 var spawnPosition = FindSpawnPositionOnBorder(playerPosition.Position);
                 m_rocketService.RocketFactory.Create(m_world, spawnPosition, 0, playerE, m_rocketService.RocketInfo);

@@ -1,5 +1,5 @@
 using Configs.RocketConfig;
-using ECS.CommonModule.EntityFactory;
+using UnityECSBridge.EntityFactory;
 
 namespace ECS.Services
 {

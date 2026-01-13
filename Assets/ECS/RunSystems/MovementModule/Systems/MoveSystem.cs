@@ -24,8 +24,8 @@ namespace ECS.RunSystems.MovementModule.Systems
 
             foreach (var entity in m_moveIt)
             {
-                ref var pos = ref m_aspect.MoveAspect.Position.Get(entity);
-                ref var vel = ref m_aspect.MoveAspect.Velocity.Get(entity);
+                ref var pos = ref m_aspect.MoveSubAspect.Position.Get(entity);
+                ref var vel = ref m_aspect.MoveSubAspect.Velocity.Get(entity);
 
                 pos.Position += vel.Velocity * dt;
             }
@@ -33,16 +33,16 @@ namespace ECS.RunSystems.MovementModule.Systems
             //объединить с m_moveIt
             foreach (var entity in m_bulletIt)
             {
-                ref var pos = ref m_aspect.MoveAspect.Position.Get(entity);
-                ref var vel = ref m_aspect.MoveAspect.Velocity.Get(entity);
+                ref var pos = ref m_aspect.MoveSubAspect.Position.Get(entity);
+                ref var vel = ref m_aspect.MoveSubAspect.Velocity.Get(entity);
 
                 pos.Position += vel.Velocity * dt;
             }
 
             foreach (var entity in m_asteroidIt)
             {
-                ref var pos = ref m_aspect.MoveAspect.Position.Get(entity);
-                ref var vel = ref m_aspect.MoveAspect.Velocity.Get(entity);
+                ref var pos = ref m_aspect.MoveSubAspect.Position.Get(entity);
+                ref var vel = ref m_aspect.MoveSubAspect.Velocity.Get(entity);
                 ref var rot = ref m_aspect.AsteroidAspect.Rotation.Get(entity);
 
                 pos.Position += vel.Velocity * dt;

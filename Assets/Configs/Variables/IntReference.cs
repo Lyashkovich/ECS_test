@@ -1,7 +1,7 @@
 using System;
 using UnityEngine;
 
-namespace GameConfig.Variables
+namespace Configs.Variables
 {
     [CreateAssetMenu(menuName = "Variables/Int Variable")]
     [Serializable]

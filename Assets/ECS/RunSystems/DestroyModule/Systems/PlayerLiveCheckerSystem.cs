@@ -1,5 +1,5 @@
 using ECS.CommonModule.Aspects;
-using ECS.CommonModule.Components.GameState;
+using ECS.RunSystems.GameFlowModule.Components;
 using Leopotam.EcsProto;
 using Leopotam.EcsProto.QoL;
 using UnityEngine;

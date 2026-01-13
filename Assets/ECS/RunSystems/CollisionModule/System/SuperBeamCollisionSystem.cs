@@ -26,7 +26,7 @@ namespace ECS.RunSystems.CollisionModule.System
 
                 foreach (var asteroidE in m_aspect.AsteroidAspect.Tag)
                 {
-                    ref var astPos = ref m_aspect.AsteroidAspect.Move.Position.Get(asteroidE);
+                    ref var astPos = ref m_aspect.AsteroidAspect.MoveSub.Position.Get(asteroidE);
                     var astRadius = m_aspect.AsteroidAspect.Radius.Get(asteroidE).Value;
 
                     if (IsPointOnLineSegment(astPos.Position, beamStart, beamEnd, astRadius))
@@ -38,7 +38,7 @@ namespace ECS.RunSystems.CollisionModule.System
 
                 foreach (var rocketE in m_aspect.RocketAspect.Tag)
                 {
-                    ref var astPos = ref m_aspect.RocketAspect.Move.Position.Get(rocketE);
+                    ref var astPos = ref m_aspect.RocketAspect.MoveSub.Position.Get(rocketE);
                     var astRadius = m_aspect.RocketAspect.Radius.Get(rocketE).Value;
 
                     if (IsPointOnLineSegment(astPos.Position, beamStart, beamEnd, astRadius))
@@ -63,7 +63,7 @@ namespace ECS.RunSystems.CollisionModule.System
                 return Vector2.Zero;
             }
 
-            ref var playerPos = ref player.Move.Move.Position.Get(playerE);
+            ref var playerPos = ref player.Move.MoveSub.Position.Get(playerE);
             var forward = GetForwardVector(player.Move.Rotation.Get(playerE).Angle);
             return playerPos.Position + forward * 1.5f;
         }

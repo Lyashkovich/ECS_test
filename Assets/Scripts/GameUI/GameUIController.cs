@@ -1,11 +1,12 @@
 using System;
 using ECS.CommonModule.Aspects;
-using ECS.CommonModule.Components.GameState;
+using ECS.RunSystems.GameFlowModule;
+using ECS.RunSystems.GameFlowModule.Components;
 using Leopotam.EcsProto;
 using Leopotam.EcsProto.QoL;
 using UnityEngine;
 
-namespace UI
+namespace GameUI
 {
     public class GameUIController : MonoBehaviour
     {
@@ -90,10 +91,10 @@ namespace UI
 
                 m_allStats.HealthPanel.StatText.text = playerAspect.CurrentHealth.Get(playerE).CurrentHealth.ToString();
                 m_allStats.PositionPanel.StatText.text =
-                    playerAspect.Move.Move.Position.Get(playerE).Position.ToString("F2");
+                    playerAspect.Move.MoveSub.Position.Get(playerE).Position.ToString("F2");
                 m_allStats.RotationPanel.StatText.text = playerAspect.Move.Rotation.Get(playerE).Angle.ToString("F2");
                 m_allStats.VelocityPanel.StatText.text =
-                    playerAspect.Move.Move.Velocity.Get(playerE).Velocity.ToString("F2");
+                    playerAspect.Move.MoveSub.Velocity.Get(playerE).Velocity.ToString("F2");
                 m_allStats.ScorePanel.StatText.text = playerAspect.CurrentScore.Get(playerE).CurrentScore.ToString();
 
 

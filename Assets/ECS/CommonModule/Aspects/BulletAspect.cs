@@ -11,7 +11,7 @@ namespace ECS.CommonModule.Aspects
     public class BulletAspect : ProtoAspectInject
     {
         public ProtoPool<BulletTag> BulletTag;
-        public MoveAspect Move;
+        public MoveSubAspect MoveSub;
         public readonly ProtoPool<LifetimeComponent> Lifetime;
         public readonly ProtoPool<CollisionEvent> Collision;
         public readonly ProtoPool<DestroyEvent> Destroy;

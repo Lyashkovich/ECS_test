@@ -5,7 +5,7 @@ using Leopotam.EcsProto;
 using Leopotam.EcsProto.QoL;
 using UnityEngine;
 
-namespace ECS.RunSystems.RocketModule
+namespace ECS.RunSystems.RocketModule.Systems
 {
     public class RocketAimingSystem : IProtoInitSystem, IProtoRunSystem
     {
@@ -37,11 +37,11 @@ namespace ECS.RunSystems.RocketModule
                     continue;
                 }
 
-                ref var missilePos = ref m_rocket.Move.Position.Get(missileE);
-                ref var missileVel = ref m_rocket.Move.Velocity.Get(missileE);
+                ref var missilePos = ref m_rocket.MoveSub.Position.Get(missileE);
+                ref var missileVel = ref m_rocket.MoveSub.Velocity.Get(missileE);
                 ref var missileRot = ref m_rocket.Rotate.Get(missileE);
 
-                ref var targetPos = ref m_player.Move.Move.Position.Get(targetE);
+                ref var targetPos = ref m_player.Move.MoveSub.Position.Get(targetE);
 
                 // Рассчитываем желаемый угол к цели
                 var directionToTarget = targetPos.Position - missilePos.Position;

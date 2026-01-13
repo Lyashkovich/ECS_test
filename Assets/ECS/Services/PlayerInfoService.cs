@@ -1,5 +1,5 @@
-using ECS.CommonModule.EntityFactory;
-using GameConfig.PlayerConfig;
+using Configs.PlayerConfig;
+using UnityECSBridge.EntityFactory;
 
 namespace ECS.Services
 {

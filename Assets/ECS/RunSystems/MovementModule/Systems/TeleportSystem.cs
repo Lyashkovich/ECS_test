@@ -20,22 +20,22 @@ namespace ECS.RunSystems.MovementModule.Systems
             // Игрок
             foreach (var e in m_playerIt)
             {
-                ref var pos = ref m_aspect.MoveAspect.Position.Get(e);
+                ref var pos = ref m_aspect.MoveSubAspect.Position.Get(e);
 
-                m_aspect.MoveAspect.Velocity.Get(e);
+                m_aspect.MoveSubAspect.Velocity.Get(e);
 
-                ref var bounds = ref m_aspect.MoveAspect.Bounds.Get(e);
+                ref var bounds = ref m_aspect.MoveSubAspect.Bounds.Get(e);
 
                 pos.Position = WrapPosition(pos.Position.X, pos.Position.Y, bounds.Min, bounds.Max);
             }
 
             foreach (var e in m_asteroidsIt)
             {
-                ref var pos = ref m_aspect.MoveAspect.Position.Get(e);
+                ref var pos = ref m_aspect.MoveSubAspect.Position.Get(e);
 
-                m_aspect.MoveAspect.Velocity.Get(e);
+                m_aspect.MoveSubAspect.Velocity.Get(e);
 
-                ref var bounds = ref m_aspect.AsteroidAspect.Move.Bounds.Get(e);
+                ref var bounds = ref m_aspect.AsteroidAspect.MoveSub.Bounds.Get(e);
 
                 pos.Position = WrapPosition(pos.Position.X, pos.Position.Y, bounds.Min, bounds.Max);
             }

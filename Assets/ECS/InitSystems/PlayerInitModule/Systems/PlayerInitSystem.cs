@@ -2,7 +2,7 @@ using ECS.Services;
 using Leopotam.EcsProto;
 using Leopotam.EcsProto.QoL;
 
-namespace ECS.InitSystems
+namespace ECS.InitSystems.PlayerInitModule.Systems
 {
     public class PlayerInitSystem : IProtoInitSystem
     {

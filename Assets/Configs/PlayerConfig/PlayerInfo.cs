@@ -1,7 +1,7 @@
 using System;
-using GameConfig.Variables;
+using Configs.Variables;
 
-namespace GameConfig.PlayerConfig
+namespace Configs.PlayerConfig
 {
     /// <summary>
     /// Класс конетйенр для текущих настроек игрока

@@ -1,5 +1,5 @@
-using ECS.CommonModule.EntityFactory;
-using GameConfig.AsteroidsConfig;
+using Configs.AsteroidsConfig;
+using UnityECSBridge.EntityFactory;
 
 namespace ECS.Services
 {

@@ -3,7 +3,7 @@ using ECS.CommonModule.Components.TagComponents;
 using UnityEngine;
 
 // ReSharper disable InconsistentNaming
-namespace GameConfig.AsteroidsConfig
+namespace Configs.AsteroidsConfig
 {
     [CreateAssetMenu(menuName = "Configs/AsteroidsConfig")]
     public class AsteroidsConfig : ScriptableObject
