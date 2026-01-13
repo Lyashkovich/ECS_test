@@ -1,24 +1,13 @@
-using System;
-using Configs.ECSWorldConfig;
 using ECS.CommonModule.Aspects;
-using ECS.InitSystems;
 using ECS.InitSystems.PlayerInitModule.Systems;
 using ECS.RunSystems.AsteroidModule;
 using ECS.RunSystems.CollisionModule;
-using ECS.RunSystems.CollisionModule.System;
-using ECS.RunSystems.DebugModule;
-using ECS.RunSystems.DestroyModule.Systems;
 using ECS.RunSystems.GameFlowModule;
 using ECS.RunSystems.GameFlowModule.Systems;
 using ECS.RunSystems.InputModule;
-using ECS.RunSystems.InputModule.System;
-using ECS.RunSystems.LifetimeModule.Systems;
 using ECS.RunSystems.MovementModule;
-using ECS.RunSystems.MovementModule.Systems;
 using ECS.RunSystems.RocketModule;
-using ECS.RunSystems.RocketModule.Systems;
 using ECS.RunSystems.ScoreModule;
-using ECS.RunSystems.ScoreModule.Systems;
 using ECS.RunSystems.SuperBeamModule;
 using ECS.RunSystems.SuperBeamModule.Systems;
 using ECS.Services;
@@ -45,16 +34,12 @@ namespace ECS.CommonModule
     ///    Внутри этого метода мы вызываем _systems.Run(). Это запускает цепочку выполнения всех активных ECS-систем.
     /// - Очистка (OnDestroy):
     ///    Крайне важно правильно уничтожить мир и системы при закрытии игры или смене сцены, чтобы не было утечек памяти.
-    public class ECSStartup : MonoBehaviour
+    public class EcsStartup : MonoBehaviour
     {
-        [SerializeField] private ECSWorldConfig m_ecsWorldConfig;
         [SerializeField] private GameObject m_map;
-
         [SerializeField] private UnityWorldConfig m_unityWorldConfig;
         [SerializeField] private PlayerInput m_input;
         [SerializeField] private GameUIController m_uiController;
-
-        [SerializeField] private float m_rocketSpawnDelay;
 
         private ProtoWorld m_world;
         private IProtoSystems m_runSystems;
@@ -65,7 +50,7 @@ namespace ECS.CommonModule
         private RocketService m_rocketService;
         private BeamService m_beamService;
         private BulletService m_bulletService;
-
+        private WorldInfoService m_worldInfoService;
 
         private void Awake()
         {
@@ -74,17 +59,20 @@ namespace ECS.CommonModule
             InitInitSystems();
             InitRunSystems();
 
-            //TODO: отказаться
-            InitUnityToECSBridgeComponent();
+            InitUnityBridge();
         }
 
         private void InitServices()
         {
+            m_worldInfoService = new WorldInfoService(m_unityWorldConfig.EcsWorldConfig.WorldInfo);
+
             m_playerInfoService = new PlayerInfoService(m_unityWorldConfig.PlayerStats.Value,
-                new PlayerFactory(m_unityWorldConfig.PlayerViewPrefab, m_map.transform));
+                new PlayerFactory(m_unityWorldConfig.PlayerViewPrefab, m_map.transform, m_worldInfoService));
 
             m_bulletService =
-                new BulletService(new BulletFactory(m_unityWorldConfig.BulletViewPrefab, m_map.transform));
+                new BulletService(
+                    new BulletFactory(m_unityWorldConfig.BulletViewPrefab, m_map.transform,
+                        m_unityWorldConfig.BulletConfig.BulletInfo), m_unityWorldConfig.BulletConfig.BulletInfo);
 
             m_asteroidsService = new AsteroidsService(
                 m_unityWorldConfig.AsteroidsConfig.AsteroidsSpawnInfo,
@@ -104,10 +92,10 @@ namespace ECS.CommonModule
         {
             var cfg = new ProtoWorld.Config
             {
-                Entities = m_ecsWorldConfig.Entities,
-                RecycledEntities = m_ecsWorldConfig.RecycledEntities,
-                Aspects = m_ecsWorldConfig.Aspects,
-                Pools = m_ecsWorldConfig.Pools,
+                Entities = m_unityWorldConfig.EcsWorldConfig.Entities,
+                RecycledEntities = m_unityWorldConfig.EcsWorldConfig.RecycledEntities,
+                Aspects = m_unityWorldConfig.EcsWorldConfig.Aspects,
+                Pools = m_unityWorldConfig.EcsWorldConfig.Pools,
             };
 
             m_world = new ProtoWorld(new GameRootAspect(), cfg);
@@ -144,6 +132,7 @@ namespace ECS.CommonModule
                 .AddModule(new AsteroidModule())
                 .AddModule(new RocketModule())
                 .AddModule(new TransformSyncModule(-1))
+                .AddService(m_worldInfoService)
                 .AddService(m_playerInfoService)
                 .AddService(m_asteroidsService)
                 .AddService(m_bulletService)
@@ -152,8 +141,7 @@ namespace ECS.CommonModule
                 .Init();
         }
 
-        [Obsolete("Отказатсья от Bridge в таком виде")]
-        private void InitUnityToECSBridgeComponent()
+        private void InitUnityBridge()
         {
             m_input.Init(m_world);
             m_uiController.Init(m_world);

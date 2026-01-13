@@ -1,6 +1,3 @@
-using Leopotam.EcsProto;
-
-
 namespace ECS.Examples
 {
     /// <summary>

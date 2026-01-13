@@ -1,5 +1,5 @@
-using System;
 using ECS.CommonModule.Aspects;
+using ECS.Services;
 using Leopotam.EcsProto;
 using UnityEngine;
 using Object = UnityEngine.Object;
@@ -15,20 +15,17 @@ namespace UnityECSBridge.EntityFactory
 
         private readonly GameObject m_playerPrefab;
         private readonly Transform m_parent;
-
-        //TODO: Убрать хардкод
-        private readonly System.Numerics.Vector2 min = new(-35, -20);
-        private readonly System.Numerics.Vector2 max = new(35, 20);
+        private readonly WorldInfoService worldInfo;
 
         private GameObject m_playerGo;
 
-        public PlayerFactory(GameObject playerPrefabView, Transform parent)
+        public PlayerFactory(GameObject playerPrefabView, Transform parent, WorldInfoService info)
         {
             m_playerPrefab = playerPrefabView;
             m_parent = parent;
+            worldInfo = info;
         }
 
-        [Obsolete("Убрать хардкод")]
         public ProtoEntity Create(ProtoWorld world)
         {
             var playerAspect = (PlayerAspect)world.Aspect(typeof(PlayerAspect));
@@ -47,10 +44,10 @@ namespace UnityECSBridge.EntityFactory
             ref var playerHealth = ref playerAspect.CurrentHealth.Add(entity);
             playerHealth.CurrentHealth = START_LIVES;
 
-            //TODO: как будто бы нужно что-то более общее
             ref var bounds = ref playerAspect.Move.MoveSub.Bounds.Add(entity);
-            bounds.Min = min;
-            bounds.Max = max;
+
+            bounds.Min = worldInfo.Min;
+            bounds.Max = worldInfo.Max;
 
             var unityVector2 = new Vector3(position.Position.X, position.Position.Y);
 

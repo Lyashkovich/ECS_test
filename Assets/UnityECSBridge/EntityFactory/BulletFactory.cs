@@ -1,5 +1,5 @@
-using System;
 using System.Collections.Generic;
+using Configs.BulletConfig;
 using ECS.CommonModule.Aspects;
 using ECS.RunSystems.MovementModule.Components;
 using Leopotam.EcsProto;
@@ -8,48 +8,34 @@ using Object = UnityEngine.Object;
 
 namespace UnityECSBridge.EntityFactory
 {
-    //TODO: доделать
     public class BulletFactory : IEntityFactory
     {
         private readonly GameObject m_bullet;
         private readonly Transform m_parent;
 
-        //TODO: вынести в конфиг
-        private const float BulletSpeed = 50f;
-        private const float BulletOffset = 3f;
-        private const float BulletLifetime = 2f;
+        private readonly float bulletSpeed;
+        private readonly float bulletOffset;
+        private readonly float bulletLifetime;
 
         private readonly Queue<GameObject> m_pool = new();
         private readonly Dictionary<int, GameObject> m_activeBullets = new();
 
-        public BulletFactory(GameObject bulletPrefab, Transform parent, int prewarm = 20)
+        public BulletFactory(GameObject bulletPrefab, Transform parent, BulletInfo bulletInfo, int prewarm = 20)
         {
             m_bullet = bulletPrefab;
             m_parent = parent;
 
+            bulletSpeed = bulletInfo.BulletSpeed;
+            bulletOffset = bulletInfo.BulletOffset;
+            bulletLifetime = bulletInfo.BulletLifetime;
+
             PrewarmPool(m_pool, m_bullet, prewarm);
         }
-
-        private void PrewarmPool(Queue<GameObject> pool, GameObject prefab, int count)
-        {
-            for (var i = 0; i < count; i++)
-            {
-                var go = Object.Instantiate(prefab, m_parent);
-                go.SetActive(false);
-                pool.Enqueue(go);
-            }
-        }
-
-        public ProtoEntity Create(ProtoWorld world)
-        {
-            throw new NotImplementedException();
-        }
-
 
         /// <summary>
         /// Создаёт пулю из позиции и угла игрока + привязывает визуал
         /// </summary>
-        public ProtoEntity Create(ProtoWorld world, ref PositionComponent playerPos, ref RotationComponent playerRot)
+        public void Create(ProtoWorld world, ref PositionComponent playerPos, ref RotationComponent playerRot)
         {
             var bulletAspect = (BulletAspect)world.Aspect(typeof(BulletAspect));
 
@@ -60,18 +46,17 @@ namespace UnityECSBridge.EntityFactory
             var forward = new System.Numerics.Vector2(Mathf.Cos(radians), Mathf.Sin(radians));
 
             ref var pos = ref bulletAspect.MoveSub.Position.Add(entity);
-            pos.Position = playerPos.Position + forward * BulletOffset;
+            pos.Position = playerPos.Position + forward * bulletOffset;
 
             ref var vel = ref bulletAspect.MoveSub.Velocity.Add(entity);
-            vel.Velocity = forward * BulletSpeed;
+            vel.Velocity = forward * bulletSpeed;
 
             ref var life = ref bulletAspect.Lifetime.Add(entity);
-            life.Value = BulletLifetime;
+            life.Value = bulletLifetime;
 
             ref var rad = ref bulletAspect.Radius.Add(entity);
             rad.Value = 1f;
 
-            // спавним и связываем по ID
             var position = new Vector2(pos.Position.X, pos.Position.Y);
 
             var bulletGo = m_pool.Count > 0 ? TakeFromPool(position) : SpawnNew(position);
@@ -87,8 +72,6 @@ namespace UnityECSBridge.EntityFactory
             var angles = tr.eulerAngles;
             angles.z = playerRot.Angle;
             tr.eulerAngles = angles;
-
-            return entity;
         }
 
 
@@ -101,7 +84,6 @@ namespace UnityECSBridge.EntityFactory
 
             if (!m_activeBullets.TryGetValue(entityId, out var bulletGo))
             {
-                // Если по какой-то причине не нашли — просто удаляем сущность
                 world.DelEntity(entity);
                 return;
             }
@@ -112,6 +94,16 @@ namespace UnityECSBridge.EntityFactory
             m_pool.Enqueue(bulletGo);
 
             world.DelEntity(entity);
+        }
+
+        private void PrewarmPool(Queue<GameObject> pool, GameObject prefab, int count)
+        {
+            for (var i = 0; i < count; i++)
+            {
+                var go = Object.Instantiate(prefab, m_parent);
+                go.SetActive(false);
+                pool.Enqueue(go);
+            }
         }
 
         private GameObject SpawnNew(Vector2 position)

@@ -1,7 +1,6 @@
 using ECS.CommonModule.Aspects;
 using Leopotam.EcsProto;
 using Leopotam.EcsProto.QoL;
-using UnityEngine;
 
 namespace ECS.RunSystems.ScoreModule.Systems
 {
