@@ -5,22 +5,20 @@ using Configs.PlayerConfig;
 using Configs.RocketConfig;
 using UnityEngine;
 
+// ReSharper disable InconsistentNaming
 namespace UnityECSBridge
 {
     [CreateAssetMenu(fileName = "UnityWorldConfig", menuName = "Scriptable Objects/UnityWorldConfig")]
     public class UnityWorldConfig : ScriptableObject
     {
-        //Data
-        public PlayerStatsConfig PlayerStats;
         public AsteroidsConfig AsteroidsConfig;
+        public ECSWorldConfig EcsWorldConfig;
+        public PlayerStatsConfig PlayerStats;
         public RocketConfig RocketConfig;
         public BulletConfig BulletConfig;
-        public ECSWorldConfig EcsWorldConfig;
 
-        //View
         public GameObject PlayerViewPrefab;
         public GameObject BulletViewPrefab;
-
         public GameObject BeamPrefab;
     }
 }

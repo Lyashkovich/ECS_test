@@ -5,17 +5,11 @@ using Leopotam.EcsProto.QoL;
 
 namespace ECS.RunSystems.SuperBeamModule.Systems
 {
-    public class SuperBeamRotationSyncSystem : IProtoInitSystem, IProtoRunSystem
+    public class SuperBeamRotationSyncSystem : IProtoRunSystem
     {
         [DI] private GameRootAspect m_aspect;
         [DI] private ProtoWorld m_protoWorld;
-        [DI] private ProtoIt m_playerIt = new(new[] { typeof(PlayerTag) });
-
-        //TODO: отказаться от этого
-        public void Init(IProtoSystems systems)
-        {
-            m_playerIt.Init(m_protoWorld);
-        }
+        [DI] private readonly ProtoIt m_playerIt = new(new[] { typeof(PlayerTag) });
 
         public void Run()
         {
