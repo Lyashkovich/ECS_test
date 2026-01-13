@@ -3,7 +3,7 @@ using ECS.CommonModule.Components.TagComponents;
 using Leopotam.EcsProto;
 using Leopotam.EcsProto.QoL;
 
-namespace ECS.RunSystems.PlayerShootModule.Systems
+namespace ECS.RunSystems.SuperBeamModule.Systems
 {
     public class SuperBeamRotationSyncSystem : IProtoInitSystem, IProtoRunSystem
     {

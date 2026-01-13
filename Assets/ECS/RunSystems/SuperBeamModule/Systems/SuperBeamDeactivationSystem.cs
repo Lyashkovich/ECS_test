@@ -4,7 +4,7 @@ using Leopotam.EcsProto;
 using Leopotam.EcsProto.QoL;
 using UnityEngine;
 
-namespace ECS.RunSystems.PlayerShootModule.Systems
+namespace ECS.RunSystems.SuperBeamModule.Systems
 {
     public class SuperBeamDeactivationSystem : IProtoRunSystem
     {

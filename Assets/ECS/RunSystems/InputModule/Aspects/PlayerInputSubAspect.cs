@@ -1,5 +1,5 @@
 using ECS.RunSystems.InputModule.Components;
-using ECS.RunSystems.PlayerShootModule.Components;
+using ECS.RunSystems.SuperBeamModule.Components;
 using Leopotam.EcsProto;
 using Leopotam.EcsProto.QoL;
 

@@ -4,17 +4,23 @@ using ECS.CommonModule.Aspects;
 using ECS.InitSystems;
 using ECS.InitSystems.PlayerInitModule.Systems;
 using ECS.RunSystems.AsteroidModule;
+using ECS.RunSystems.CollisionModule;
 using ECS.RunSystems.CollisionModule.System;
 using ECS.RunSystems.DebugModule;
 using ECS.RunSystems.DestroyModule.Systems;
+using ECS.RunSystems.GameFlowModule;
 using ECS.RunSystems.GameFlowModule.Systems;
+using ECS.RunSystems.InputModule;
 using ECS.RunSystems.InputModule.System;
 using ECS.RunSystems.LifetimeModule.Systems;
+using ECS.RunSystems.MovementModule;
 using ECS.RunSystems.MovementModule.Systems;
-using ECS.RunSystems.PlayerShootModule.Systems;
 using ECS.RunSystems.RocketModule;
 using ECS.RunSystems.RocketModule.Systems;
+using ECS.RunSystems.ScoreModule;
 using ECS.RunSystems.ScoreModule.Systems;
+using ECS.RunSystems.SuperBeamModule;
+using ECS.RunSystems.SuperBeamModule.Systems;
 using ECS.Services;
 using GameUI;
 using Leopotam.EcsProto;
@@ -127,38 +133,17 @@ namespace ECS.CommonModule
         {
             m_runSystems = new ProtoSystems(m_world);
 
-            //TODO: разбить на модули
             m_runSystems
                 .AddModule(new AutoInjectModule())
-                .AddSystem(new GameFlowSystem())
-                //модуль ввода
-                .AddSystem(new PlayerInputSystem())
-                .AddSystem(new PlayerShootInputBulletSystem())
-                //супероружие
-                .AddSystem(new SuperBeamActivationSystem())
-                .AddSystem(new SuperBeamCollisionSystem())
-                .AddSystem(new SuperBeamCooldownSystem())
-                .AddSystem(new SuperBeamDeactivationSystem())
-                .AddSystem(new SuperBeamRotationSyncSystem())
-                .AddSystem(new SuperBeamDestroySystem())
-                // модуль передвижений
-                .AddSystem(new MoveSystem())
-                .AddSystem(new TeleportSystem())
-                //Модуль коллизий
-                .AddSystem(new CollisionSystem())
-                .AddSystem(new LifetimeSystem())
-                .AddSystem(new PlayerLiveCheckerSystem())
-                //Модуль зачисления очков
-                .AddSystem(new ScoreAwardSystem())
-                .AddSystem(new DestroySystem())
-                //Модуль астероидов
-                .AddSystem(new AsteroidSpawnSystem())
-                //модуль ракет
-                .AddSystem(new RocketSpawnSystem())
-                .AddSystem(new RocketAimingSystem())
-                //модуль взаимодействия с визуалом
-                .AddSystem(new TransformSyncSystem(), -1)
-                .AddSystem(new ECSWorldDebugSystem(), -99)
+                .AddModule(new GameFlowModule(-99))
+                .AddModule(new PlayerInputModule())
+                .AddModule(new SuperBeamModule())
+                .AddModule(new MovementModule())
+                .AddModule(new CollisionModule())
+                .AddModule(new ScoringModule())
+                .AddModule(new AsteroidModule())
+                .AddModule(new RocketModule())
+                .AddModule(new TransformSyncModule(-1))
                 .AddService(m_playerInfoService)
                 .AddService(m_asteroidsService)
                 .AddService(m_bulletService)

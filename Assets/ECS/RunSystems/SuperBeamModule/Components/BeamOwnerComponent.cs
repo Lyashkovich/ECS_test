@@ -1,6 +1,6 @@
 using Leopotam.EcsProto;
 
-namespace ECS.RunSystems.PlayerShootModule.Components
+namespace ECS.RunSystems.SuperBeamModule.Components
 {
     public struct BeamOwnerComponent
     {

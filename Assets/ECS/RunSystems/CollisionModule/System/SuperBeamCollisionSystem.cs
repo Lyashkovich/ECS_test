@@ -31,6 +31,8 @@ namespace ECS.RunSystems.CollisionModule.System
 
                     if (IsPointOnLineSegment(astPos.Position, beamStart, beamEnd, astRadius))
                     {
+                        m_aspect.AsteroidAspect.Destroy.Add(asteroidE);
+
                         m_asteroidsService.AsteroidFactory.Split(m_world, asteroidE, astPos.Position.X,
                             astPos.Position.Y);
                     }
@@ -52,6 +54,7 @@ namespace ECS.RunSystems.CollisionModule.System
         private Vector2 GetBeamStart()
         {
             ProtoIt it = new(new[] { typeof(PlayerTag) });
+
             it.Init(m_world);
 
             var (playerE, ok) = it.FirstSlow();

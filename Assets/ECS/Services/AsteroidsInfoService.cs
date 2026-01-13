@@ -9,17 +9,12 @@ namespace ECS.Services
     public class AsteroidsService
     {
         public readonly AsteroidFactory AsteroidFactory;
-
-        public AsteroidInfo LargeAsteroidInfo;
-        public AsteroidInfo MediumAsteroidInfo;
-        public AsteroidInfo SmallAsteroidInfo;
-
+        public readonly AsteroidInfo LargeAsteroidInfo;
+        public readonly AsteroidInfo MediumAsteroidInfo;
+        public readonly AsteroidInfo SmallAsteroidInfo;
         public readonly int InitialAsteroidsCount;
         public readonly int MinAsteroids;
         public readonly int MaxAsteroids;
-        public readonly int MaxSpawnAttempts = 20;
-        public readonly float MinSafeDistanceFromPlayer = 25f;
-        public readonly float MaxSpawnRadius = 40f;
 
         public readonly float SpawnDelay;
 

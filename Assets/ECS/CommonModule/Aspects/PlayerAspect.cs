@@ -3,8 +3,8 @@ using ECS.RunSystems.CollisionModule.Component;
 using ECS.RunSystems.DestroyModule.Component;
 using ECS.RunSystems.InputModule.Aspects;
 using ECS.RunSystems.MovementModule.Aspect;
-using ECS.RunSystems.PlayerShootModule.Components;
 using ECS.RunSystems.ScoreModule.Components;
+using ECS.RunSystems.SuperBeamModule.Components;
 using Leopotam.EcsProto;
 using Leopotam.EcsProto.QoL;
 

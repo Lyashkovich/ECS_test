@@ -134,7 +134,6 @@ namespace UnityECSBridge.EntityFactory
 
             if (size == AsteroidSize.Small)
             {
-                //Destroy(originalEntity, asteroidAspect, world);
                 return;
             }
 
@@ -148,8 +147,6 @@ namespace UnityECSBridge.EntityFactory
 
                 Create(world, x + offset.x, y + offset.y, info);
             }
-
-            //Destroy(originalEntity, asteroidAspect, world);
         }
 
         public void Destroy(ProtoEntity entity, AsteroidAspect aspect, ProtoWorld world)
