@@ -12,9 +12,6 @@ namespace ECS.RunSystems.CollisionModule.System
         [DI] private AsteroidsService m_asteroidsService;
         [DI] private RocketService m_rocketService;
 
-        //[DI] private readonly ProtoItExc m_moveIt = new(It.Inc<MoveAspect>(), It.Exc<PlayerAspect>());
-
-
         public void Run()
         {
             //пуля - астероид или ракета

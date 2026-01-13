@@ -13,7 +13,7 @@ namespace ECS.RunSystems.SuperBeamModule.Systems
 
         public void Run()
         {
-            foreach (var beamE in m_aspect.SuperBeam.DestroyRequest)
+            foreach (var beamE in m_aspect.SuperBeamAspect.DestroyRequest)
             {
                 m_beamService.BeamFactory.Destroy(beamE, m_world);
             }

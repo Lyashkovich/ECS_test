@@ -17,9 +17,9 @@ namespace ECS.RunSystems.CollisionModule.System
 
         public void Run()
         {
-            foreach (var beamE in m_aspect.SuperBeam.IsActive)
+            foreach (var beamE in m_aspect.SuperBeamAspect.IsActive)
             {
-                ref var dir = ref m_aspect.SuperBeam.Direction.Get(beamE);
+                ref var dir = ref m_aspect.SuperBeamAspect.Direction.Get(beamE);
 
                 var beamStart = GetBeamStart();
                 var beamEnd = beamStart + GetForwardVector(dir.Angle) * dir.Length;
@@ -71,10 +71,9 @@ namespace ECS.RunSystems.CollisionModule.System
             return playerPos.Position + forward * 1.5f;
         }
 
-        //TODO : убрать магичнеские числа
         private Vector2 GetForwardVector(float angleDegrees)
         {
-            var rad = angleDegrees * 0.017453292f;
+            var rad = angleDegrees * (float)(Math.PI / 180.0);
             return new Vector2((float)Math.Cos(rad), (float)Math.Sin(rad));
         }
 

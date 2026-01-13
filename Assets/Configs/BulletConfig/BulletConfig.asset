@@ -13,6 +13,6 @@ MonoBehaviour:
   m_Name: BulletConfig
   m_EditorClassIdentifier: 
   BulletInfo:
-    BulletSpeed: 50
+    BulletSpeed: 70
     BulletOffset: 3
     BulletLifetime: 2

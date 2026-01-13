@@ -8,10 +8,11 @@ namespace ECS.CommonModule.Aspects
     public class SuperBeamAspect : ProtoAspectInject
     {
         public ProtoPool<SuperBeamTag> Tag;
-        public ProtoPool<BeamOwnerComponent> Owner;
+
+        public ProtoPool<BeamDestroyComponent> DestroyRequest;
         public ProtoPool<BeamDirectionComponent> Direction;
         public ProtoPool<BeamIsActiveComponent> IsActive;
         public ProtoPool<BeamDurationComponent> Duration;
-        public ProtoPool<BeamDestroyComponent> DestroyRequest;
+        public ProtoPool<BeamOwnerComponent> Owner;
     }
 }

@@ -2,18 +2,16 @@ using ECS.CommonModule.Aspects;
 using ECS.RunSystems.GameFlowModule.Components;
 using Leopotam.EcsProto;
 using Leopotam.EcsProto.QoL;
-using UnityEngine;
 
 namespace ECS.RunSystems.DestroyModule.Systems
 {
     public class PlayerLiveCheckerSystem : IProtoInitSystem, IProtoRunSystem
     {
         [DI] private GameRootAspect m_aspect;
-
         [DI] private ProtoWorld m_world;
 
+        //Note: вынести информацию о кол-ве жизней повыше
         private int m_currentLives;
-
 
         private ProtoIt m_gameFlowIt = new(It.Inc<GameStateComponent>());
 
@@ -27,7 +25,6 @@ namespace ECS.RunSystems.DestroyModule.Systems
         {
             foreach (var playerE in m_aspect.PlayerAspect.Tag)
             {
-                // Столкновение произошло
                 if (m_aspect.PlayerAspect.Collision.Has(playerE))
                 {
                     ref var currentLives = ref m_aspect.PlayerAspect.CurrentHealth.Get(playerE);
@@ -35,7 +32,6 @@ namespace ECS.RunSystems.DestroyModule.Systems
 
                     if (currentLives.CurrentHealth > 0)
                     {
-                        Debug.Log($" Столкновение! -1 жизнь. Осталось: {currentLives}");
                     }
                     else
                     {

@@ -9,18 +9,16 @@ using ECS.RunSystems.MovementModule;
 using ECS.RunSystems.RocketModule;
 using ECS.RunSystems.ScoreModule;
 using ECS.RunSystems.SuperBeamModule;
-using ECS.RunSystems.SuperBeamModule.Systems;
 using ECS.Services;
 using GameUI;
 using Leopotam.EcsProto;
 using Leopotam.EcsProto.QoL;
-using UnityECSBridge;
 using UnityECSBridge.EntityFactory;
 using UnityECSBridge.InputModule;
 using UnityECSBridge.SyncModule;
 using UnityEngine;
 
-namespace ECS.CommonModule
+namespace UnityECSBridge
 {
     /// Класс-мост между ECS и Unity
     /// - Инициализация (Awake/Start):
@@ -54,7 +52,6 @@ namespace ECS.CommonModule
 
         private TimeService timeService;
 
-
         private void Awake()
         {
             InitServices();
@@ -64,7 +61,6 @@ namespace ECS.CommonModule
 
             InitUnityBridge();
         }
-
 
         private void InitServices()
         {

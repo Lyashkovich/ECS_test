@@ -27,19 +27,19 @@ namespace ECS.RunSystems.ScoreModule.Systems
                 foreach (var bulletE in bulletAspect.Collision)
                 {
                     ref var collision = ref bulletAspect.Collision.Get(bulletE);
-                    ProtoEntity targetE = collision.OtherEntity;
+                    var targetE = collision.OtherEntity;
 
                     ref var playerScore = ref playerAspect.CurrentScore.Get(result.Entity);
 
                     if (asteroidAspect.Tag.Has(targetE) && asteroidAspect.Score.Has(targetE))
                     {
-                        int points = asteroidAspect.Score.Get(targetE).Score;
+                        var points = asteroidAspect.Score.Get(targetE).Score;
                         playerScore.CurrentScore += points;
                     }
 
                     if (rocketAspect.Tag.Has(targetE) && rocketAspect.Score.Has(targetE))
                     {
-                        int points = rocketAspect.Score.Get(targetE).Score;
+                        var points = rocketAspect.Score.Get(targetE).Score;
                         playerScore.CurrentScore += points;
                     }
                 }

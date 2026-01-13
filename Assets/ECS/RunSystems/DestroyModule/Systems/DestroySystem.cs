@@ -20,6 +20,7 @@ namespace ECS.RunSystems.DestroyModule.Systems
         [DI] private BulletService m_bulletService;
         [DI] private PlayerInfoService m_playerInfoService;
 
+        //Note: можно объединить в один итератор по DestoyEvent
         [DI] private readonly ProtoIt m_bullets = new(It.Inc<BulletTag, DestroyEvent>());
         [DI] private readonly ProtoIt m_asteroids = new(It.Inc<AsteroidTag, DestroyEvent>());
         [DI] private readonly ProtoIt m_rockets = new(It.Inc<RocketTag, DestroyEvent>());

@@ -14,12 +14,12 @@ namespace ECS.CommonModule.Aspects
     {
         public ProtoPool<RocketTag> Tag;
 
-        public readonly ProtoPool<RocketComponent> Rocket;
-        public readonly MoveSubAspect MoveSub;
         public readonly ProtoPool<RotationComponent> Rotate;
+        public readonly ProtoPool<RocketComponent> Rocket;
         public readonly ProtoPool<RadiusComponent> Radius;
         public readonly ProtoPool<DestroyEvent> Destroy;
-
         public readonly ProtoPool<ScoreComponent> Score;
+
+        public readonly MoveSubAspect MoveSub;
     }
 }

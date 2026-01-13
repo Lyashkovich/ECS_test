@@ -14,7 +14,7 @@ namespace ECS.RunSystems.SuperBeamModule.Systems
         public void Run()
         {
             var playerAspect = m_aspect.PlayerAspect;
-            var beamAspect = m_aspect.SuperBeam;
+            var beamAspect = m_aspect.SuperBeamAspect;
             var entitiesCount = m_playerIt.LenSlow();
 
             foreach (var beamE in beamAspect.Tag)

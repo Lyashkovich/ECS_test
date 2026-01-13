@@ -14,15 +14,14 @@ namespace ECS.CommonModule.Aspects
     {
         public readonly ProtoPool<PlayerTag> Tag;
 
-        public readonly PlayerMoveSubAspect Move;
-        public readonly PlayerInputSubAspect Input;
-
+        public readonly ProtoPool<PlayerLifeCountComponent> CurrentHealth;
+        public readonly ProtoPool<BeamCooldownComponent> BeamCooldown;
+        public readonly ProtoPool<PlayerCurrentScore> CurrentScore;
         public readonly ProtoPool<CollisionEvent> Collision;
         public readonly ProtoPool<RadiusComponent> Radius;
-        public readonly ProtoPool<BeamCooldownComponent> BeamCooldown;
         public readonly ProtoPool<DestroyEvent> Destroy;
 
-        public readonly ProtoPool<PlayerLifeCountComponent> CurrentHealth;
-        public readonly ProtoPool<PlayerCurrentScore> CurrentScore;
+        public readonly PlayerMoveSubAspect Move;
+        public readonly PlayerInputSubAspect Input;
     }
 }

@@ -18,7 +18,7 @@ namespace ECS.RunSystems.GameFlowModule
         {
             systems
                 .AddSystem(new GameFlowSystem())
-                .AddSystem(new ECSWorldDebugSystem(), m_debugSystemWeight);
+                .AddSystem(new EcsWorldDebugSystem(), m_debugSystemWeight);
         }
 
         public IProtoAspect[] Aspects() => null;

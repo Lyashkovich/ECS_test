@@ -4,7 +4,8 @@ using Leopotam.EcsProto.QoL;
 
 namespace ECS.RunSystems.DebugModule
 {
-    public class ECSWorldDebugSystem : IProtoInitSystem, IProtoRunSystem
+    //Note: самописная система, можно удалить так как есть альтернатива из коробки
+    public class EcsWorldDebugSystem : IProtoInitSystem, IProtoRunSystem
     {
         [DI] private GameRootAspect aspect;
 

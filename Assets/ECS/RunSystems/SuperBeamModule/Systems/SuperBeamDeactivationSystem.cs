@@ -14,15 +14,15 @@ namespace ECS.RunSystems.SuperBeamModule.Systems
 
         public void Run()
         {
-            foreach (var beamE in m_aspect.SuperBeam.IsActive)
+            foreach (var beamE in m_aspect.SuperBeamAspect.IsActive)
             {
-                ref var duration = ref m_aspect.SuperBeam.Duration.Get(beamE);
+                ref var duration = ref m_aspect.SuperBeamAspect.Duration.Get(beamE);
                 duration.Duration -= timeService.DeltaTime;
 
                 if (duration.Duration <= 0f)
                 {
-                    m_aspect.SuperBeam.IsActive.Del(beamE);
-                    m_aspect.SuperBeam.DestroyRequest.Add(beamE);
+                    m_aspect.SuperBeamAspect.IsActive.Del(beamE);
+                    m_aspect.SuperBeamAspect.DestroyRequest.Add(beamE);
                 }
             }
         }
