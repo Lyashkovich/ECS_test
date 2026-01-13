@@ -10,12 +10,10 @@ namespace UnityECSBridge.EntityFactory
         private readonly GameObject m_beamPrefab;
         private GameObject m_beamGo;
 
-
         public BeamFactory(GameObject beamPrefab)
         {
             m_beamPrefab = beamPrefab;
         }
-
 
         public ProtoEntity Create(ProtoWorld world)
         {
@@ -25,7 +23,7 @@ namespace UnityECSBridge.EntityFactory
         /// <summary>
         /// Создаёт луч и привязывает его к игроку
         /// </summary>
-        public ProtoEntity CreateBeam(ProtoWorld world, ProtoEntity playerEntity,
+        public void CreateBeam(ProtoWorld world, ProtoEntity playerEntity,
             float length, float duration)
         {
             var beamAspect = (SuperBeamAspect)world.Aspect(typeof(SuperBeamAspect));
@@ -64,12 +62,9 @@ namespace UnityECSBridge.EntityFactory
                 lr.SetPosition(1, new Vector3(endPos.x, endPos.y, 0f));
             }
 
-
             m_beamGo.SetActive(true);
             m_beamGo.transform.SetParent(playerTrRef.Transform, false);
             m_beamGo.transform.localPosition = Vector3.zero;
-
-            return beamEntity;
         }
 
 
@@ -85,19 +80,17 @@ namespace UnityECSBridge.EntityFactory
             return Object.Instantiate(m_beamPrefab, new Vector3(2f, 0f, 0f), Quaternion.identity, parent.transform);
         }
 
-        private void ConfigureLineRenderer(LineRenderer lr)
+        private static void ConfigureLineRenderer(LineRenderer lr)
         {
             lr.positionCount = 2;
             lr.startWidth = 1f;
             lr.endWidth = 1f;
-            lr.startColor = new Color(0f, 1f, 1f, 0.8f);
-            lr.endColor = new Color(0f, 0.8f, 1f, 0f);
             lr.alignment = LineAlignment.View;
             lr.useWorldSpace = false;
             lr.enabled = true;
         }
 
-        private Vector2 AngleToVector2(float angle)
+        private static Vector2 AngleToVector2(float angle)
         {
             var rad = angle * Mathf.Deg2Rad;
             return new Vector2(Mathf.Cos(rad), Mathf.Sin(rad));

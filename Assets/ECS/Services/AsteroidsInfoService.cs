@@ -19,8 +19,7 @@ namespace ECS.Services
         public readonly float SpawnDelay;
 
         public AsteroidsService(AsteroidsSpawnInfo spawnInfo, AsteroidInfo largeAsteroidInfo,
-            AsteroidInfo mediumAsteroidInfo,
-            AsteroidInfo smallAsteroidInfo, AsteroidFactory asteroidFactory)
+            AsteroidInfo mediumAsteroidInfo, AsteroidInfo smallAsteroidInfo, AsteroidFactory asteroidFactory)
         {
             LargeAsteroidInfo = largeAsteroidInfo;
             MediumAsteroidInfo = mediumAsteroidInfo;

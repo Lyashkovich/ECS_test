@@ -24,7 +24,7 @@ namespace ECS.RunSystems.SuperBeamModule
 
         public IProtoAspect[] Aspects() => new IProtoAspect[]
         {
-            /*new PlayerAspect(),*/ new SuperBeamAspect()
+            new SuperBeamAspect()
         };
 
         public Type[] Dependencies() => new[] { typeof(PlayerInputModule) };

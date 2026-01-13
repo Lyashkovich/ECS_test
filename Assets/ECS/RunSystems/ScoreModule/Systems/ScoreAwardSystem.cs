@@ -1,15 +1,17 @@
 using ECS.CommonModule.Aspects;
+using ECS.CommonModule.Components.TagComponents;
 using Leopotam.EcsProto;
 using Leopotam.EcsProto.QoL;
 
 namespace ECS.RunSystems.ScoreModule.Systems
 {
     /// <summary>
-    /// Система начисления очков, должна быть перед удалением
+    /// Система начисления очков
     /// </summary>
     public class ScoreAwardSystem : IProtoRunSystem
     {
-        [DI] GameRootAspect m_aspect;
+        [DI] private readonly GameRootAspect m_aspect;
+        [DI] private readonly ProtoIt m_playerIt = new(new[] { typeof(PlayerTag) });
 
         public void Run()
         {
@@ -18,32 +20,28 @@ namespace ECS.RunSystems.ScoreModule.Systems
             var rocketAspect = m_aspect.RocketAspect;
             var bulletAspect = m_aspect.BulletAspect;
 
-            ProtoEntity playerEntity = default;
+            var result = m_playerIt.FirstSlow();
 
-            foreach (var p in playerAspect.Tag)
+            if (result.Ok)
             {
-                playerEntity = p;
-
-                break;
-            }
-
-            foreach (var bulletE in bulletAspect.Collision)
-            {
-                ref var collision = ref bulletAspect.Collision.Get(bulletE);
-                ProtoEntity targetE = collision.OtherEntity;
-
-                ref var playerScore = ref playerAspect.CurrentScore.Get(playerEntity);
-
-                if (asteroidAspect.Tag.Has(targetE) && asteroidAspect.Score.Has(targetE))
+                foreach (var bulletE in bulletAspect.Collision)
                 {
-                    int points = asteroidAspect.Score.Get(targetE).Score;
-                    playerScore.CurrentScore += points;
-                }
+                    ref var collision = ref bulletAspect.Collision.Get(bulletE);
+                    ProtoEntity targetE = collision.OtherEntity;
 
-                if (rocketAspect.Tag.Has(targetE) && rocketAspect.Score.Has(targetE))
-                {
-                    int points = rocketAspect.Score.Get(targetE).Score;
-                    playerScore.CurrentScore += points;
+                    ref var playerScore = ref playerAspect.CurrentScore.Get(result.Entity);
+
+                    if (asteroidAspect.Tag.Has(targetE) && asteroidAspect.Score.Has(targetE))
+                    {
+                        int points = asteroidAspect.Score.Get(targetE).Score;
+                        playerScore.CurrentScore += points;
+                    }
+
+                    if (rocketAspect.Tag.Has(targetE) && rocketAspect.Score.Has(targetE))
+                    {
+                        int points = rocketAspect.Score.Get(targetE).Score;
+                        playerScore.CurrentScore += points;
+                    }
                 }
             }
         }

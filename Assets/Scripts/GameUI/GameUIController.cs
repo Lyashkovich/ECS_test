@@ -14,7 +14,6 @@ namespace GameUI
         [SerializeField] private UIMenuControls m_controls;
         [SerializeField] private UIHighScore m_score;
 
-
         private bool m_hasReqToResumeGame;
 
         private GameStateEnum m_currentGameState = GameStateEnum.Playing;
@@ -43,7 +42,7 @@ namespace GameUI
 
             var gameFlowAspect = (GameFlowAspect)m_world.Aspect(typeof(GameFlowAspect));
 
-            (var entity, var ok) = m_gameFlowIt.FirstSlow();
+            var (entity, ok) = m_gameFlowIt.FirstSlow();
 
             if (ok)
             {

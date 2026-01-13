@@ -52,6 +52,9 @@ namespace ECS.CommonModule
         private BulletService m_bulletService;
         private WorldInfoService m_worldInfoService;
 
+        private DeltaTimeService m_deltaTimeService;
+
+
         private void Awake()
         {
             InitServices();
@@ -62,8 +65,10 @@ namespace ECS.CommonModule
             InitUnityBridge();
         }
 
+
         private void InitServices()
         {
+            m_deltaTimeService = new DeltaTimeService();
             m_worldInfoService = new WorldInfoService(m_unityWorldConfig.EcsWorldConfig.WorldInfo);
 
             m_playerInfoService = new PlayerInfoService(m_unityWorldConfig.PlayerStats.Value,
@@ -137,6 +142,7 @@ namespace ECS.CommonModule
                 .AddService(m_bulletService)
                 .AddService(m_beamService)
                 .AddService(m_rocketService)
+                .AddService(m_deltaTimeService)
                 .Init();
         }
 
@@ -149,6 +155,7 @@ namespace ECS.CommonModule
         private void Update()
         {
             m_runSystems?.Run();
+            m_deltaTimeService.DeltaTime = Time.deltaTime;
         }
 
         private void OnDestroy()

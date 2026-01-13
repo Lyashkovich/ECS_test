@@ -18,7 +18,7 @@ namespace ECS.RunSystems.SuperBeamModule.Systems
 
             foreach (var playerE in playerAspect.Tag)
             {
-                // создавать луч только когда прошел кулдаун
+                // Note: создавать луч только когда прошел кулдаун
                 if (playerAspect.Input.BeamFireRequest.Has(playerE))
                 {
                     playerAspect.Input.BeamFireRequest.Del(playerE);

@@ -2,7 +2,6 @@ using ECS.CommonModule.Aspects;
 using ECS.Services;
 using Leopotam.EcsProto;
 using Leopotam.EcsProto.QoL;
-using UnityEngine;
 
 namespace ECS.RunSystems.SuperBeamModule.Systems
 {
@@ -11,13 +10,14 @@ namespace ECS.RunSystems.SuperBeamModule.Systems
         [DI] private GameRootAspect m_aspect;
         [DI] private ProtoWorld m_world;
         [DI] private BeamService m_beamService;
+        [DI] private DeltaTimeService m_deltaTimeService;
 
         public void Run()
         {
             foreach (var beamE in m_aspect.SuperBeam.IsActive)
             {
                 ref var duration = ref m_aspect.SuperBeam.Duration.Get(beamE);
-                duration.Duration -= Time.deltaTime;
+                duration.Duration -= m_deltaTimeService.DeltaTime;
 
                 if (duration.Duration <= 0f)
                 {

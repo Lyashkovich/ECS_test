@@ -18,7 +18,6 @@ namespace UnityECSBridge.EntityFactory
         private readonly Queue<GameObject> m_pool = new();
         private readonly Dictionary<int, GameObject> m_activeRockets = new();
 
-
         public RocketFactory(GameObject missilePrefab, Transform parent, int prewarm = 10)
         {
             m_missilePrefab = missilePrefab;
@@ -32,7 +31,7 @@ namespace UnityECSBridge.EntityFactory
             }
         }
 
-        public ProtoEntity Create(ProtoWorld world, Vector2 position, float initialAngle, ProtoEntity targetPlayer,
+        public void Create(ProtoWorld world, Vector2 position, float initialAngle, ProtoEntity targetPlayer,
             RocketInfo rocketInfo)
         {
             var aspect = (RocketAspect)world.Aspect(typeof(RocketAspect));
@@ -72,8 +71,6 @@ namespace UnityECSBridge.EntityFactory
             trRef.Transform = go.transform;
 
             m_activeRockets[entityId] = go;
-
-            return entity;
         }
 
         public void Destroy(ProtoEntity entity, ProtoWorld world)
@@ -92,11 +89,6 @@ namespace UnityECSBridge.EntityFactory
             m_pool.Enqueue(go);
 
             world.DelEntity(entity);
-        }
-
-        public ProtoEntity Create(ProtoWorld world)
-        {
-            throw new NotImplementedException();
         }
     }
 }

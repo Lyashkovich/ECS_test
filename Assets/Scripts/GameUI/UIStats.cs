@@ -11,7 +11,6 @@ namespace GameUI
         [SerializeField] private StatPanel m_scorePanel;
         [SerializeField] private StatPanel m_refilCooldownPanel;
 
-
         public StatPanel HealthPanel => m_healthPanel;
 
         public StatPanel PositionPanel => m_positionPanel;
