@@ -74,7 +74,6 @@ namespace UnityECSBridge.EntityFactory
             tr.eulerAngles = angles;
         }
 
-
         /// <summary>
         /// Вызывается из DestroySystem при удалении пули
         /// </summary>

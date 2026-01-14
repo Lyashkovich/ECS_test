@@ -15,11 +15,6 @@ namespace UnityECSBridge.EntityFactory
             m_beamPrefab = beamPrefab;
         }
 
-        public ProtoEntity Create(ProtoWorld world)
-        {
-            throw new System.NotImplementedException();
-        }
-
         /// <summary>
         /// Создаёт луч и привязывает его к игроку
         /// </summary>

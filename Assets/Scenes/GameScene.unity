@@ -387,12 +387,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 3cf5033ba0e14f1da4e90177116b207f, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  m_ecsWorldConfig: {fileID: 11400000, guid: 364f0463d1d74e541baf0e33222ef6ba, type: 2}
   m_map: {fileID: 1428720222}
   m_unityWorldConfig: {fileID: 11400000, guid: 0472886c6efb2424fb059fa51fcd2104, type: 2}
   m_input: {fileID: 651780197}
   m_uiController: {fileID: 999031375}
-  m_rocketSpawnDelay: 2
 --- !u!114 &651780197
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -405,12 +403,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 64eec5ec2d844eac9dd486e418d03ed5, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  leftKey: 97
-  rightKey: 100
-  thrustKey: 119
-  fireKey: 323
-  beamFireKey: 32
-  pauseKey: 27
+  m_leftKey: 97
+  m_rightKey: 100
+  m_thrustKey: 119
+  m_fireKey: 323
+  m_beamFireKey: 32
+  m_pauseKey: 27
 --- !u!224 &724743195 stripped
 RectTransform:
   m_CorrespondingSourceObject: {fileID: 2568226058173754201, guid: cb832e484d0b5804e99fc51290123e8f, type: 3}
@@ -823,6 +821,14 @@ PrefabInstance:
       propertyPath: m_playerInput
       value: 
       objectReference: {fileID: 651780197}
+    - target: {fileID: 3929455086465906355, guid: cb832e484d0b5804e99fc51290123e8f, type: 3}
+      propertyPath: m_margin.z
+      value: 40
+      objectReference: {fileID: 0}
+    - target: {fileID: 3929455086465906355, guid: cb832e484d0b5804e99fc51290123e8f, type: 3}
+      propertyPath: m_HorizontalAlignment
+      value: 4
+      objectReference: {fileID: 0}
     - target: {fileID: 5819470719082149736, guid: cb832e484d0b5804e99fc51290123e8f, type: 3}
       propertyPath: m_AnchorMax.y
       value: 0
@@ -838,6 +844,10 @@ PrefabInstance:
     - target: {fileID: 5819470719082149736, guid: cb832e484d0b5804e99fc51290123e8f, type: 3}
       propertyPath: m_AnchoredPosition.y
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6615491151404929695, guid: cb832e484d0b5804e99fc51290123e8f, type: 3}
+      propertyPath: m_margin.x
+      value: 20
       objectReference: {fileID: 0}
     - target: {fileID: 6939131173698200575, guid: cb832e484d0b5804e99fc51290123e8f, type: 3}
       propertyPath: m_AnchorMax.y

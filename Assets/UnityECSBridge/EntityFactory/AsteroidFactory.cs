@@ -25,11 +25,6 @@ namespace UnityECSBridge.EntityFactory
         private readonly System.Numerics.Vector2 min = new(-35, -20);
         private readonly System.Numerics.Vector2 max = new(35, 20);
 
-        public ProtoEntity Create(ProtoWorld world)
-        {
-            throw new System.NotImplementedException();
-        }
-
         public AsteroidFactory(AsteroidsConfig config, Transform parent, int prewarm = 10)
         {
             m_largePrefab = config.LargeAsteroidViewPrefab;
@@ -57,7 +52,7 @@ namespace UnityECSBridge.EntityFactory
             }
         }
 
-        public ProtoEntity Create(ProtoWorld world, float x, float y, AsteroidInfo asteroidInfo)
+        public void Create(ProtoWorld world, float x, float y, AsteroidInfo asteroidInfo)
         {
             var position = new Vector2(x, y);
 
@@ -119,10 +114,7 @@ namespace UnityECSBridge.EntityFactory
             trRef.Transform = tr;
 
             m_activeAsteroids[entityId] = go;
-
-            return entity;
         }
-
 
         public void Split(ProtoWorld world, ProtoEntity originalEntity, float x, float y)
         {
@@ -182,7 +174,7 @@ namespace UnityECSBridge.EntityFactory
             return Object.Instantiate(asteroid, position, Quaternion.identity, m_parent.transform);
         }
 
-        private GameObject TakeFromPool(Vector2 position, Queue<GameObject> pool)
+        private static GameObject TakeFromPool(Vector2 position, Queue<GameObject> pool)
         {
             var gameObject = pool.Dequeue();
             gameObject.transform.position = position;
